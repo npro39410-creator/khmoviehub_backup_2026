@@ -1213,6 +1213,19 @@
             color: #10b981;
             z-index: 3;
         }
+        .movie-card .poster-container .badge-khdub {
+            position: absolute;
+            top: 30px; right: 8px;
+            background: linear-gradient(135deg, #e11d48, #f59e0b);
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+            font-size: 0.45rem;
+            font-weight: 700;
+            color: white;
+            z-index: 3;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 20px rgba(225,29,72,0.5);
+        }
         .movie-card .poster-container .badge-type {
             position: absolute;
             bottom: 8px;
@@ -3304,6 +3317,20 @@
             #scrollTopBtn { display: flex !important; }
         }
     </style>
+<style>
+        .movie-card .poster-container .badge-khflag {
+            position: absolute;
+            top: 30px; right: 8px;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(8px);
+            padding: 1px 7px;
+            border-radius: var(--radius-full);
+            font-size: 0.85rem;
+            line-height: 1.5;
+            z-index: 3;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+        }
+</style>
 </head>
 <body>
     
@@ -3479,6 +3506,7 @@
 
         <div class="category-tabs" id="tvCategoryTabs">
             <button class="cat-btn active" data-category="all" onclick="filterTVShows('all')">All</button>
+            <button class="cat-btn" data-category="khmer-dub" onclick="filterTVShows('khmer-dub')">🇰🇭 Khmer Dubbed</button>
             <button class="cat-btn" data-category="drama" onclick="filterTVShows('drama')">Drama</button>
             <button class="cat-btn" data-category="comedy" onclick="filterTVShows('comedy')">Comedy</button>
             <button class="cat-btn" data-category="sci-fi" onclick="filterTVShows('sci-fi')">Sci-Fi</button>
@@ -3917,6 +3945,8 @@
                 .join('') : '';
             const seasonCount = item.seasons ? Object.keys(item.seasons).length : 0;
             const isPopular = item.views > 100;
+            const isKhmerDub = item.khmerDub === true || /khmer dub/i.test(item.genre || '') || (Array.isArray(item.categories) && item.categories.some(function (c) { return /khmer dub/i.test(c || ''); }));
+            const hasKhmerSub = !!(item.khmerSubtitle && (item.khmerSubtitle.content || item.khmerSubtitle.url || (typeof item.khmerSubtitle === 'string' && item.khmerSubtitle.trim()))) || isKhmerDub;
 
             return `
             <div tabindex="0" role="link" class="movie-card fade-up delay-${delay}" data-id="${item.id}" onclick="window.location.href='watch.html?id=${item.id}'">
@@ -3929,6 +3959,7 @@
                 </div>
                 <span class="badge-top">${isPopular ? '🔥 Popular' : (item.genre || 'TV Show')}</span>
                 <span class="badge-hd"><i class="fas fa-crown"></i> 4K</span>
+                ${hasKhmerSub ? '<span class="badge-khflag" title="Khmer subtitles">🇰🇭</span>' : ''}
                 <span class="badge-type"><i class="fas fa-tv"></i> TV Show</span>
                 ${languageTags ? `<div class="language-tags">${languageTags}</div>` : ''}
                 ${seasonCount > 0 ? `<div class="season-badge">${seasonCount} Season${seasonCount > 1 ? 's' : ''}</div>` : ''}
@@ -4197,6 +4228,7 @@
             currentFilter = 'all',
             sortBy = 'newest';
 
+        function khIsDubbed(m) { return !!m && (m.khmerDub === true || /khmer dub/i.test(m.genre || '') || (Array.isArray(m.categories) && m.categories.some(function (c) { return /khmer dub/i.test(c || ''); }))); }
         async function renderTVShows(page = 1) {
             currentPage = page;
             const container = document.getElementById('tvShowsGrid');
@@ -4220,7 +4252,9 @@
                 allContent = publicItems;
                 buildSearchIndex();
 
-                if (currentFilter !== 'all') {
+                if (currentFilter === 'khmer-dub') {
+                    tvShows = tvShows.filter(m => khIsDubbed(m));
+                } else if (currentFilter !== 'all') {
                     tvShows = tvShows.filter(m => (m.category || '').toLowerCase() === currentFilter.toLowerCase());
                 }
 
@@ -4649,38 +4683,492 @@
 
 <script>
 (function () {
+  var OWNER = 'L32uIptAmFMPqqp5fDt68YLldDX2';
+  var DEF = { enabled: true, pages: ['home', 'movies', 'tv', 'watch'], b728key: 'd9d6d6e120ce56f6140914f36d13008f', b728src: 'https://bancadeltempoidea.org/22/d9d6d6e120ce56f6140914f36d13008f', b320key: '', b320src: '', popSrc: '' };
+  function pageKey() {
+    var p = location.pathname.toLowerCase();
+    if (p.indexOf('watch') >= 0) return 'watch';
+    if (p.indexOf('movie') >= 0) return 'movies';
+    if (p.indexOf('tvshow') >= 0) return 'tv';
+    if (p.indexOf('profile') >= 0) return 'profile';
+    return 'home';
+  }
+  function pick(cfg) {
+    var w = window.innerWidth || 0;
+    if (w >= 760 && cfg.b728key && cfg.b728src) return { key: cfg.b728key, src: cfg.b728src, w: 728, h: 90 };
+    if (cfg.b320key && cfg.b320src) return { key: cfg.b320key, src: cfg.b320src, w: 320, h: 50 };
+    return null;
+  }
+  function place(d) {
+    var c = document.getElementById('commentsSection');
+    if (c && c.parentNode) { c.parentNode.insertBefore(d, c); return; }
+    var f = document.querySelector('footer.footer') || document.querySelector('footer');
+    if (f && f.parentNode) { f.parentNode.insertBefore(d, f); return; }
+    document.body.appendChild(d);
+  }
+  function run(cfg) {
+    if (!cfg || cfg.enabled === false) return;
+    var pages = cfg.pages;
+    if (pages && !Array.isArray(pages)) pages = Object.keys(pages).map(function (k) { return pages[k]; });
+    if (!pages || !pages.length) pages = DEF.pages;
+    if (pages.indexOf(pageKey()) < 0) return;
+    var u = pick(cfg);
+    if (u && /^https:\/\//.test(u.src)) {
+      var d = document.createElement('div');
+      d.id = 'khAdSlot';
+      d.style.cssText = 'margin:18px auto;text-align:center;max-width:100%;overflow:hidden;clear:both';
+      var lab = document.createElement('div');
+      lab.textContent = 'Advertisement';
+      lab.style.cssText = 'font-size:10px;letter-spacing:1px;text-transform:uppercase;opacity:.45;margin-bottom:4px';
+      d.appendChild(lab);
+      place(d);
+      window.atOptions = { key: u.key, format: 'iframe', height: u.h, width: u.w, params: {} };
+      var s = document.createElement('script');
+      s.setAttribute('data-cfasync', 'false');
+      s.src = u.src;
+      d.appendChild(s);
+    }
+    if (cfg.popSrc && /^https:\/\//.test(cfg.popSrc)) {
+      var p = document.createElement('script');
+      p.setAttribute('data-cfasync', 'false');
+      p.src = cfg.popSrc;
+      document.body.appendChild(p);
+    }
+  }
+  function start() {
+    var done = false;
+    function go(cfg) {
+      if (done) return;
+      done = true;
+      var proceeded = false;
+      function proceed(skip) { if (proceeded) return; proceeded = true; if (!skip) run(cfg); }
+      try {
+        if (window.firebase && firebase.auth) {
+          var unsub = firebase.auth().onAuthStateChanged(function (user) { if (unsub) unsub(); proceed(!!(user && user.uid === OWNER)); });
+          setTimeout(function () { proceed(false); }, 1500);
+        } else proceed(false);
+      } catch (e) { proceed(false); }
+    }
+    var tries = 0;
+    (function wait() {
+      try {
+        if (window.firebase && firebase.database) {
+          firebase.database().ref('settings/ads').once('value').then(function (snap) {
+            var v = snap.val();
+            go(v ? Object.assign({}, DEF, v) : DEF);
+          }).catch(function () { go(DEF); });
+          return;
+        }
+      } catch (e) {}
+      if (++tries > 40) { go(DEF); return; }
+      setTimeout(wait, 250);
+    })();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
+
+<script>
+(function () {
   var GRADIENTS = { hot: 'linear-gradient(90deg,#dc2626,#f97316)', info: 'linear-gradient(90deg,#2563eb,#0891b2)', good: 'linear-gradient(90deg,#059669,#16a34a)', warn: 'linear-gradient(90deg,#d97706,#f59e0b)' };
-  var tries = 0;
+  var TICK = '<svg class="kh-tick" viewBox="0 0 24 24" width="1em" height="1em" style="vertical-align:-0.12em;margin-left:4px" role="img" aria-label="Verified"><title>Verified</title><path fill="#1d9bf0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91C2.63 9.33 1.75 10.57 1.75 12s.88 2.67 2.19 3.34c-.46 1.39-.2 2.9.8 3.91s2.52 1.27 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.46 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>';
+  var data = null, authUser = undefined, tries = 0, rotateTimer = null, expireTimer = null, countTimer = null, msgIdx = 0;
+  function injectStyle() {
+    if (document.getElementById('khAnnStyle')) return;
+    var st = document.createElement('style');
+    st.id = 'khAnnStyle';
+    st.textContent = '.kh-ann-bar{position:relative;z-index:99990;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 44px 10px 16px;color:#fff;font-family:Inter,system-ui,sans-serif;font-size:.85rem;font-weight:700;text-align:center;overflow:hidden;flex-wrap:wrap}'
+      + '.kh-ann-text{transition:opacity .3s}'
+      + '.kh-ann-go{font-size:1.15rem;opacity:.9;line-height:1}'
+      + '.kh-ann-x{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.18);border:none;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:.7rem;line-height:1;z-index:2}'
+      + '.kh-ann-flow{animation:khAnnFlow 5s ease infinite}'
+      + '@keyframes khAnnFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}'
+      + '.kh-ann-glow{animation:khAnnGlow 1.8s ease-in-out infinite}'
+      + '@keyframes khAnnGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.4)}}'
+      + '.kh-ann-spark{position:absolute;bottom:-8px;pointer-events:none;animation:khAnnSpark 3s linear infinite;opacity:0;z-index:1}'
+      + '@keyframes khAnnSpark{0%{transform:translateY(0) rotate(0deg);opacity:0}15%{opacity:1}100%{transform:translateY(-56px) rotate(160deg);opacity:0}}'
+      + '.kh-ann-marquee{display:inline-block;white-space:nowrap;animation:khAnnScroll 14s linear infinite}'
+      + '@keyframes khAnnScroll{0%{transform:translateX(55vw)}100%{transform:translateX(-55vw)}}'
+      + '.kh-ann-pop{position:fixed;inset:0;z-index:99995;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:20px}'
+      + '.kh-ann-card{position:relative;max-width:420px;width:100%;border-radius:20px;padding:34px 26px 26px;color:#fff;text-align:center;font-family:Inter,system-ui,sans-serif;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.55);animation:khAnnPopIn .35s cubic-bezier(.34,1.56,.64,1)}'
+      + '@keyframes khAnnPopIn{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}'
+      + '.kh-ann-pop-icon{font-size:2.6rem;margin-bottom:8px}'
+      + '.kh-ann-pop-text{font-size:1.15rem;font-weight:800;line-height:1.45;transition:opacity .3s}'
+      + '.kh-ann-pop-row{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}'
+      + '.kh-ann-pop-btn{background:rgba(255,255,255,.92);color:#111;border:none;padding:11px 26px;border-radius:999px;font-weight:800;font-size:.9rem;cursor:pointer;font-family:inherit}'
+      + '.kh-ann-pop-ok{background:rgba(0,0,0,.35);color:#fff}'
+      + '.kh-ann-count{font-variant-numeric:tabular-nums;background:rgba(0,0,0,.3);padding:2px 10px;border-radius:999px;font-size:.92em;white-space:nowrap}'
+      + '.kh-ann-mini{background:rgba(255,255,255,.2);border:none;color:#fff;padding:4px 12px;border-radius:999px;font-weight:800;font-size:.8rem;cursor:pointer;font-family:inherit;z-index:2}'
+      + '.kh-ann-mini:hover{background:rgba(255,255,255,.35)}'
+      + '.kh-ann-confetti{position:fixed;top:-14px;z-index:99996;pointer-events:none;animation:khAnnFall linear forwards}'
+      + '@keyframes khAnnFall{to{transform:translate(var(--drift),105vh) rotate(720deg);opacity:.9}}'
+      + '.kh-ann-reply-input{width:100%;box-sizing:border-box;border:none;border-radius:12px;padding:12px 14px;font-size:.95rem;font-family:inherit;outline:none;margin-top:14px;color:#111}'
+      + '@media (prefers-reduced-motion: reduce){.kh-ann-flow,.kh-ann-glow,.kh-ann-marquee,.kh-ann-spark,.kh-ann-card,.kh-ann-confetti{animation:none!important}}';
+    document.head.appendChild(st);
+  }
+  function pageKey() {
+    var p = location.pathname.toLowerCase();
+    if (p.indexOf('watch') >= 0) return 'watch';
+    if (p.indexOf('movie') >= 0) return 'movies';
+    if (p.indexOf('tvshow') >= 0) return 'tv';
+    if (p.indexOf('profile') >= 0) return 'profile';
+    return 'home';
+  }
+  function isKm() {
+    try { return (navigator.language || '').toLowerCase().indexOf('km') === 0 || (document.documentElement.lang || '').toLowerCase().indexOf('km') === 0; } catch (e) { return false; }
+  }
+  function msgs(a) {
+    var m = (a.messages && a.messages.length ? a.messages : [a.text]).filter(function (x) { return x && String(x).trim(); });
+    if (!m.length) m = [a.text || ''];
+    if (isKm() && a.textKm) m = [a.textKm].concat(m.slice(1));
+    return m;
+  }
+  function bgFor(a) {
+    if (a.image && /^(https?:\/\/|data:image\/)/i.test(a.image)) return 'linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)), url("' + a.image + '") center/cover';
+    if (a.style === 'custom' && a.color) return 'linear-gradient(90deg,' + a.color + ',' + a.color + ')';
+    return GRADIENTS[a.style] || GRADIENTS.hot;
+  }
+  function safeLink(u) {
+    u = String(u || '').trim();
+    return /^(https?:\/\/|\/|[a-z0-9_-]+\.html)/i.test(u) ? u : '';
+  }
+  function bump(node, a) {
+    try {
+      firebase.database().ref('settings/' + node).transaction(function (cur) {
+        if (!cur || cur.for !== a.updatedAt) return { for: a.updatedAt, count: 1 };
+        return { for: cur.for, count: (cur.count || 0) + 1 };
+      });
+    } catch (e) {}
+  }
+  function openLink(a, link) {
+    bump('announcementClicks', a);
+    if (/^https?:\/\//i.test(link) && link.indexOf(location.origin) !== 0) window.open(link, '_blank', 'noopener');
+    else location.href = link;
+  }
+  function countView(a) {
+    try {
+      var key = 'khAnnSeen_' + (a.updatedAt || '');
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+      bump('announcementViews', a);
+    } catch (e) {}
+  }
+  function ding() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ctx = new AC();
+      if (ctx.state === 'suspended') ctx.resume();
+      [880, 1320].forEach(function (freq, i) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.14);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.14 + 0.35);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(ctx.currentTime + i * 0.14);
+        o.stop(ctx.currentTime + i * 0.14 + 0.4);
+      });
+    } catch (e) {}
+  }
+  function confetti(a) {
+    try {
+      var key = 'khAnnConfetti_' + (a.updatedAt || '');
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+    } catch (e) {}
+    var colors = ['#f43f5e', '#f59e0b', '#10b981', '#3b82f6', '#a855f7', '#facc15'];
+    for (var i = 0; i < 70; i++) {
+      var p = document.createElement('div');
+      p.className = 'kh-ann-confetti';
+      var size = 6 + Math.random() * 7;
+      p.style.left = (Math.random() * 100) + 'vw';
+      p.style.width = size + 'px';
+      p.style.height = (size * 0.55) + 'px';
+      p.style.background = colors[i % colors.length];
+      p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      p.style.setProperty('--drift', ((Math.random() - 0.5) * 220) + 'px');
+      p.style.animationDuration = (2.2 + Math.random() * 1.8) + 's';
+      p.style.animationDelay = (Math.random() * 0.5) + 's';
+      document.body.appendChild(p);
+      (function (el) { setTimeout(function () { el.remove(); }, 4600); })(p);
+    }
+  }
+  function fillSpan(span, a, text) {
+    span.textContent = '📣 ' + (a.author ? a.author + ' ' : '');
+    if (a.author && a.authorVerified) { var tk = document.createElement('span'); tk.innerHTML = TICK; span.appendChild(tk); }
+    span.appendChild(document.createTextNode((a.author ? ': ' : '') + text));
+  }
+  function cleanup() {
+    var old = document.getElementById('khAnnBar'); if (old) old.remove();
+    var pop = document.getElementById('khAnnPop'); if (pop) pop.remove();
+    if (rotateTimer) { clearInterval(rotateTimer); rotateTimer = null; }
+    if (countTimer) { clearInterval(countTimer); countTimer = null; }
+    if (expireTimer) { clearTimeout(expireTimer); expireTimer = null; }
+  }
+  function dismiss(a) {
+    try { sessionStorage.setItem('khAnnDismissed', String(a.updatedAt || '')); } catch (e) {}
+    cleanup();
+  }
+  function sparkles(parent) {
+    for (var i = 0; i < 14; i++) {
+      var s = document.createElement('span');
+      s.className = 'kh-ann-spark';
+      s.textContent = '✨';
+      s.style.left = (i * 7.3 % 96) + '%';
+      s.style.animationDelay = '-' + (i * 0.43 % 3) + 's';
+      s.style.fontSize = (10 + i % 3 * 5) + 'px';
+      parent.appendChild(s);
+    }
+  }
+  function fmtCount(ms) {
+    if (ms <= 0) return '🎉 Now!';
+    var s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    return '⏳ ' + (d ? d + 'd ' : '') + pad(h) + ':' + pad(m) + ':' + pad(sec);
+  }
+  function addCountdown(parent, a) {
+    if (!a.countdownTo) return;
+    var el = document.createElement('span');
+    el.className = 'kh-ann-count';
+    el.id = 'khAnnCount';
+    el.textContent = fmtCount(a.countdownTo - Date.now());
+    parent.appendChild(el);
+    countTimer = setInterval(function () {
+      var c = document.getElementById('khAnnCount');
+      if (!c) return;
+      c.textContent = fmtCount(a.countdownTo - Date.now());
+      if (a.countdownTo - Date.now() <= 0) { clearInterval(countTimer); countTimer = null; }
+    }, 1000);
+  }
+  function addPoll(parent, a) {
+    if (!a.poll) return;
+    var wrap = document.createElement('span');
+    wrap.style.cssText = 'display:inline-flex;gap:6px;align-items:center;z-index:2;position:relative';
+    var voted = false;
+    try { voted = !!sessionStorage.getItem('khAnnVoted_' + (a.updatedAt || '')); } catch (e) {}
+    function showResult() {
+      try {
+        firebase.database().ref('settings/announcementPoll').once('value').then(function (snap) {
+          var v = snap.val() || {};
+          var up = v.for === a.updatedAt ? (v.up || 0) : 0;
+          var down = v.for === a.updatedAt ? (v.down || 0) : 0;
+          var total = up + down;
+          wrap.textContent = total ? '👍 ' + Math.round(up / total * 100) + '% · 👎 ' + Math.round(down / total * 100) + '% (' + total + ')' : '👍 0 · 👎 0';
+        });
+      } catch (e) {}
+    }
+    if (voted) { showResult(); parent.appendChild(wrap); return; }
+    ['up', 'down'].forEach(function (dir) {
+      var b = document.createElement('button');
+      b.className = 'kh-ann-mini';
+      b.textContent = dir === 'up' ? '👍' : '👎';
+      b.onclick = function (ev) {
+        ev.stopPropagation();
+        try { sessionStorage.setItem('khAnnVoted_' + (a.updatedAt || ''), dir); } catch (e) {}
+        try {
+          firebase.database().ref('settings/announcementPoll').transaction(function (cur) {
+            if (!cur || cur.for !== a.updatedAt) { var fresh = { for: a.updatedAt, up: 0, down: 0 }; fresh[dir] = 1; return fresh; }
+            var next = { for: cur.for, up: cur.up || 0, down: cur.down || 0 };
+            next[dir]++;
+            return next;
+          }).then(showResult);
+        } catch (e) { showResult(); }
+      };
+      wrap.appendChild(b);
+    });
+    parent.appendChild(wrap);
+  }
+  function addReply(parent, a) {
+    if (!a.reply) return;
+    var b = document.createElement('button');
+    b.className = 'kh-ann-mini';
+    b.textContent = '💬 Reply';
+    b.onclick = function (ev) {
+      ev.stopPropagation();
+      if (document.getElementById('khAnnReplyPop')) return;
+      var overlay = document.createElement('div');
+      overlay.id = 'khAnnReplyPop';
+      overlay.className = 'kh-ann-pop';
+      overlay.style.zIndex = '99997';
+      var card = document.createElement('div');
+      card.className = 'kh-ann-card';
+      card.style.background = bgFor(a);
+      var title = document.createElement('div');
+      title.className = 'kh-ann-pop-text';
+      title.textContent = '💬 Reply to ' + (a.author || 'Admin');
+      card.appendChild(title);
+      var input = document.createElement('input');
+      input.className = 'kh-ann-reply-input';
+      input.maxLength = 200;
+      input.placeholder = 'Type your message…';
+      card.appendChild(input);
+      var row = document.createElement('div');
+      row.className = 'kh-ann-pop-row';
+      var send = document.createElement('button');
+      send.className = 'kh-ann-pop-btn';
+      send.textContent = 'Send';
+      send.onclick = function () {
+        var text = (input.value || '').trim();
+        if (!text) { input.focus(); return; }
+        send.disabled = true;
+        send.textContent = 'Sending…';
+        try {
+          firebase.database().ref('announcementReplies').push({ text: text, at: Date.now(), page: pageKey(), uid: authUser ? authUser.uid : '' }).then(function () {
+            title.textContent = '✅ Sent! Thank you';
+            input.remove(); row.remove();
+            setTimeout(function () { overlay.remove(); }, 1400);
+          }).catch(function () {
+            send.disabled = false;
+            send.textContent = 'Try again';
+          });
+        } catch (e) { send.disabled = false; send.textContent = 'Try again'; }
+      };
+      var cancel = document.createElement('button');
+      cancel.className = 'kh-ann-pop-btn kh-ann-pop-ok';
+      cancel.textContent = 'Cancel';
+      cancel.onclick = function () { overlay.remove(); };
+      row.appendChild(send);
+      row.appendChild(cancel);
+      card.appendChild(row);
+      overlay.appendChild(card);
+      document.body.appendChild(overlay);
+      setTimeout(function () { input.focus(); }, 60);
+    };
+    parent.appendChild(b);
+  }
+  function renderBar(a, list, link) {
+    var bar = document.createElement('div');
+    bar.id = 'khAnnBar';
+    bar.className = 'kh-ann-bar' + (a.anim && a.anim !== 'none' ? ' kh-ann-' + a.anim : '');
+    bar.style.background = bgFor(a);
+    if (a.anim === 'flow') bar.style.backgroundSize = '220% 220%';
+    var span = document.createElement('span');
+    span.id = 'khAnnText';
+    span.className = 'kh-ann-text' + (a.anim === 'scroll' ? ' kh-ann-marquee' : '');
+    fillSpan(span, a, list[0]);
+    bar.appendChild(span);
+    addCountdown(bar, a);
+    addPoll(bar, a);
+    addReply(bar, a);
+    if (a.anim === 'sparkle') sparkles(bar);
+    if (link) {
+      bar.style.cursor = 'pointer';
+      bar.title = 'Open';
+      bar.onclick = function () { openLink(a, link); };
+      var go = document.createElement('span');
+      go.className = 'kh-ann-go';
+      go.textContent = '›';
+      bar.appendChild(go);
+    }
+    if (!a.pinned) {
+      var x = document.createElement('button');
+      x.textContent = '✕';
+      x.setAttribute('aria-label', 'Dismiss');
+      x.className = 'kh-ann-x';
+      x.onclick = function (ev) { ev.stopPropagation(); dismiss(a); };
+      bar.appendChild(x);
+    }
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+  function renderPopup(a, list, link) {
+    var overlay = document.createElement('div');
+    overlay.id = 'khAnnPop';
+    overlay.className = 'kh-ann-pop';
+    var card = document.createElement('div');
+    card.className = 'kh-ann-card' + (a.anim && a.anim !== 'none' ? ' kh-ann-' + a.anim : '');
+    card.style.background = bgFor(a);
+    if (a.anim === 'flow') card.style.backgroundSize = '220% 220%';
+    var icon = document.createElement('div');
+    icon.className = 'kh-ann-pop-icon';
+    icon.textContent = '📣';
+    card.appendChild(icon);
+    var span = document.createElement('div');
+    span.id = 'khAnnText';
+    span.className = 'kh-ann-pop-text';
+    fillSpan(span, a, list[0]);
+    card.appendChild(span);
+    var countRow = document.createElement('div');
+    countRow.style.marginTop = '12px';
+    addCountdown(countRow, a);
+    if (countRow.children.length) card.appendChild(countRow);
+    var extra = document.createElement('div');
+    extra.style.cssText = 'display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap';
+    addPoll(extra, a);
+    addReply(extra, a);
+    if (extra.children.length) card.appendChild(extra);
+    if (a.anim === 'sparkle') sparkles(card);
+    var row = document.createElement('div');
+    row.className = 'kh-ann-pop-row';
+    if (link) {
+      var open = document.createElement('button');
+      open.className = 'kh-ann-pop-btn';
+      open.textContent = 'Open ›';
+      open.onclick = function () { openLink(a, link); };
+      row.appendChild(open);
+    }
+    var ok = document.createElement('button');
+    ok.className = 'kh-ann-pop-btn kh-ann-pop-ok';
+    ok.textContent = 'OK';
+    ok.onclick = function () { if (a.pinned) cleanup(); else dismiss(a); };
+    row.appendChild(ok);
+    card.appendChild(row);
+    overlay.appendChild(card);
+    document.body.appendChild(overlay);
+  }
+  function render() {
+    cleanup();
+    var a = data;
+    if (!a || !a.active || a.paused || !msgs(a)[0]) return;
+    if (a.pages && a.pages !== 'all' && a.pages !== pageKey()) return;
+    if (a.startAt && Date.now() < a.startAt) {
+      expireTimer = setTimeout(render, Math.min(a.startAt - Date.now(), 2147483647));
+      return;
+    }
+    if (a.expiresAt && Date.now() > a.expiresAt) return;
+    if (a.audience && a.audience !== 'all') {
+      if (authUser === undefined) return;
+      if (a.audience === 'members' && !authUser) return;
+      if (a.audience === 'guests' && authUser) return;
+    }
+    if (!a.pinned) {
+      try { if (sessionStorage.getItem('khAnnDismissed') === String(a.updatedAt || '')) return; } catch (e) {}
+    }
+    injectStyle();
+    var list = msgs(a);
+    msgIdx = 0;
+    var link = safeLink(a.link);
+    if (a.mode === 'popup') renderPopup(a, list, link);
+    else renderBar(a, list, link);
+    countView(a);
+    if (a.confetti) confetti(a);
+    if (a.sound) ding();
+    if (a.expiresAt && a.expiresAt > Date.now()) {
+      expireTimer = setTimeout(render, Math.min(a.expiresAt - Date.now(), 2147483647));
+    }
+    if (list.length > 1) {
+      rotateTimer = setInterval(function () {
+        msgIdx = (msgIdx + 1) % list.length;
+        var el = document.getElementById('khAnnText');
+        if (!el) return;
+        el.style.opacity = '0';
+        setTimeout(function () { fillSpan(el, a, list[msgIdx]); el.style.opacity = '1'; }, 300);
+      }, 4000);
+    }
+  }
   function attach() {
     if (typeof firebase === 'undefined' || !firebase.apps || !firebase.apps.length) {
       if (++tries < 20) setTimeout(attach, 700);
       return;
     }
     try {
-      firebase.database().ref('settings/announcement').on('value', function (snap) {
-        var a = snap.val();
-        var old = document.getElementById('khAnnBar');
-        if (old) old.remove();
-        if (!a || !a.active || !a.text) return;
-        try { if (sessionStorage.getItem('khAnnDismissed') === String(a.updatedAt || '')) return; } catch (e) {}
-        var bar = document.createElement('div');
-        bar.id = 'khAnnBar';
-        bar.style.cssText = 'position:relative;z-index:99990;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 44px 10px 16px;color:#fff;font-family:Inter,system-ui,sans-serif;font-size:.85rem;font-weight:700;text-align:center;background:' + (GRADIENTS[a.style] || GRADIENTS.hot);
-        var span = document.createElement('span');
-        span.textContent = '📣 ' + a.text;
-        bar.appendChild(span);
-        var x = document.createElement('button');
-        x.textContent = '✕';
-        x.setAttribute('aria-label', 'Dismiss');
-        x.style.cssText = 'position:absolute;right:10px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.18);border:none;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:.7rem;line-height:1';
-        x.onclick = function () { try { sessionStorage.setItem('khAnnDismissed', String(a.updatedAt || '')); } catch (e) {} bar.remove(); };
-        bar.appendChild(x);
-        document.body.insertBefore(bar, document.body.firstChild);
-      });
-    } catch (e) {   }
+      firebase.database().ref('settings/announcement').on('value', function (snap) { data = snap.val(); render(); });
+      if (firebase.auth) firebase.auth().onAuthStateChanged(function (u) { authUser = u; render(); });
+      else authUser = null;
+    } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', attach); else attach();
-})();
+})();;;
 </script>
 
 
