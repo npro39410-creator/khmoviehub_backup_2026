@@ -144,13 +144,11 @@
             }, true);
 
             
-            const SANDBOX_ATTRS = 'allow-scripts allow-same-origin allow-presentation allow-forms allow-popups-to-escape-sandbox';
             function sandboxIframe(iframe) {
                 if (!iframe || iframe.__shielded) return;
                 iframe.__shielded = true;
-                iframe.setAttribute('sandbox', SANDBOX_ATTRS);
                 var khSrc = (iframe.getAttribute('src') || '');
-                if (khSrc.includes('youtube.com') || khSrc.includes('youtube-nocookie.com')) { iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin'); iframe.removeAttribute('sandbox'); return; } 
+                if (khSrc.includes('youtube.com') || khSrc.includes('youtube-nocookie.com')) { iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin'); return; } 
                 iframe.setAttribute('referrerpolicy', 'no-referrer');
             }
             const iframeObserver = new MutationObserver(function(muts) {
@@ -884,6 +882,7 @@
             vertical-align: middle;
             display: inline-block;
         }
+        .badge-khdub { background: linear-gradient(135deg, #e11d48, #f59e0b); color: #fff; font-size: .7rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; letter-spacing: .5px; white-space: nowrap; box-shadow: 0 4px 16px rgba(225,29,72,.45); flex-shrink: 0; align-self: center; cursor: pointer; }
         .video-info .title .badge-type.tvshow { background: rgba(247, 37, 133, 0.15); color: var(--accent); }
         .video-info .title .badge-type.private { background: rgba(239, 68, 68, 0.15); color: var(--danger); }
         .video-info .actions-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
@@ -1033,6 +1032,94 @@
             background: rgba(255, 255, 255, 0.08);
             color: var(--text-primary);
         }
+        .khmer-sub-notice .khmer-notice-actions .btn-khmer-download { transition: background .2s ease, color .2s ease, transform .12s ease; }
+        .khmer-sub-notice .khmer-notice-actions .btn-khmer-download:active { transform: scale(.94); }
+        .kh-sub-modal { position: fixed; inset: 0; z-index: 1300; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,.65); animation: khModalIn .18s ease; }
+        @keyframes khModalIn { from { opacity: 0; } to { opacity: 1; } }
+        .kh-sub-card { width: min(420px, 94vw); background: #141824; border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 20px; color: #fff; box-shadow: 0 24px 60px rgba(0,0,0,.6); animation: khCardIn .22s ease; }
+        @keyframes khCardIn { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .kh-sub-card h3 { margin: 0 0 4px; font-size: 1.15rem; }
+        .kh-sub-card p { margin: 0 0 14px; color: rgba(255,255,255,.65); font-size: .9rem; }
+        .kh-sync-row { display: flex; gap: 8px; }
+        .kh-sync-row input { flex: 1; min-width: 0; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); border-radius: 12px; color: #fff; font-size: 1.3rem; font-weight: 700; text-align: center; padding: 10px 8px; outline: none; }
+        .kh-sync-row input:focus { border-color: #f5c518; }
+        .kh-sync-row button, .kh-sub-card .kh-done { background: #f5c518; color: #111; border: 0; border-radius: 12px; font-weight: 800; padding: 10px 18px; cursor: pointer; }
+        .kh-sync-chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
+        .kh-sync-chips button { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 7px 13px; font-weight: 700; cursor: pointer; }
+        .kh-sync-preview { min-height: 52px; background: rgba(0,0,0,.4); border-radius: 12px; padding: 10px 14px; font-size: 1.05rem; font-weight: 700; display: flex; align-items: center; justify-content: center; text-align: center; margin-bottom: 12px; }
+        .kh-sub-card .kh-done { width: 100%; padding: 12px; }
+        .kh-size-range { width: 100%; accent-color: #f5c518; margin: 6px 0 10px; }
+        .kh-size-val { text-align: center; color: rgba(255,255,255,.65); font-size: .85rem; margin-bottom: 10px; }
+        .kh-size-presets { display: flex; gap: 6px; margin-bottom: 12px; }
+        .kh-size-presets button { flex: 1; background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 9px 0; font-weight: 800; cursor: pointer; }
+        .kh-size-preview { background: rgba(0,0,0,.4); border-radius: 12px; padding: 14px; text-align: center; font-weight: 700; margin-bottom: 12px; }
+        .kh-bg-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; font-weight: 700; }
+        .kh-bg-row b { color: #f5c518; }
+        .kh-bg-toggle { width: 52px; height: 28px; border-radius: 999px; border: 0; background: rgba(255,255,255,.18); position: relative; cursor: pointer; padding: 0; transition: background .2s ease; }
+        .kh-bg-toggle .kh-bg-knob { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: left .2s ease; }
+        .kh-bg-toggle.on { background: #10b981; }
+        .kh-bg-toggle.on .kh-bg-knob { left: 27px; }
+        .kh-options-card { max-height: 88vh; overflow-y: auto; }
+        .kh-opt-label { font-size: .72rem; letter-spacing: .09em; color: rgba(255,255,255,.55); font-weight: 700; margin: 16px 0 8px; display: flex; justify-content: space-between; align-items: baseline; }
+        .kh-opt-label span { color: #fff; font-size: .85rem; letter-spacing: 0; }
+        .kh-opt-sync { display: flex; gap: 8px; align-items: stretch; }
+        .kh-opt-sync button { flex: 0 0 56px; background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.14); border-radius: 12px; font-size: 1.4rem; font-weight: 700; cursor: pointer; }
+        .kh-opt-sync span { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 800; }
+        .kh-opt-colors { display: flex; gap: 8px; flex-wrap: wrap; }
+        .kh-opt-color { width: 34px; height: 34px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
+        .kh-opt-color.sel { border-color: #a855f7; box-shadow: 0 0 0 2px rgba(168,85,247,.45); }
+        .kh-opt-custom { background: conic-gradient(#ef4444, #facc15, #4ade80, #22d3ee, #a855f7, #ef4444); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.8); position: relative; overflow: hidden; }
+        .kh-opt-custom input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+        .kh-opt-preview { background: rgba(0,0,0,.4); border-radius: 12px; padding: 18px 14px; text-align: center; }
+        .kh-opt-btns { display: flex; gap: 6px; flex-wrap: wrap; }
+        .kh-opt-btns button { flex: 1; min-width: 64px; background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.14); border-radius: 10px; padding: 10px 6px; font-weight: 700; cursor: pointer; }
+        .kh-opt-btns button.sel { background: #a855f7; border-color: #a855f7; }
+        .kh-sub-card .kh-done-ghost { background: rgba(255,255,255,.08); color: #fff; margin-bottom: 8px; }
+        .kh-options-card { width: min(340px, 92vw); padding: 14px; }
+        .kh-options-card h3 { font-size: 1rem; margin-bottom: 0; }
+        .kh-opt-label { margin: 10px 0 5px; font-size: .66rem; }
+        .kh-opt-label span { font-size: .8rem; }
+        .kh-opt-sync button { flex-basis: 42px; font-size: 1.05rem; border-radius: 10px; }
+        .kh-opt-sync span { font-size: 1rem; }
+        .kh-options-card .kh-sync-row input { padding: 9px 11px; font-size: .95rem; }
+        .kh-options-card .kh-sync-row button { padding: 9px 13px; font-size: .9rem; }
+        .kh-options-card .kh-sync-preview { padding: 7px; font-size: .82rem; margin-top: 6px; }
+        .kh-options-card .kh-size-range { margin: 2px 0; }
+        .kh-opt-colors { gap: 6px; }
+        .kh-opt-color { width: 27px; height: 27px; }
+        .kh-opt-preview { padding: 11px 10px; }
+        .kh-opt-btns button { padding: 7px 4px; font-size: .82rem; }
+        .kh-options-card .kh-done { padding: 10px; font-size: .92rem; }
+        .kh-options-card .kh-done-ghost { margin-bottom: 6px; }
+        .kh-options-card { box-shadow: 0 20px 60px rgba(0,0,0,.65); scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.3) transparent; }
+        .kh-options-card::-webkit-scrollbar { width: 6px; }
+        .kh-options-card::-webkit-scrollbar-thumb { background: rgba(255,255,255,.3); border-radius: 999px; }
+        .kh-opt-head { position: sticky; top: -14px; z-index: 3; display: flex; align-items: center; justify-content: space-between; background: #141824; margin: -14px -14px 0; padding: 14px 14px 8px; border-bottom: 1px solid rgba(255,255,255,.07); }
+        .kh-opt-head h3 { margin: 0; }
+        .kh-opt-close { width: 30px; height: 30px; border-radius: 50%; border: 0; background: rgba(255,255,255,.1); color: #fff; font-size: 1.1rem; line-height: 1; cursor: pointer; flex: 0 0 auto; }
+        .kh-opt-foot { position: sticky; bottom: -14px; z-index: 3; background: #141824; margin: 12px -14px -14px; padding: 10px 14px 14px; border-top: 1px solid rgba(255,255,255,.07); }
+        .kh-opt-label { color: rgba(255,255,255,.68); }
+        #khOptionsPanel { justify-content: flex-end; padding: 0; background: rgba(0,0,0,.25); }
+        #khOptionsPanel .kh-options-card { height: 100%; max-height: 100%; border-radius: 0; border-top: 0; border-bottom: 0; border-right: 0; animation: khOptSlideIn .25s ease; }
+        @keyframes khOptSlideIn { from { transform: translateX(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+        .kh-sync-live { font-size: .82rem; color: rgba(255,255,255,.75); margin: 6px 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .kh-sync-src { font-size: .75rem; color: rgba(255,255,255,.55); margin: 0 0 8px; }
+        .kh-sync-src.live { color: #4ade80; }
+        .kh-opt-sync button { touch-action: none; -webkit-user-select: none; user-select: none; }
+        .kh-sync-lines { display: flex; flex-direction: column; gap: 6px; }
+        .kh-sync-line { text-align: left; background: rgba(255,255,255,.06); color: #fff; border: 1px solid rgba(255,255,255,.1); border-radius: 10px; padding: 9px 10px; font-size: .85rem; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .kh-sync-line b { color: #f5c518; font-weight: 800; }
+        .kh-sync-line.cur { background: rgba(168,85,247,.25); border-color: #a855f7; }
+        .kh-sub-scroll { position: absolute; left: 0; right: 0; bottom: var(--khSubBottom, 7%); z-index: 30; overflow: hidden; pointer-events: none; text-align: center; padding: 12px 0; background: linear-gradient(90deg, transparent, rgba(0,0,0,.55) 8%, rgba(0,0,0,.55) 92%, transparent); }
+        .kh-sub-scroll-inner { display: inline-block; white-space: nowrap; font-size: var(--khSubSize, 1.5rem); font-weight: var(--khSubWeight, 700); color: var(--khSubColor, #fff); font-family: var(--khSubFont, inherit); text-shadow: 0 2px 10px rgba(0,0,0,.95), 0 0 26px rgba(255,215,0,.35); will-change: transform; }
+        .kh-sub-scroll.normal .kh-sub-scroll-inner { display: block; text-align: center; white-space: normal; padding: 0 24px; }
+        .kh-sub-scroll:not(.normal) .kh-sub-scroll-inner { background: rgba(0,0,0,var(--khSubBgOp,.55)); padding: 6px 20px; border-radius: 999px; }
+        .kh-sub-scroll-inner { transition: font-size .2s ease, background .25s ease; }
+        .kh-sub-scroll.no-bg { background: transparent; }
+        .kh-sub-scroll.no-bg .kh-sub-scroll-inner { background: transparent; }
+        .kh-sub-scroll.no-outline .kh-sub-scroll-inner { text-shadow: none; }
+        @keyframes khSubScroll { 0% { transform: translateX(100vw); } 12% { transform: translateX(0); } 88% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+        @keyframes khSubFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
         .video-info .meta-grid {
             display: flex;
@@ -1758,6 +1845,111 @@
         .profile-header .profile-avatar.kh-frame-fire { box-shadow: 0 0 0 3px #ff5722, 0 0 22px rgba(255, 87, 34, .6) !important; }
         .profile-header .profile-avatar.kh-frame-ice { box-shadow: 0 0 0 3px #b3e5fc, 0 0 22px rgba(79, 195, 247, .55) !important; }
         .profile-header .profile-avatar.kh-frame-rainbow { animation: khFrameHue 2.6s linear infinite; }
+        .profile-header .profile-avatar.kh-frame-slime { box-shadow: 0 0 0 3px #4ade80, 0 0 22px rgba(74,222,128,.55) !important; }
+        .profile-header .profile-avatar.kh-frame-silver { box-shadow: 0 0 0 3px #e2e8f0, 0 0 22px rgba(226,232,240,.5) !important; }
+        .profile-header .profile-avatar.kh-frame-crystal { box-shadow: 0 0 0 3px #7dd3fc, 0 0 22px rgba(125,211,252,.55) !important; }
+        .profile-header .profile-avatar.kh-frame-fall { box-shadow: 0 0 0 3px #f59e0b, 0 0 22px rgba(245,158,11,.55) !important; }
+        .profile-header .profile-avatar.kh-frame-cat { box-shadow: 0 0 0 3px #f472b6, 0 0 22px rgba(244,114,182,.55) !important; }
+        .profile-header .profile-avatar.kh-frame-glow { box-shadow: 0 0 0 3px #ffffff, 0 0 22px rgba(255,255,255,.6) !important; }
+        .profile-header .profile-avatar.kh-frame-print { box-shadow: 0 0 0 3px #ffffff, 0 0 14px rgba(255,255,255,.5) !important; }
+        .profile-header .profile-avatar.kh-frame-emerald { box-shadow: 0 0 0 3px #10b981, 0 0 22px rgba(16,185,129,.55) !important; }
+        .profile-header .profile-avatar.kh-frame-ruby { box-shadow: 0 0 0 3px #ef4444, 0 0 22px rgba(239,68,68,.6) !important; }
+        .profile-header .profile-avatar.kh-frame-sapphire { box-shadow: 0 0 0 3px #3b82f6, 0 0 22px rgba(59,130,246,.55) !important; }
+        .profile-header .profile-avatar.kh-frame-amethyst { box-shadow: 0 0 0 3px #a855f7, 0 0 22px rgba(168,85,247,.55) !important; }
+        .profile-header .profile-avatar.kh-frame-ocean { box-shadow: 0 0 0 3px #06b6d4, 0 0 22px rgba(6,182,212,.55) !important; }
+        .profile-header .profile-avatar.kh-frame-sunset { box-shadow: 0 0 0 3px #f97316, 0 0 22px rgba(249,115,22,.6) !important; }
+        .profile-header .profile-avatar.kh-frame-lava { box-shadow: 0 0 0 3px #dc2626, 0 0 22px rgba(220,38,38,.6) !important; }
+        .profile-header .profile-avatar.kh-frame-mint { box-shadow: 0 0 0 3px #6ee7b7, 0 0 22px rgba(110,231,183,.55) !important; }
+        .profile-header .profile-avatar.kh-frame-rose { box-shadow: 0 0 0 3px #f43f5e, 0 0 22px rgba(244,63,94,.55) !important; }
+        .profile-header .profile-avatar.kh-frame-midnight { box-shadow: 0 0 0 3px #312e81, 0 0 22px rgba(49,46,129,.6) !important; }
+        .profile-header .profile-avatar.kh-frame-peach { box-shadow: 0 0 0 3px #fdba74, 0 0 22px rgba(253,186,116,.55) !important; }
+        .profile-header .profile-avatar.kh-frame-toxic { box-shadow: 0 0 0 3px #a3e635, 0 0 22px rgba(163,230,53,.55) !important; }
+        .profile-header .profile-avatar.kh-frame-img-on { overflow: visible; }
+        .profile-header .profile-avatar .kh-frame-img { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); pointer-events: none; z-index: 3; display: none; }
+        @keyframes khFxSpin { to { transform: rotate(360deg); } }
+        @keyframes khFxSpinRev { to { transform: rotate(-360deg); } }
+        @keyframes khFxBreathe { 0%,100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+        @keyframes khFxFlicker { 0%,100% { opacity: 1; } 18% { opacity: .5; } 36% { opacity: .95; } 54% { opacity: .35; } 72% { opacity: .85; } 90% { opacity: .6; } }
+        @keyframes khFxAngryMark { 0%,100% { transform: scale(1) rotate(-8deg) translateY(0); } 50% { transform: scale(1.22) rotate(8deg) translateY(-4px); } }
+        @keyframes khFxTwinkle2 { 0%,100% { opacity: .12; } 50% { opacity: 1; } }
+        @keyframes khFxSweep2 { 0% { background-position: 130% 0; } 100% { background-position: -130% 0; } }
+        @keyframes khFxGlowWrap { 0%,100% { filter: drop-shadow(0 0 4px rgba(251,191,36,.5)); } 50% { filter: drop-shadow(0 0 18px rgba(251,191,36,.95)); } }
+        @keyframes khFxZapWrap { 0%,100% { filter: drop-shadow(0 0 3px rgba(56,189,248,.6)); } 25% { filter: drop-shadow(0 0 16px rgba(56,189,248,1)) drop-shadow(0 0 24px rgba(168,85,247,.8)); } 50% { filter: drop-shadow(0 0 4px rgba(168,85,247,.7)); } 75% { filter: drop-shadow(0 0 20px rgba(56,189,248,1)); } }
+        @keyframes khFxHue { to { filter: hue-rotate(360deg); } }
+        @keyframes khFxFlameWrap { 0%,100% { filter: drop-shadow(0 0 6px rgba(255,107,53,.7)); } 30% { filter: drop-shadow(0 0 18px rgba(255,45,120,.9)); } 60% { filter: drop-shadow(0 0 10px rgba(247,197,72,.8)); } }
+        @keyframes khFxMoonWrap { 0%,100% { filter: drop-shadow(0 0 5px rgba(190,18,60,.55)); } 50% { filter: drop-shadow(0 0 16px rgba(190,18,60,.95)); } }
+        @keyframes khFxHoloWrap { 0%,100% { filter: drop-shadow(0 0 4px rgba(0,229,255,.55)); } 50% { filter: drop-shadow(0 0 16px rgba(0,229,255,.95)); } }
+        @keyframes khFxAngryWrap { 0%,100% { filter: drop-shadow(0 0 4px rgba(239,68,68,.6)); } 50% { filter: drop-shadow(0 0 18px rgba(239,68,68,1)); } }
+
+        .profile-header .profile-avatar.kh-frame-fx-glow { animation: khFxGlowWrap 1.8s ease-in-out infinite, khFxBreathe 2.4s ease-in-out infinite; }
+        .profile-header .profile-avatar.kh-frame-rainbow.kh-frame-fx-glow { animation: khFrameHue 2.6s linear infinite, khFxGlowWrap 1.8s ease-in-out infinite, khFxBreathe 2.4s ease-in-out infinite; }
+        .profile-header .profile-avatar.kh-frame-fx-glow::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; pointer-events: none; z-index: 5; background: conic-gradient(from 0deg, transparent 0deg, rgba(251,191,36,.95) 70deg, rgba(244,114,182,.95) 140deg, rgba(251,191,36,.95) 210deg, transparent 280deg, rgba(251,191,36,.95) 360deg); -webkit-mask: radial-gradient(circle, transparent 70%, #000 71%); mask: radial-gradient(circle, transparent 70%, #000 71%); animation: khFxSpin 2.6s linear infinite; }
+        .profile-header .profile-avatar.kh-frame-fx-glow::after { content: ''; position: absolute; inset: -6%; border-radius: 50%; pointer-events: none; z-index: 5; background: radial-gradient(circle 2.5px at 25% 12%, #ffe27a 98%, transparent), radial-gradient(circle 2px at 78% 22%, #fff 98%, transparent), radial-gradient(circle 2.5px at 88% 65%, #ffe27a 98%, transparent), radial-gradient(circle 2px at 12% 72%, #fff 98%, transparent), radial-gradient(circle 2.5px at 55% 8%, #ffe27a 98%, transparent), radial-gradient(circle 2px at 45% 88%, #fff 98%, transparent); animation: khFxTwinkle2 1s ease-in-out infinite; }
+        .profile-header .profile-avatar.kh-frame-fx-sparkle::before { content: ''; position: absolute; inset: -6%; border-radius: 50%; pointer-events: none; z-index: 5; background: radial-gradient(circle 3px at 20% 15%, #fff 98%, transparent), radial-gradient(circle 2.5px at 80% 25%, #ffd6f2 98%, transparent), radial-gradient(circle 2px at 90% 60%, #fff 98%, transparent), radial-gradient(circle 3px at 10% 70%, #ffd6f2 98%, transparent), radial-gradient(circle 2px at 50% 5%, #fff 98%, transparent), radial-gradient(circle 2.5px at 62% 92%, #fff 98%, transparent), radial-gradient(circle 2.5px at 38% 32%, #fff 98%, transparent), radial-gradient(circle 2px at 70% 52%, #ffd6f2 98%, transparent); animation: khFxSpin 5s linear infinite, khFxTwinkle2 0.9s ease-in-out infinite; }
+        .profile-header .profile-avatar.kh-frame-fx-sparkle::after { content: ''; position: absolute; inset: -6%; border-radius: 50%; pointer-events: none; z-index: 5; background: radial-gradient(circle 2.5px at 75% 10%, #fff 98%, transparent), radial-gradient(circle 2px at 15% 40%, #ffe27a 98%, transparent), radial-gradient(circle 2.5px at 85% 85%, #fff 98%, transparent), radial-gradient(circle 2px at 30% 90%, #fff 98%, transparent), radial-gradient(circle 2.5px at 45% 78%, #ffd6f2 98%, transparent), radial-gradient(circle 2px at 58% 18%, #fff 98%, transparent), radial-gradient(circle 2.5px at 22% 55%, #ffe27a 98%, transparent); animation: khFxSpinRev 7s linear infinite, khFxTwinkle2 0.9s ease-in-out .45s infinite; }
+        .profile-header .profile-avatar.kh-frame-fx-shine::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; pointer-events: none; z-index: 5; background: conic-gradient(from 0deg, transparent 0deg, rgba(255,255,255,.9) 50deg, transparent 110deg, rgba(125,211,252,.9) 200deg, transparent 260deg, rgba(255,255,255,.9) 360deg); -webkit-mask: radial-gradient(circle, transparent 70%, #000 71%); mask: radial-gradient(circle, transparent 70%, #000 71%); animation: khFxSpin 2s linear infinite; }
+        .profile-header .profile-avatar.kh-frame-fx-shine::after { content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; z-index: 5; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); background-size: 250% 100%; animation: khFxSweep2 1.5s ease-in-out infinite; }
+        .profile-header .profile-avatar.kh-frame-fx-electric { animation: khFxZapWrap 0.9s steps(2, end) infinite; }
+        .profile-header .profile-avatar.kh-frame-rainbow.kh-frame-fx-electric { animation: khFrameHue 2.6s linear infinite, khFxZapWrap 0.9s steps(2, end) infinite; }
+        .profile-header .profile-avatar.kh-frame-fx-electric::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; pointer-events: none; z-index: 5; background: conic-gradient(from 0deg, transparent 0deg, rgba(56,189,248,.95) 60deg, rgba(168,85,247,.95) 130deg, rgba(56,189,248,.95) 200deg, transparent 270deg, rgba(56,189,248,.95) 360deg); -webkit-mask: radial-gradient(circle, transparent 70%, #000 71%); mask: radial-gradient(circle, transparent 70%, #000 71%); animation: khFxSpin 1.2s linear infinite, khFxFlicker 0.9s steps(2, end) infinite; }
+        .profile-header .profile-avatar.kh-frame-fx-electric::after { content: ''; position: absolute; inset: -6%; border-radius: 50%; pointer-events: none; z-index: 5; background: radial-gradient(circle 2px at 30% 10%, #a5f3fc 98%, transparent), radial-gradient(circle 2px at 70% 18%, #e9d5ff 98%, transparent), radial-gradient(circle 2px at 85% 70%, #a5f3fc 98%, transparent), radial-gradient(circle 2px at 15% 75%, #e9d5ff 98%, transparent), radial-gradient(circle 2px at 55% 8%, #a5f3fc 98%, transparent), radial-gradient(circle 2px at 45% 88%, #e9d5ff 98%, transparent); animation: khFxSpinRev 5s linear infinite, khFxFlicker 0.7s steps(2, end) infinite; }
+        .profile-header .profile-avatar.kh-frame-fx-rainbow .kh-frame-img { animation: khFxHue 2s linear infinite; }
+        .profile-header .profile-avatar.kh-frame-fx-rainbow:not(.kh-frame-img-on):not(.kh-frame-rainbow) { animation: khFrameHue 3s linear infinite; }
+        .profile-header .profile-avatar.kh-frame-fx-rainbow::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; pointer-events: none; z-index: 5; background: conic-gradient(from 0deg, #ff004c, #ff8a00, #ffee00, #00c853, #2979ff, #aa00ff, #ff004c); -webkit-mask: radial-gradient(circle, transparent 70%, #000 71%); mask: radial-gradient(circle, transparent 70%, #000 71%); animation: khFxSpin 2s linear infinite; }
+        .profile-header .profile-avatar.kh-frame-fx-flame { animation: khFxFlameWrap 1.1s ease-in-out infinite, khFxBreathe 1.6s ease-in-out infinite; }
+        .profile-header .profile-avatar.kh-frame-fx-flame::before { content: ''; position: absolute; inset: -6px; border-radius: 50%; pointer-events: none; z-index: 5; background: conic-gradient(from 0deg, transparent 0deg, #ff6b35 50deg, #f7c548 110deg, #ff2d78 170deg, #ff6b35 230deg, transparent 300deg, #ff6b35 360deg); -webkit-mask: radial-gradient(circle, transparent 66%, #000 67%); mask: radial-gradient(circle, transparent 66%, #000 67%); filter: blur(1.5px); animation: khFxSpin 1.6s linear infinite, khFxFlicker 0.8s steps(2, end) infinite; }
+        .profile-header .profile-avatar.kh-frame-fx-flame::after { content: ''; position: absolute; inset: -6%; border-radius: 50%; pointer-events: none; z-index: 5; background: radial-gradient(circle 2.5px at 28% 12%, #ffb347 98%, transparent), radial-gradient(circle 2px at 72% 20%, #ff5e78 98%, transparent), radial-gradient(circle 2.5px at 85% 68%, #ffb347 98%, transparent), radial-gradient(circle 2px at 15% 70%, #ff5e78 98%, transparent), radial-gradient(circle 2.5px at 55% 8%, #ffb347 98%, transparent), radial-gradient(circle 2px at 45% 88%, #ff5e78 98%, transparent); animation: khFxSpin 4s linear infinite, khFxFlicker 0.6s steps(2, end) infinite; }
+        .profile-header .profile-avatar.kh-frame-fx-bloodmoon { animation: khFxMoonWrap 2.6s ease-in-out infinite, khFxBreathe 3.2s ease-in-out infinite; }
+        .profile-header .profile-avatar.kh-frame-fx-bloodmoon::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; pointer-events: none; z-index: 5; background: conic-gradient(from 0deg, transparent 0deg, rgba(190,18,60,.95) 80deg, rgba(0,0,0,.9) 160deg, rgba(127,29,29,.95) 240deg, transparent 310deg, rgba(190,18,60,.95) 360deg); -webkit-mask: radial-gradient(circle, transparent 68%, #000 69%); mask: radial-gradient(circle, transparent 68%, #000 69%); filter: blur(2px); animation: khFxSpin 4s linear infinite; }
+        .profile-header .profile-avatar.kh-frame-fx-bloodmoon::after { content: ''; position: absolute; inset: -6%; border-radius: 50%; pointer-events: none; z-index: 5; background: radial-gradient(circle 2px at 22% 18%, rgba(254,205,211,.9) 98%, transparent), radial-gradient(circle 1.5px at 80% 30%, rgba(254,205,211,.8) 98%, transparent), radial-gradient(circle 2px at 75% 80%, rgba(190,18,60,.9) 98%, transparent); animation: khFxTwinkle2 2s ease-in-out infinite; }
+        .profile-header .profile-avatar.kh-frame-fx-holo { animation: khFxHoloWrap 2s ease-in-out infinite; }
+        .profile-header .profile-avatar.kh-frame-fx-holo::before { content: ''; position: absolute; inset: -4px; border-radius: 50%; pointer-events: none; z-index: 5; border: 2px dashed rgba(0,229,255,.85); animation: khFxSpin 5s linear infinite; }
+        .profile-header .profile-avatar.kh-frame-fx-holo::after { content: ''; position: absolute; inset: 2px; border-radius: 50%; pointer-events: none; z-index: 5; border: 1.5px dotted rgba(165,243,252,.8); animation: khFxSpinRev 3.5s linear infinite; }
+        .profile-header .profile-avatar.kh-frame-fx-angry { animation: khFxAngryWrap 1.2s ease-in-out infinite, khFxBreathe 1.2s ease-in-out infinite; }
+        .profile-header .profile-avatar.kh-frame-fx-angry::before { content: '💢'; position: absolute; top: -8px; right: 0; font-size: 24px; line-height: 1; pointer-events: none; z-index: 6; animation: khFxAngryMark 0.7s ease-in-out infinite; }
+        .profile-header .profile-avatar.kh-frame-fx-angry::after { content: '!'; position: absolute; left: -2px; bottom: 4px; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: #111; font-size: 15px; font-weight: 800; text-align: center; line-height: 22px; pointer-events: none; z-index: 6; box-shadow: 0 0 8px rgba(0,0,0,.5); animation: khFxAngryMark 0.7s ease-in-out .15s infinite; }
+        @media (prefers-reduced-motion: reduce) { [class*="kh-frame-fx-"], [class*="kh-frame-fx-"]::before, [class*="kh-frame-fx-"]::after, .profile-header .profile-avatar.kh-frame-fx-rainbow .kh-frame-img, .profile-header .profile-avatar.kh-frame-fx-rainbow:not(.kh-frame-img-on):not(.kh-frame-rainbow) { animation: none !important; } }
+        .kh-frame-orb { position: absolute; inset: -14px; border-radius: 50%; pointer-events: none; z-index: 6; animation: khFxSpin 3.5s linear infinite; }
+        .kh-frame-orb-e { position: absolute; top: -4px; left: 50%; margin-left: -11px; font-size: 22px; line-height: 1; animation: khFxSpinRev 3.5s linear infinite; }
+        .kh-frame-orb2 { position: absolute; inset: -20px; border-radius: 50%; pointer-events: none; z-index: 6; animation: khFxSpinRev 3.5s linear infinite; }
+        .kh-frame-orb2-e { position: absolute; top: -4px; left: 50%; margin-left: -8px; font-size: 16px; line-height: 1; animation: khFxSpin 3.5s linear infinite; }
+        .profile-header .profile-avatar .kh-frame-orb-e { font-size: 16px; }
+        .profile-header .profile-avatar .kh-frame-orb2 { inset: -12px; }
+        .profile-header .profile-avatar .kh-frame-orb2-e { font-size: 14px; }
+        @media (prefers-reduced-motion: reduce) { .kh-frame-orb, .kh-frame-orb-e, .kh-frame-orb2, .kh-frame-orb2-e { animation: none !important; } }
+
+        @keyframes khFxAlive { 0% { transform: scale(1) rotate(0deg); box-shadow: 0 0 0 0 currentColor; } 30% { transform: scale(1.11) rotate(5deg); box-shadow: 0 0 0 12px transparent; } 60% { transform: scale(1.06) rotate(-5deg); box-shadow: 0 0 0 22px transparent; } 100% { transform: scale(1) rotate(0deg); box-shadow: 0 0 0 0 currentColor; } }
+        @keyframes khFxDrop { 0% { transform: translateY(-6px) scale(1); opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } 100% { transform: translateY(40px) scale(.75); opacity: 0; } }
+        @keyframes khFxSweatWrap { 0%,100% { filter: drop-shadow(0 0 4px rgba(56,189,248,.55)); } 50% { filter: drop-shadow(0 0 18px rgba(56,189,248,.95)); } }
+        @keyframes khFxFlareWrap { 0%,100% { filter: drop-shadow(0 0 6px rgba(251,191,36,.6)); } 50% { filter: drop-shadow(0 0 22px rgba(251,191,36,1)); } }
+        @keyframes khFxGhostWrap { 0%,100% { filter: drop-shadow(0 0 5px rgba(168,85,247,.55)); } 50% { filter: drop-shadow(0 0 18px rgba(168,85,247,.95)); } }
+
+        .kh-frame-fx-sweat::before { content: '?'; position: absolute; left: -2px; bottom: 4px; width: 22px; height: 22px; border-radius: 50%; background: #fff; color: #1e3a8a; font-size: 15px; font-weight: 800; text-align: center; line-height: 22px; pointer-events: none; z-index: 6; box-shadow: 0 0 8px rgba(0,0,0,.5); animation: khFxAngryMark 0.7s ease-in-out .15s infinite; }
+        .kh-frame-fx-sweat::after { content: '💧'; position: absolute; top: 0; right: 8px; font-size: 22px; line-height: 1; pointer-events: none; z-index: 6; animation: khFxDrop 1.4s ease-in infinite; }
+        .kh-frame-fx-flare::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; pointer-events: none; z-index: 5; background: conic-gradient(from 0deg, transparent 0deg, rgba(251,191,36,.95) 60deg, rgba(255,215,0,.95) 130deg, rgba(251,191,36,.95) 200deg, transparent 270deg, rgba(251,191,36,.95) 360deg); -webkit-mask: radial-gradient(circle, transparent 70%, #000 71%); mask: radial-gradient(circle, transparent 70%, #000 71%); animation: khFxSpin 1.8s linear infinite; }
+        .kh-frame-fx-flare::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; pointer-events: none; z-index: 5; background: repeating-conic-gradient(from 0deg, rgba(255,215,0,.95) 0deg 4deg, transparent 4deg 12deg); -webkit-mask: radial-gradient(circle, transparent 62%, #000 63%); mask: radial-gradient(circle, transparent 62%, #000 63%); animation: khFxSpinRev 3s linear infinite; }
+        .kh-frame-fx-ghost::before { content: ''; position: absolute; inset: -5px; border-radius: 50%; pointer-events: none; z-index: 5; background: conic-gradient(from 0deg, transparent 0deg, rgba(168,85,247,.9) 80deg, rgba(0,0,0,.9) 160deg, rgba(88,28,135,.9) 240deg, transparent 310deg, rgba(168,85,247,.9) 360deg); -webkit-mask: radial-gradient(circle, transparent 68%, #000 69%); mask: radial-gradient(circle, transparent 68%, #000 69%); filter: blur(3px); animation: khFxSpin 5s linear infinite; }
+        .kh-frame-fx-ghost::after { content: '💀'; position: absolute; top: -6px; right: 4px; font-size: 22px; line-height: 1; pointer-events: none; z-index: 6; animation: khFxAngryMark 1.4s ease-in-out infinite; }
+        .kh-frame-opt.kh-frame-fx-sweat::before { width: 16px; height: 16px; font-size: 11px; line-height: 16px; }
+        .kh-frame-opt.kh-frame-fx-sweat::after { font-size: 14px; }
+        .kh-frame-opt.kh-frame-fx-ghost::after { font-size: 14px; top: -4px; }
+
+        .profile-header .profile-avatar.kh-frame-fx-glow { animation: khFxGlowWrap 1.8s ease-in-out infinite, khFxAlive 2.2s ease-in-out infinite; border-radius: 50%; color: #fbbf24; }
+        .profile-header .profile-avatar.kh-frame-fx-sparkle { animation: khFxAlive 2.2s ease-in-out infinite; border-radius: 50%; color: #f0abfc; }
+        .profile-header .profile-avatar.kh-frame-fx-shine { animation: khFxAlive 2s ease-in-out infinite; border-radius: 50%; color: #e0f2fe; }
+        .profile-header .profile-avatar.kh-frame-fx-electric { animation: khFxZapWrap 0.9s steps(2, end) infinite, khFxAlive 1.6s ease-in-out infinite; border-radius: 50%; color: #38bdf8; }
+        .profile-header .profile-avatar.kh-frame-fx-rainbow { animation: khFxAlive 2.4s ease-in-out infinite; border-radius: 50%; color: #f472b6; }
+        .profile-header .profile-avatar.kh-frame-fx-flame { animation: khFxFlameWrap 1.1s ease-in-out infinite, khFxAlive 1.8s ease-in-out infinite; border-radius: 50%; color: #ff6b35; }
+        .profile-header .profile-avatar.kh-frame-fx-bloodmoon { animation: khFxMoonWrap 2.6s ease-in-out infinite, khFxAlive 3s ease-in-out infinite; border-radius: 50%; color: #be123c; }
+        .profile-header .profile-avatar.kh-frame-fx-holo { animation: khFxHoloWrap 2s ease-in-out infinite, khFxAlive 2.4s ease-in-out infinite; border-radius: 50%; color: #00e5ff; }
+        .profile-header .profile-avatar.kh-frame-fx-angry { animation: khFxAngryWrap 1.2s ease-in-out infinite, khFxAlive 1.6s ease-in-out infinite; border-radius: 50%; color: #ef4444; }
+        .profile-header .profile-avatar.kh-frame-fx-sweat { animation: khFxSweatWrap 1.8s ease-in-out infinite, khFxAlive 2s ease-in-out infinite; border-radius: 50%; color: #38bdf8; }
+        .profile-header .profile-avatar.kh-frame-fx-flare { animation: khFxFlareWrap 1.6s ease-in-out infinite, khFxAlive 1.8s ease-in-out infinite; border-radius: 50%; color: #fbbf24; }
+        .profile-header .profile-avatar.kh-frame-fx-ghost { animation: khFxGhostWrap 2.4s ease-in-out infinite, khFxAlive 3s ease-in-out infinite; border-radius: 50%; color: #a855f7; }
+        .profile-header .profile-avatar.kh-frame-rainbow.kh-frame-fx-glow { animation: khFrameHue 2.6s linear infinite, khFxGlowWrap 1.8s ease-in-out infinite, khFxAlive 2.2s ease-in-out infinite; }
+        .profile-header .profile-avatar.kh-frame-rainbow.kh-frame-fx-electric { animation: khFrameHue 2.6s linear infinite, khFxZapWrap 0.9s steps(2, end) infinite, khFxAlive 1.6s ease-in-out infinite; }
+
+
         @keyframes khFrameHue {
             0% { box-shadow: 0 0 0 3px #ff004c, 0 0 22px rgba(255, 0, 76, .55); }
             33% { box-shadow: 0 0 0 3px #ffee00, 0 0 22px rgba(0, 200, 83, .55); }
@@ -2141,6 +2333,125 @@
             .navbar { background: rgba(10,10,20,.95) !important; }
         }
     </style>
+<style id="kh-watch-profile-style">
+.kh-border-ember { border: 2px solid rgba(255,110,40,.85) !important; box-shadow: 0 0 22px rgba(255,90,0,.4), inset 0 0 18px rgba(255,110,40,.12) !important; }
+.kh-border-rock { border: 2px solid rgba(148,163,184,.9) !important; box-shadow: 0 0 14px rgba(148,163,184,.3) !important; }
+.kh-border-fall { border: 2px solid rgba(245,158,11,.85) !important; box-shadow: 0 0 22px rgba(245,158,11,.35) !important; }
+.kh-border-surge { border: 2px solid rgba(56,189,248,.9) !important; box-shadow: 0 0 26px rgba(56,189,248,.5), inset 0 0 16px rgba(56,189,248,.15) !important; animation: khBorderPulse 2s ease-in-out infinite; }
+.kh-border-rainy { border: 2px solid rgba(167,139,250,.85) !important; box-shadow: 0 0 22px rgba(139,92,246,.4) !important; }
+.kh-border-garden { border: 2px solid rgba(74,222,128,.85) !important; box-shadow: 0 0 22px rgba(74,222,128,.35), inset 0 0 18px rgba(244,114,182,.12) !important; }
+@keyframes khBorderPulse { 0%,100% { box-shadow: 0 0 18px rgba(56,189,248,.35); } 50% { box-shadow: 0 0 34px rgba(56,189,248,.65); } }
+.kh-font-classic { font-family: inherit !important; }
+.kh-font-bubbly { font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', cursive !important; }
+.kh-font-cartoon { font-family: 'Comic Sans MS', 'Chalkboard SE', cursive !important; font-weight: 800 !important; letter-spacing: .5px !important; }
+.kh-font-condensed { font-family: 'Arial Narrow', 'Helvetica Neue Condensed', sans-serif !important; letter-spacing: 1.5px !important; text-transform: uppercase !important; }
+.kh-font-handwritten { font-family: 'Segoe Script', 'Brush Script MT', 'Lucida Handwriting', cursive !important; }
+.kh-font-medieval { font-family: Papyrus, 'Palatino Linotype', fantasy !important; letter-spacing: 1px !important; }
+.kh-font-metal { font-family: Impact, 'Arial Black', sans-serif !important; letter-spacing: 2px !important; text-transform: uppercase !important; }
+.kh-font-pixel { font-family: 'Courier New', Courier, monospace !important; letter-spacing: 1px !important; }
+.kh-font-retro { font-family: Georgia, 'Times New Roman', serif !important; font-style: italic !important; }
+.kh-font-script { font-family: 'Brush Script MT', 'Segoe Script', cursive !important; }
+.kh-font-spooky { font-family: Chiller, Papyrus, fantasy !important; letter-spacing: 2px !important; }
+.kh-font-terminal { font-family: Consolas, 'Courier New', monospace !important; letter-spacing: .5px !important; }
+.kh-fx-solid { color: var(--khNameColor, #fff) !important; }
+.kh-fx-gradient { background: linear-gradient(90deg, var(--khNameColor, #fff), #f5c518) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+.kh-fx-neon { color: var(--khNameColor, #fff) !important; text-shadow: 0 0 6px var(--khNameColor, #fff), 0 0 18px var(--khNameColor, #fff), 0 0 32px var(--khNameColor, #fff) !important; }
+.kh-fx-toon { color: var(--khNameColor, #fff) !important; -webkit-text-stroke: 1px rgba(0,0,0,.65) !important; text-shadow: 2px 2px 0 rgba(0,0,0,.55) !important; }
+.kh-fx-pop { color: var(--khNameColor, #fff) !important; text-shadow: 3px 3px 0 rgba(0,0,0,.6), 6px 6px 0 rgba(0,0,0,.25) !important; }
+.kh-fx-gummy { color: var(--khNameColor, #fff) !important; font-weight: 900 !important; letter-spacing: 1px !important; text-shadow: 0 3px 0 rgba(0,0,0,.35) !important; }
+.kh-fx-prism { background: linear-gradient(90deg, #ff004c, #ff8a00, #ffee00, #00c853, #2979ff, #aa00ff) !important; -webkit-background-clip: text !important; background-clip: text !important; color: transparent !important; -webkit-text-fill-color: transparent !important; }
+@keyframes khBgShift { 0% { background-position: 0% 0%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 100%; } }
+.kh-bg-anim { background-size: 220% 220% !important; animation: khBgShift 6s ease-in-out infinite alternate; }
+@keyframes khBgSlide { 0% { background-position: 0 0; } 100% { background-position: 40px 20px; } }
+.kh-bg-pat { animation: khBgSlide 4s ease-in-out infinite alternate; }
+.kh-border-cat { border: 2px solid rgba(244,114,182,.85) !important; box-shadow: 0 0 22px rgba(244,114,182,.4), inset 0 0 18px rgba(244,114,182,.12) !important; }
+.kh-border-frog { border: 2px solid rgba(74,222,128,.85) !important; box-shadow: 0 0 22px rgba(74,222,128,.35) !important; }
+.kh-border-witch { border: 2px solid rgba(167,139,250,.9) !important; box-shadow: 0 0 26px rgba(139,92,246,.5), inset 0 0 16px rgba(139,92,246,.15) !important; }
+.kh-border-royal { border: 2px solid rgba(245,197,24,.9) !important; box-shadow: 0 0 26px rgba(245,197,24,.45), 0 0 34px rgba(56,189,248,.3) !important; }
+.kh-border-fox { border: 2px solid rgba(249,115,22,.85) !important; box-shadow: 0 0 22px rgba(249,115,22,.4) !important; }
+.kh-border-unicorn { border: 2px solid rgba(244,114,182,.8) !important; box-shadow: 0 0 22px rgba(244,114,182,.4), 0 0 30px rgba(167,139,250,.3) !important; }
+.kh-border-butterfly { border: 2px solid rgba(96,165,250,.85) !important; box-shadow: 0 0 22px rgba(96,165,250,.4) !important; }
+.kh-border-moon { border: 2px solid rgba(226,232,240,.85) !important; box-shadow: 0 0 22px rgba(226,232,240,.35), 0 0 30px rgba(167,139,250,.3) !important; }
+.kh-border-dragon { border: 2px solid rgba(139,92,246,.9) !important; box-shadow: 0 0 26px rgba(139,92,246,.5) !important; }
+.kh-border-flower { border: 2px solid rgba(74,222,128,.8) !important; box-shadow: 0 0 22px rgba(74,222,128,.35), 0 0 26px rgba(244,114,182,.25) !important; }
+.kh-border-volt-blue { border: 2px solid rgba(59,130,246,.9) !important; box-shadow: 0 0 24px rgba(59,130,246,.5), 0 0 34px rgba(147,197,253,.35) !important; }
+.kh-border-volt-green { border: 2px solid rgba(34,197,94,.9) !important; box-shadow: 0 0 24px rgba(34,197,94,.5) !important; }
+.kh-border-volt-gold { border: 2px solid rgba(245,158,11,.9) !important; box-shadow: 0 0 24px rgba(245,158,11,.5), 0 0 34px rgba(253,230,138,.3) !important; }
+.kh-border-animals { border: 2px solid rgba(251,191,36,.85) !important; box-shadow: 0 0 22px rgba(251,191,36,.35), 0 0 28px rgba(244,114,182,.25) !important; }
+.kh-border-fx { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3; overflow: hidden; border: 2px solid transparent; display: none; }
+.kh-border-fx-fire { display: block; border-color: rgba(255,110,40,.95); box-shadow: inset 0 0 26px rgba(255,90,0,.3); background-image: radial-gradient(circle, rgba(255,180,80,.95) 1px, transparent 1.5px), radial-gradient(circle, rgba(255,110,40,.75) 1.5px, transparent 2px); background-size: 70px 70px, 110px 110px; animation: khBfxRise 6s linear infinite, khBfxFlick 1.6s ease-in-out infinite; }
+.kh-border-fx-frost { display: block; border-color: rgba(125,211,252,.95); box-shadow: inset 0 0 26px rgba(56,189,248,.3); background-image: radial-gradient(circle, rgba(255,255,255,.95) 1px, transparent 1.5px), radial-gradient(circle, rgba(186,230,253,.8) 1.5px, transparent 2px); background-size: 70px 70px, 110px 110px; animation: khBfxFall 7s linear infinite, khBfxPulse 2.4s ease-in-out infinite; }
+.kh-border-fx-bloom { display: block; border-color: rgba(134,239,172,.9); box-shadow: inset 0 0 26px rgba(74,222,128,.28); background-image: radial-gradient(circle, rgba(249,168,212,.9) 1.5px, transparent 2px), radial-gradient(circle, rgba(134,239,172,.8) 1px, transparent 1.5px); background-size: 70px 70px, 110px 110px; animation: khBfxFall 9s linear infinite, khBfxPulse 3s ease-in-out infinite; }
+.kh-border-fx-magic { display: block; border-color: rgba(196,181,253,.95); box-shadow: inset 0 0 26px rgba(139,92,246,.35); background-image: radial-gradient(circle, rgba(233,213,255,.95) 1px, transparent 1.5px), radial-gradient(circle, rgba(196,181,253,.8) 1.5px, transparent 2px); background-size: 70px 70px, 110px 110px; animation: khBfxRise 8s linear infinite, khBfxPulse 2.6s ease-in-out infinite; }
+.kh-border-fx-volt { display: block; border-color: rgba(165,243,252,.95); box-shadow: inset 0 0 26px rgba(34,211,238,.3); background-image: radial-gradient(circle, rgba(255,255,255,.95) 1px, transparent 1.5px), radial-gradient(circle, rgba(165,243,252,.8) 1.5px, transparent 2px); background-size: 70px 70px, 110px 110px; animation: khBfxRise 5s linear infinite, khBfxFlick 1.1s ease-in-out infinite; }
+.kh-border-fx-gold { display: block; border-color: rgba(253,224,71,.95); box-shadow: inset 0 0 26px rgba(245,197,24,.3); background-image: radial-gradient(circle, rgba(253,230,138,.95) 1px, transparent 1.5px), radial-gradient(circle, rgba(251,191,36,.8) 1.5px, transparent 2px); background-size: 70px 70px, 110px 110px; animation: khBfxRise 7s linear infinite, khBfxPulse 2.8s ease-in-out infinite; }
+.kh-border-fx-glow { display: block; border-color: rgba(226,232,240,.9); box-shadow: inset 0 0 22px rgba(148,163,184,.25); animation: khBfxPulse 3s ease-in-out infinite; }
+@keyframes khBfxRise { 0% { background-position: 0 0, 0 0; } 100% { background-position: 0 -140px, 0 -110px; } }
+@keyframes khBfxFall { 0% { background-position: 0 0, 0 0; } 100% { background-position: 0 140px, 0 110px; } }
+@keyframes khBfxPulse { 0%,100% { filter: brightness(1); } 50% { filter: brightness(1.35); } }
+@keyframes khBfxFlick { 0%,100% { filter: brightness(1); } 20% { filter: brightness(1.5); } 40% { filter: brightness(1.1); } 60% { filter: brightness(1.45); } 80% { filter: brightness(1.15); } }
+@property --kh-ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+.kh-bg-scene-nebula { background: radial-gradient(circle, rgba(255,255,255,1) 1.5px, transparent 2px), radial-gradient(circle, rgba(196,181,253,.9) 1px, transparent 1.5px), radial-gradient(circle at 28% 22%, rgba(192,38,211,.75), transparent 62%), radial-gradient(circle at 80% 75%, rgba(37,99,235,.7), transparent 62%), linear-gradient(160deg, #0b0620, #1b0a33 60%, #070314) !important; background-size: 70px 70px, 110px 110px, 210% 210%, 210% 210%, 100% 100% !important; animation: khBgNebula 12s ease-in-out infinite alternate; }
+.kh-bg-scene-ember { background: radial-gradient(circle, rgba(255,200,100,1) 2px, transparent 2.5px), radial-gradient(circle, rgba(255,130,50,.9) 1.5px, transparent 2px), radial-gradient(circle at 50% 115%, rgba(234,88,12,.85), transparent 68%), linear-gradient(180deg, #16060a, #260c06 60%, #0d0305) !important; background-size: 70px 70px, 110px 110px, 100% 100%, 100% 100% !important; animation: khBgEmber 5s linear infinite; }
+.kh-bg-scene-snow { background: radial-gradient(circle, rgba(255,255,255,1) 2px, transparent 2.5px), radial-gradient(circle, rgba(186,230,253,.85) 1.5px, transparent 2px), radial-gradient(circle, rgba(248,113,113,.55) 3px, transparent 4px), radial-gradient(circle at 50% -15%, rgba(56,189,248,.55), transparent 62%), linear-gradient(180deg, #06121f, #0b1e33 60%, #050d16) !important; background-size: 70px 70px, 110px 110px, 150px 150px, 100% 100%, 100% 100% !important; animation: khBgSnow 7s linear infinite; }
+.kh-bg-scene-ocean { background: radial-gradient(circle, rgba(224,242,254,.9) 1.5px, transparent 2px), radial-gradient(circle, rgba(125,211,252,.7) 1px, transparent 1.5px), linear-gradient(120deg, #062a33, #0e6b7d, #0a4a6e, #062a33) !important; background-size: 80px 80px, 120px 120px, 230% 230% !important; animation: khBgOcean 8s ease-in-out infinite alternate; }
+.kh-bg-scene-neon { background: repeating-linear-gradient(0deg, rgba(34,211,238,.45) 0, rgba(34,211,238,.45) 1.5px, transparent 1.5px, transparent 32px), repeating-linear-gradient(90deg, rgba(236,72,153,.4) 0, rgba(236,72,153,.4) 1.5px, transparent 1.5px, transparent 32px), radial-gradient(circle at 50% 0%, rgba(147,51,234,.7), transparent 68%), linear-gradient(180deg, #0d0618, #1a0b33 60%, #07030f) !important; background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100% !important; animation: khBgNeon 4s linear infinite; }
+.kh-bg-scene-bloodmoon { background: radial-gradient(circle, rgba(254,202,202,.95) 1.5px, transparent 2px), radial-gradient(circle at 80% 54%, rgba(239,68,68,.95), rgba(185,28,28,.55) 22%, transparent 48%), radial-gradient(circle at 20% 85%, rgba(127,29,29,.7), transparent 62%), linear-gradient(180deg, #170508, #2a0a10 60%, #0d0305) !important; background-size: 90px 90px, 100% 100%, 100% 100%, 100% 100% !important; animation: khBgBloodmoon 10s ease-in-out infinite alternate; }
+.kh-bg-scene-swirl { background: radial-gradient(circle, rgba(255,255,255,.95) 1px, transparent 1.5px), conic-gradient(from var(--kh-ang) at 50% 42%, rgba(124,58,237,.7), rgba(34,211,238,.6), rgba(236,72,153,.55), rgba(124,58,237,.7)), radial-gradient(circle at 50% 42%, rgba(34,211,238,.55), transparent 42%), linear-gradient(180deg, #0a0620, #140a30 60%, #060312) !important; background-size: 90px 90px, 100% 100%, 100% 100%, 100% 100% !important; animation: khBgSwirl 9s linear infinite; }
+.kh-bg-scene-surge { background: radial-gradient(circle, rgba(253,230,138,1) 2px, transparent 2.5px), radial-gradient(circle, rgba(251,191,36,.85) 1.5px, transparent 2px), radial-gradient(circle at 50% 115%, rgba(245,158,11,.9), transparent 68%), linear-gradient(180deg, #170f04, #2a1a05 60%, #0d0802) !important; background-size: 70px 70px, 110px 110px, 100% 100%, 100% 100% !important; animation: khBgSurge 4s linear infinite; }
+.kh-bg-scene-ki { background: radial-gradient(circle, rgba(187,247,208,1) 2px, transparent 2.5px), radial-gradient(circle, rgba(74,222,128,.85) 1.5px, transparent 2px), radial-gradient(circle at 50% 115%, rgba(34,197,94,.9), transparent 68%), linear-gradient(180deg, #04170b, #072a12 60%, #020d05) !important; background-size: 70px 70px, 110px 110px, 100% 100%, 100% 100% !important; animation: khBgKi 4s linear infinite; }
+.kh-bg-scene-cyber { background: radial-gradient(circle, rgba(216,180,254,.95) 1.5px, transparent 2px), repeating-linear-gradient(0deg, rgba(168,85,247,.35) 0, rgba(168,85,247,.35) 1px, transparent 1px, transparent 28px), radial-gradient(circle at 50% 0%, rgba(147,51,234,.75), transparent 68%), linear-gradient(180deg, #0d0618, #1a0b33 60%, #07030f) !important; background-size: 80px 80px, 100% 100%, 100% 100%, 100% 100% !important; animation: khBgCyber 5s linear infinite; }
+@keyframes khBgNebula { 0% { background-position: 0 0, 0 0, 0% 0%, 100% 100%, 0 0; } 100% { background-position: 0 -70px, 0 -110px, 100% 100%, 0% 0%, 0 0; } }
+@keyframes khBgEmber { 0% { background-position: 0 0, 0 0, 50% 50%, 0 0; } 100% { background-position: 0 -140px, 0 -110px, 50% 50%, 0 0; } }
+@keyframes khBgSnow { 0% { background-position: 0 0, 0 0, 0 0, 50% 50%, 0 0; } 100% { background-position: 0 140px, 0 110px, 0 150px, 50% 50%, 0 0; } }
+@keyframes khBgOcean { 0% { background-position: 0 0, 0 0, 0% 50%; } 100% { background-position: 0 -80px, 0 -120px, 100% 50%; } }
+@keyframes khBgNeon { 0% { background-position: 0 0, 0 0, 50% 50%, 0 0; } 100% { background-position: 0 32px, 0 0, 50% 50%, 0 0; } }
+@keyframes khBgBloodmoon { 0% { background-position: 0 0, 50% 50%, 50% 50%, 0 0; } 100% { background-position: 0 -90px, 50% 50%, 50% 50%, 0 0; } }
+@keyframes khBgSwirl { 0% { --kh-ang: 0deg; background-position: 0 0, 50% 50%, 50% 50%, 0 0; } 100% { --kh-ang: 360deg; background-position: 0 -90px, 50% 50%, 50% 50%, 0 0; } }
+@keyframes khBgSurge { 0% { background-position: 0 0, 0 0, 50% 50%, 0 0; } 100% { background-position: 0 -140px, 0 -110px, 50% 50%, 0 0; } }
+@keyframes khBgKi { 0% { background-position: 0 0, 0 0, 50% 50%, 0 0; } 100% { background-position: 0 -140px, 0 -110px, 50% 50%, 0 0; } }
+@keyframes khBgCyber { 0% { background-position: 0 0, 0 0, 50% 50%, 0 0; } 100% { background-position: 0 -80px, 0 28px, 50% 50%, 0 0; } }
+.kh-bg-scene-hare { background: radial-gradient(circle, rgba(248,113,113,.6) 2px, transparent 3px), radial-gradient(circle at 42% 60%, rgba(255,45,45,1), transparent 7%), radial-gradient(circle at 58% 60%, rgba(255,45,45,1), transparent 7%), radial-gradient(circle at 50% 40%, rgba(153,27,27,.75), transparent 62%), linear-gradient(180deg, #170305, #2a060a 60%, #0d0204) !important; background-size: 110px 110px, 100% 100%, 100% 100%, 100% 100%, 100% 100% !important; animation: khBgHare 8s ease-in-out infinite alternate; }
+.kh-bg-scene-souls { background: radial-gradient(circle, rgba(204,251,241,.85) 2px, transparent 3px), radial-gradient(circle, rgba(94,234,212,.6) 3px, transparent 4px), radial-gradient(circle at 50% 55%, rgba(13,148,136,.6), transparent 65%), linear-gradient(180deg, #03140f, #06231c 60%, #020d09) !important; background-size: 90px 90px, 140px 140px, 100% 100%, 100% 100% !important; animation: khBgSouls 9s linear infinite; }
+.kh-bg-scene-combat { background: radial-gradient(circle, rgba(255,255,255,.95) 1.5px, transparent 2px), radial-gradient(circle at 18% 45%, rgba(124,58,237,.8), transparent 58%), radial-gradient(circle at 82% 45%, rgba(236,72,153,.8), transparent 58%), linear-gradient(180deg, #12061f, #1e0a33 60%, #0a0314) !important; background-size: 80px 80px, 100% 100%, 100% 100%, 100% 100% !important; animation: khBgCombat 5s linear infinite; }
+.kh-bg-scene-sushi { background: radial-gradient(circle, rgba(251,146,60,.95) 3px, transparent 4px), radial-gradient(circle, rgba(255,255,255,.9) 2.5px, transparent 3.5px), radial-gradient(circle, rgba(74,222,128,.8) 2px, transparent 3px), radial-gradient(circle at 50% 0%, rgba(244,114,182,.5), transparent 62%), linear-gradient(180deg, #1a0d12, #2a1220 60%, #120710) !important; background-size: 90px 90px, 120px 120px, 150px 150px, 100% 100%, 100% 100% !important; animation: khBgSushi 8s linear infinite; }
+.kh-bg-scene-shuriken { background: radial-gradient(circle, rgba(253,224,71,1) 2.5px, transparent 3.5px), radial-gradient(circle, rgba(250,204,21,.85) 1.5px, transparent 2px), radial-gradient(circle at 50% 45%, rgba(202,138,4,.7), transparent 62%), linear-gradient(180deg, #171106, #2a1e05 60%, #0d0902) !important; background-size: 80px 80px, 120px 120px, 100% 100%, 100% 100% !important; animation: khBgShuriken 4s linear infinite; }
+.kh-bg-scene-relic { background: radial-gradient(circle, rgba(249,168,212,1) 1.5px, transparent 2px), radial-gradient(circle at 50% 42%, rgba(236,72,153,.85), rgba(190,24,93,.5) 30%, transparent 58%), radial-gradient(circle at 50% 110%, rgba(219,39,119,.6), transparent 65%), linear-gradient(180deg, #1a0612, #2a0a1e 60%, #12040d) !important; background-size: 80px 80px, 100% 100%, 100% 100%, 100% 100% !important; animation: khBgRelic 6s linear infinite; }
+.kh-bg-scene-fighter { background: radial-gradient(circle, rgba(255,255,255,.95) 1.5px, transparent 2px), radial-gradient(circle at 50% 45%, rgba(250,204,21,.75), rgba(239,68,68,.45) 35%, transparent 60%), radial-gradient(circle at 50% 0%, rgba(59,130,246,.6), transparent 65%), linear-gradient(180deg, #0a1030, #141a45 60%, #060818) !important; background-size: 80px 80px, 100% 100%, 100% 100%, 100% 100% !important; animation: khBgFighter 5s linear infinite; }
+.kh-bg-scene-d20 { background: radial-gradient(circle, rgba(253,230,138,1) 1.5px, transparent 2px), radial-gradient(circle at 50% 42%, rgba(245,197,24,.8), rgba(168,85,247,.45) 38%, transparent 62%), radial-gradient(circle at 50% 110%, rgba(124,58,237,.6), transparent 65%), linear-gradient(180deg, #12061f, #1e0a33 60%, #0a0314) !important; background-size: 80px 80px, 100% 100%, 100% 100%, 100% 100% !important; animation: khBgD20 6s linear infinite; }
+.kh-bg-scene-cycles { background: repeating-linear-gradient(0deg, rgba(239,68,68,.5) 0, rgba(239,68,68,.5) 2px, transparent 2px, transparent 46px), radial-gradient(circle, rgba(254,202,202,.95) 1.5px, transparent 2px), radial-gradient(circle at 50% 100%, rgba(220,38,38,.65), transparent 62%), linear-gradient(180deg, #0a0205, #170408 60%, #050102) !important; background-size: 100% 100%, 90px 90px, 100% 100%, 100% 100% !important; animation: khBgCycles 3.5s linear infinite; }
+.kh-bg-scene-darkmoon { background: radial-gradient(circle, rgba(226,232,240,.95) 1.5px, transparent 2px), radial-gradient(circle at 80% 54%, rgba(226,232,240,.95), rgba(148,163,184,.55) 22%, transparent 48%), radial-gradient(circle at 20% 85%, rgba(71,85,105,.7), transparent 62%), linear-gradient(180deg, #0b0e14, #161c26 60%, #07090e) !important; background-size: 90px 90px, 100% 100%, 100% 100%, 100% 100% !important; animation: khBgDarkmoon 10s ease-in-out infinite alternate; }
+@keyframes khBgHare { 0% { background-position: 0 0, 50% 50%, 50% 50%, 50% 50%, 0 0; } 100% { background-position: 0 -110px, 50% 50%, 50% 50%, 50% 50%, 0 0; } }
+@keyframes khBgSouls { 0% { background-position: 0 0, 0 0, 50% 50%, 0 0; } 100% { background-position: 0 -90px, 0 -140px, 50% 50%, 0 0; } }
+@keyframes khBgCombat { 0% { background-position: 0 0, 50% 50%, 50% 50%, 0 0; } 100% { background-position: 0 -80px, 50% 50%, 50% 50%, 0 0; } }
+@keyframes khBgSushi { 0% { background-position: 0 0, 0 0, 0 0, 50% 50%, 0 0; } 100% { background-position: 0 90px, 0 120px, 0 150px, 50% 50%, 0 0; } }
+@keyframes khBgShuriken { 0% { background-position: 0 0, 0 0, 50% 50%, 0 0; } 100% { background-position: 80px -80px, -120px -120px, 50% 50%, 0 0; } }
+@keyframes khBgRelic { 0% { background-position: 0 0, 50% 50%, 50% 50%, 0 0; } 100% { background-position: 0 -80px, 50% 50%, 50% 50%, 0 0; } }
+@keyframes khBgFighter { 0% { background-position: 0 0, 50% 50%, 50% 50%, 0 0; } 100% { background-position: 0 -80px, 50% 50%, 50% 50%, 0 0; } }
+@keyframes khBgD20 { 0% { background-position: 0 0, 50% 50%, 50% 50%, 0 0; } 100% { background-position: 0 -80px, 50% 50%, 50% 50%, 0 0; } }
+@keyframes khBgCycles { 0% { background-position: 0 0, 0 0, 50% 50%, 0 0; } 100% { background-position: 0 46px, 90px 0, 50% 50%, 0 0; } }
+@keyframes khBgDarkmoon { 0% { background-position: 0 0, 50% 50%, 50% 50%, 0 0; } 100% { background-position: 0 -90px, 50% 50%, 50% 50%, 0 0; } }
+.kh-bg-fx { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 4; overflow: hidden; }
+.kh-bg-fx span { position: absolute; line-height: 1; will-change: transform, opacity, top, left; text-shadow: 0 2px 12px rgba(0,0,0,.5); }
+@keyframes khCharRise { 0% { top: 104%; opacity: 0; transform: translateX(0) rotate(-7deg); } 12% { opacity: 1; } 50% { transform: translateX(18px) rotate(7deg); } 88% { opacity: 1; } 100% { top: -18%; opacity: 0; transform: translateX(-14px) rotate(-7deg); } }
+@keyframes khCharFall { 0% { top: -18%; opacity: 0; transform: translateX(0) rotate(7deg); } 12% { opacity: 1; } 50% { transform: translateX(-18px) rotate(-7deg); } 88% { opacity: 1; } 100% { top: 104%; opacity: 0; transform: translateX(14px) rotate(7deg); } }
+@keyframes khCharSpin { 0% { top: 104%; opacity: 0; transform: rotate(0deg); } 12% { opacity: 1; } 88% { opacity: 1; } 100% { top: -18%; opacity: 0; transform: rotate(720deg); } }
+@keyframes khCharRace { 0% { left: -20%; opacity: 0; transform: translateY(0); } 10% { opacity: 1; } 50% { transform: translateY(-8px); } 90% { opacity: 1; } 100% { left: 104%; opacity: 0; transform: translateY(0); } }
+@keyframes khCharPeek { 0%,100% { bottom: -8%; opacity: 0; transform: translateY(70%) rotate(-4deg); } 18% { opacity: 1; } 32%,68% { bottom: 2%; opacity: 1; transform: translateY(0) rotate(3deg); } 84% { opacity: 1; } }
+@keyframes khCharPulse { 0%,100% { transform: scale(.75) rotate(-5deg); opacity: .55; } 50% { transform: scale(1.3) rotate(5deg); opacity: 1; } }
+@keyframes khCharFloat { 0%,100% { transform: translateY(10px) rotate(-6deg); opacity: .8; } 50% { transform: translateY(-16px) rotate(6deg); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+.kh-bg-fx { display: none !important; }
+}
+.kh-bg-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3; border-radius: inherit; }
+@media (prefers-reduced-motion: reduce) {
+.kh-bg-canvas { display: none !important; }
+}
+        .profile-header .kh-card-scene { position: absolute; inset: 0; z-index: 0; border-radius: inherit; }
+        .profile-header .kh-card-banner { position: absolute; inset: 0; z-index: 1; background-size: cover; background-position: center; border-radius: inherit; }
+        .profile-header > *:not(.kh-bg-canvas):not(.kh-bg-fx):not(.kh-border-fx):not(.kh-card-scene):not(.kh-card-banner) { position: relative; z-index: 5; }
+        .profile-box .close-profile { z-index: 6; }
+</style>
 </head>
 <body>
 
@@ -2341,6 +2652,9 @@
                     <div class="video-wrapper" id="videoWrapper">
                         
                     </div>
+                    <div class="kh-sub-scroll" id="khSubScroll" style="display:none;">
+                        <div class="kh-sub-scroll-inner" id="khSubScrollText"></div>
+                    </div>
                     
                 </div>
             </div>
@@ -2385,6 +2699,96 @@
                         <button class="btn btn-khmer-download" onclick="downloadKhmerSubtitle()" title="Download .vtt file">
                             <i class="fas fa-download"></i>
                         </button>
+                        <button class="btn btn-khmer-download" id="khSubPauseBtn" onclick="khToggleSubPause()" title="Freeze the subtitles where they are">⏸ Pause</button>
+                        <button class="btn btn-khmer-download" id="khSubModeBtn" onclick="khToggleSubMode()" title="Switch scrolling / normal subtitles">
+                            🔄 Scroll
+                        </button>
+                        <button class="btn btn-khmer-download" onclick="khOptionsOpen()" title="Subtitle options — sync, size, position, color, font, background">⚙️ Options</button>
+                    </div>
+                </div>
+                <div class="kh-sub-modal" id="khOptionsPanel" style="display:none;" onclick="if(event.target===this)khOptionsClose()">
+                    <div class="kh-sub-card kh-options-card">
+                        <div class="kh-opt-head"><h3>&lsaquo; Subtitle options</h3><button class="kh-opt-close" onclick="khOptionsClose()" title="Close">&times;</button></div>
+                        <div class="kh-opt-label">SYNC <span id="khOptSyncVal">0.00s</span></div>
+                        <div class="kh-opt-sync">
+                            <button onpointerdown="khOptHoldStart(-0.1)" onpointerup="khOptHoldStop()" onpointerleave="khOptHoldStop()" onpointercancel="khOptHoldStop()" oncontextmenu="return false" title="Tap: 0.1s earlier — hold: keep moving">&minus;</button>
+                            <span id="khOptSyncMid">0.00s</span>
+                            <button onpointerdown="khOptHoldStart(0.1)" onpointerup="khOptHoldStop()" onpointerleave="khOptHoldStop()" onpointercancel="khOptHoldStop()" oncontextmenu="return false" title="Tap: 0.1s later — hold: keep moving">+</button>
+                        </div>
+                        <input class="kh-size-range" id="khOptSyncRange" type="range" min="-10" max="10" step="0.1" value="0" oninput="khOptSyncSlider(this.value)" />
+                        <div class="kh-sync-live" id="khOptSyncLive">subs at 0:00</div>
+                        <div class="kh-sync-src" id="khOptSyncSrc"></div>
+                        <div class="kh-sync-chips">
+                            <button onclick="khOptSync(-1)">&minus;1s</button>
+                            <button onclick="khOptSync(-0.5)">&minus;0.5s</button>
+                            <button onclick="khOptSyncReset()">Reset</button>
+                            <button onclick="khOptSync(0.5)">+0.5s</button>
+                            <button onclick="khOptSync(1)">+1s</button>
+                        </div>
+                        <div class="kh-opt-label">TAP THE LINE YOU HEAR</div>
+                        <div class="kh-sync-lines" id="khOptSyncLines"></div>
+                        <div class="kh-opt-label">JUMP TO TIME</div>
+                        <div class="kh-sync-row">
+                            <input id="khOptJumpInput" type="text" placeholder="2:26" enterkeyhint="go" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="khOptJumpPreview()" onkeydown="if(event.key==='Enter')khOptJumpApply()" />
+                            <button onclick="khOptJumpApply()">Jump</button>
+                        </div>
+                        <div class="kh-sync-chips">
+                            <button onclick="khOptJumpChip(300)">5:00</button>
+                            <button onclick="khOptJumpChip(600)">10:00</button>
+                            <button onclick="khOptJumpChip(900)">15:00</button>
+                            <button onclick="khOptJumpChip(1800)">30:00</button>
+                            <button onclick="khOptJumpChip(3600)">1:00:00</button>
+                        </div>
+                        <div class="kh-sync-preview" id="khOptJumpPreview">Type the video time to preview the line</div>
+                        <div class="kh-opt-label">TEXT SIZE <span id="khOptSizeVal">100%</span></div>
+                        <input class="kh-size-range" id="khOptSizeRange" type="range" min="50" max="150" step="5" value="100" oninput="khOptSize(this.value)" onchange="khOptSizeSave(this.value)" />
+                        <div class="kh-opt-label">VERTICAL POSITION <span id="khOptPosVal">0%</span></div>
+                        <input class="kh-size-range" id="khOptPosRange" type="range" min="0" max="100" step="5" value="0" oninput="khOptPos(this.value)" onchange="khOptPosSave(this.value)" />
+                        <div class="kh-opt-label">COLOR</div>
+                        <div class="kh-opt-colors">
+                            <button class="kh-opt-color sel" data-c="#ffffff" style="background:#ffffff" onclick="khOptColor('#ffffff')" title="White"></button>
+                            <button class="kh-opt-color" data-c="#e5e5e5" style="background:#e5e5e5" onclick="khOptColor('#e5e5e5')" title="Light grey"></button>
+                            <button class="kh-opt-color" data-c="#9ca3af" style="background:#9ca3af" onclick="khOptColor('#9ca3af')" title="Grey"></button>
+                            <button class="kh-opt-color" data-c="#facc15" style="background:#facc15" onclick="khOptColor('#facc15')" title="Yellow"></button>
+                            <button class="kh-opt-color" data-c="#fb923c" style="background:#fb923c" onclick="khOptColor('#fb923c')" title="Orange"></button>
+                            <button class="kh-opt-color" data-c="#4ade80" style="background:#4ade80" onclick="khOptColor('#4ade80')" title="Green"></button>
+                            <button class="kh-opt-color" data-c="#22d3ee" style="background:#22d3ee" onclick="khOptColor('#22d3ee')" title="Cyan"></button>
+                            <button class="kh-opt-color" data-c="#f472b6" style="background:#f472b6" onclick="khOptColor('#f472b6')" title="Pink"></button>
+                            <button class="kh-opt-color" data-c="#ef4444" style="background:#ef4444" onclick="khOptColor('#ef4444')" title="Red"></button>
+                            <label class="kh-opt-color kh-opt-custom" title="Custom color"><input type="color" value="#ffffff" oninput="khOptColor(this.value)" /><span>?</span></label>
+                        </div>
+                        <div class="kh-opt-label">PREVIEW</div>
+                        <div class="kh-opt-preview" id="khOptPreview">សួស្តី &mdash; Your subtitle looks like this</div>
+                        <div class="kh-opt-label">FONT</div>
+                        <div class="kh-opt-btns" id="khOptFonts">
+                            <button data-f="default" class="sel" onclick="khOptFont('default')">Default</button>
+                            <button data-f="Arial" onclick="khOptFont('Arial')">Arial</button>
+                            <button data-f="Tahoma" onclick="khOptFont('Tahoma')">Tahoma</button>
+                            <button data-f="Verdana" onclick="khOptFont('Verdana')">Verdana</button>
+                            <button data-f="Georgia" onclick="khOptFont('Georgia')">Georgia</button>
+                        </div>
+                        <div class="kh-opt-label">FONT WEIGHT</div>
+                        <div class="kh-opt-btns" id="khOptWeights">
+                            <button data-w="400" onclick="khOptWeight('400')">Normal</button>
+                            <button data-w="600" onclick="khOptWeight('600')">Medium</button>
+                            <button data-w="700" class="sel" onclick="khOptWeight('700')">Bold</button>
+                        </div>
+                        <div class="kh-opt-label">BACKGROUND OPACITY <span id="khOptBgVal">55%</span></div>
+                        <input class="kh-size-range" id="khOptBgRange" type="range" min="0" max="100" step="5" value="55" oninput="khOptBg(this.value)" onchange="khOptBgSave(this.value)" />
+                        <div class="kh-opt-label">TEXT OUTLINE</div>
+                        <div class="kh-opt-btns" id="khOptOutline">
+                            <button data-o="off" onclick="khOptOutline('off')">Off</button>
+                            <button data-o="on" class="sel" onclick="khOptOutline('on')">On</button>
+                        </div>
+                        <div class="kh-opt-label">SUBTITLE AUTOSTART</div>
+                        <div class="kh-opt-btns" id="khOptAuto">
+                            <button data-a="on" class="sel" onclick="khOptAuto('on')">On</button>
+                            <button data-a="off" onclick="khOptAuto('off')">Off</button>
+                        </div>
+                        <div class="kh-opt-foot">
+                            <button class="kh-done kh-done-ghost" onclick="khOptionsReset()">Reset to default</button>
+                            <button class="kh-done" onclick="khOptionsClose()">Done</button>
+                        </div>
                     </div>
                 </div>
 
@@ -2606,6 +3010,22 @@
         let currentAuthMode = 'signup';
 
         const KH_OWNER_UID = 'L32uIptAmFMPqqp5fDt68YLldDX2';
+        const KH_TICK = '<svg class="kh-tick" viewBox="0 0 24 24" width="1em" height="1em" style="vertical-align:-0.12em;margin-left:4px" role="img" aria-label="Verified"><title>Verified</title><path fill="#1d9bf0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91C2.63 9.33 1.75 10.57 1.75 12s.88 2.67 2.19 3.34c-.46 1.39-.2 2.9.8 3.91s2.52 1.27 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.46 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>';
+        var khVerifiedCache = {};
+        function khIsVerified(uid) { return !!uid && (uid === KH_OWNER_UID || khVerifiedCache[uid] === true); }
+        async function khLoadVerifiedFor(list) {
+            try {
+                if (typeof db === 'undefined' || !db) return;
+                var uids = {};
+                var walk = function (arr) { (arr || []).forEach(function (c) { if (!c) return; if (c.uid && !(c.uid in khVerifiedCache)) uids[c.uid] = 1; walk(c.replies); walk(c.children); walk(c.kids); }); };
+                walk(list);
+                var keys = Object.keys(uids);
+                if (!keys.length) return;
+                await Promise.all(keys.map(function (uid) {
+                    return db.ref('users/' + uid + '/verified').once('value').then(function (s) { khVerifiedCache[uid] = s.val() === true; }).catch(function () { khVerifiedCache[uid] = false; });
+                }));
+            } catch (e) {}
+        }
         let currentAdminRecord = null;
         let watchAccessGranted = false;
         let watchAuthCheckInProgress = false;
@@ -3144,6 +3564,32 @@
         
         let khmerSubtitleData = null;
         let khmerSubtitlesEnabled = false;
+        let khmerSubUserDisabled = false;
+        let khSubCues = [];
+        let khSubCurrent = -1;
+        let khSubMode = 'scroll';
+        let khSubOverlayActive = false;
+        let khSubVideoEl = null;
+        let khSubTimer = null;
+        let khSubOffset = 0;
+        let khSubStartAt = 0;
+        let khSubIframeMode = false;
+        let khSubHiddenAt = 0;
+        let khSubPaused = false;
+        let khSubAutoPaused = false;
+        let khPlayerLastTime = 0;
+        let khSubFrozenT = 0;
+        let khPlayerTime = 0;
+        let khPlayerLive = false;
+        let khPlayerPlaying = false;
+        let khClickShieldArmed = false;
+        let khClickShieldManualOff = false;
+        let khClickShieldEmbed = false;
+        let khClickShieldArmId = 0;
+        let khClickShieldHintShown = false;
+        let khClickShieldLock = 0;
+        let khClickShieldWarnedFs = false;
+        let khPlayerPoll = 0;
         let khmerTrackElement = null;
 
         function getCommentsRef() {
@@ -3161,6 +3607,7 @@
                     const commentsArray = Object.keys(data).map(key => ({ id: key, ...data[key] }));
                     commentsArray.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
                     comments = commentsArray;
+                    await khLoadVerifiedFor(comments);
                 } else {
                     comments = [];
                 }
@@ -3215,29 +3662,600 @@
 
         
         
+
+        var KH_FRAME_IMGS = {
+            'cat-pink': { src: 'frames/frame-cat-pink.png', hole: 0.569 },
+            'frog': { src: 'frames/frame-frog.png', hole: 0.578 },
+            'angel-pink': { src: 'frames/frame-angel-pink.png', hole: 0.537 },
+            'fox': { src: 'frames/frame-fox.png', hole: 0.587 },
+            'angel-blue': { src: 'frames/frame-angel-blue.png', hole: 0.591 },
+            'witch': { src: 'frames/frame-witch.png', hole: 0.440 },
+            'cat-dark': { src: 'frames/frame-cat-dark.png', hole: 0.566 },
+            'royal': { src: 'frames/frame-royal.png', hole: 0.410 },
+            'unicorn': { src: 'frames/frame-unicorn.png', hole: 0.418 },
+            'bunny-dj': { src: 'frames/frame-bunny-dj.png', hole: 0.762 },
+            'ribbon-crown': { src: 'frames/frame-ribbon-crown.png', hole: 0.408 },
+            'rainbow-cloud': { src: 'frames/frame-rainbow-cloud.png', hole: 0.519 },
+            'witch-potion': { src: 'frames/frame-witch-potion.png', hole: 0.395 },
+            'fox-tail': { src: 'frames/frame-fox-tail.png', hole: 0.440 },
+            'butterfly': { src: 'frames/frame-butterfly.png', hole: 0.354 },
+            'flower': { src: 'frames/frame-flower.png', hole: 0.485 },
+            'demon-horns': { src: 'frames/frame-demon-horns.png', hole: 0.447 },
+            'moon': { src: 'frames/frame-moon.png', hole: 0.703 },
+            'bat': { src: 'frames/frame-bat.png', hole: 0.310 },
+            'kitty-neon': { src: 'frames/frame-kitty-neon.png', hole: 0.539 },
+            'devil': { src: 'frames/frame-devil.png', hole: 0.532 },
+            'dog': { src: 'frames/frame-dog.png', hole: 0.408 },
+            'bunny-carrot': { src: 'frames/frame-bunny-carrot.png', hole: 0.363 },
+            'unicorn-neon': { src: 'frames/frame-unicorn-neon.png', hole: 0.425 },
+            'panda': { src: 'frames/frame-panda.png', hole: 0.390 },
+            'dragon': { src: 'frames/frame-dragon.png', hole: 0.365 },
+            'frog-blue': { src: 'frames/frame-frog-blue.png', hole: 0.279 },
+            'deer-king': { src: 'frames/frame-deer-king.png', hole: 0.378 },
+            'kitty-pink': { src: 'frames/frame-kitty-pink.png', hole: 0.539 },
+            'devil-red': { src: 'frames/frame-devil-red.png', hole: 0.574 },
+            'bat-red': { src: 'frames/frame-bat-red.png', hole: 0.346 },
+            'deer-red': { src: 'frames/frame-deer-red.png', hole: 0.404 },
+            'dragon-dark': { src: 'frames/frame-dragon-dark.png', hole: 0.353 },
+            'unicorn-pink': { src: 'frames/frame-unicorn-pink.png', hole: 0.392 },
+            'animals': { src: 'frames/frame-animals.png', hole: 0.746 },
+        };
+        var KH_FRAME_KEYS = ['gold', 'neon', 'rainbow', 'fire', 'ice', 'slime', 'silver', 'crystal', 'fall', 'cat', 'glow', 'print', 'emerald', 'ruby', 'sapphire', 'amethyst', 'ocean', 'sunset', 'lava', 'mint', 'rose', 'midnight', 'peach', 'toxic', 'cat-pink', 'frog', 'angel-pink', 'fox', 'angel-blue', 'witch', 'cat-dark', 'royal', 'unicorn', 'bunny-dj', 'ribbon-crown', 'rainbow-cloud', 'witch-potion', 'fox-tail', 'butterfly', 'flower', 'demon-horns', 'moon', 'bat', 'kitty-neon', 'devil', 'dog', 'bunny-carrot', 'unicorn-neon', 'panda', 'dragon', 'frog-blue', 'deer-king', 'kitty-pink', 'devil-red', 'bat-red', 'deer-red', 'dragon-dark', 'unicorn-pink', 'animals'];
+        function khFrameFxApply(av, fx) {
+            if (!av) return;
+            ['glow', 'sparkle', 'shine', 'electric', 'rainbow', 'flame', 'bloodmoon', 'holo', 'angry', 'sweat', 'flare', 'ghost'].forEach(function (x) { av.classList.remove('kh-frame-fx-' + x); });
+            if (fx) av.classList.add('kh-frame-fx-' + fx);
+        }
+        var KH_FRAME_ORB = {
+            'gold': '⭐',
+            'neon': '✨',
+            'rainbow': '🌈',
+            'fire': '🔥',
+            'ice': '❄️',
+            'slime': '💚',
+            'silver': '✨',
+            'crystal': '💎',
+            'fall': '🍂',
+            'cat': '🐱',
+            'glow': '✨',
+            'print': '✨',
+            'emerald': '💎',
+            'ruby': '❤️',
+            'sapphire': '💙',
+            'amethyst': '💜',
+            'ocean': '🌊',
+            'sunset': '🌇',
+            'lava': '🌋',
+            'mint': '🌿',
+            'rose': '🌹',
+            'midnight': '🌌',
+            'peach': '🍑',
+            'toxic': '☣️',
+            'cat-pink': '🐱',
+            'frog': '🐸',
+            'angel-pink': '😇',
+            'fox': '🦊',
+            'angel-blue': '😇',
+            'witch': '🔮',
+            'cat-dark': '🐱',
+            'royal': '👑',
+            'unicorn': '🦄',
+            'bunny-dj': '🐰',
+            'ribbon-crown': '👑',
+            'rainbow-cloud': '🌈',
+            'witch-potion': '🧪',
+            'fox-tail': '🦊',
+            'butterfly': '🦋',
+            'flower': '🌸',
+            'demon-horns': '😈',
+            'moon': '🌙',
+            'bat': '🦇',
+            'kitty-neon': '🐱',
+            'devil': '😈',
+            'dog': '🐶',
+            'bunny-carrot': '🐰',
+            'unicorn-neon': '🦄',
+            'panda': '🐼',
+            'dragon': '🐉',
+            'frog-blue': '🐸',
+            'deer-king': '🦌',
+            'kitty-pink': '🐱',
+            'devil-red': '😈',
+            'bat-red': '🦇',
+            'deer-red': '🦌',
+            'dragon-dark': '🐉',
+            'unicorn-pink': '🦄',
+            'animals': '🐾',
+        };
+        function khFrameOrbApply(wrap, frame) { try { if (!wrap || typeof wrap.querySelector !== 'function') return; var e = KH_FRAME_ORB[frame]; var orb = wrap.querySelector('.kh-frame-orb'); var orb2 = wrap.querySelector('.kh-frame-orb2'); if (!e) { if (orb) orb.style.display = 'none'; if (orb2) orb2.style.display = 'none'; return; } if (!orb) { orb = document.createElement('span'); orb.className = 'kh-frame-orb'; var inner = document.createElement('span'); inner.className = 'kh-frame-orb-e'; orb.appendChild(inner); wrap.appendChild(orb); } orb.querySelector('.kh-frame-orb-e').textContent = e; orb.style.display = 'block'; if (!orb2) { orb2 = document.createElement('span'); orb2.className = 'kh-frame-orb2'; var inner2 = document.createElement('span'); inner2.className = 'kh-frame-orb2-e'; inner2.textContent = '✨'; orb2.appendChild(inner2); wrap.appendChild(orb2); } orb2.style.display = 'block'; } catch (err) {} }
+        var KH_FRAME_FX = {
+            'gold': 'flare',
+            'neon': 'glow',
+            'rainbow': 'rainbow',
+            'fire': 'flame',
+            'ice': 'holo',
+            'slime': 'glow',
+            'silver': 'holo',
+            'crystal': 'holo',
+            'fall': 'flame',
+            'cat': 'sparkle',
+            'glow': 'glow',
+            'print': 'shine',
+            'emerald': 'glow',
+            'ruby': 'flame',
+            'sapphire': 'glow',
+            'amethyst': 'sparkle',
+            'ocean': 'shine',
+            'sunset': 'flare',
+            'lava': 'flame',
+            'mint': 'glow',
+            'rose': 'sparkle',
+            'midnight': 'ghost',
+            'peach': 'shine',
+            'toxic': 'electric',
+            'cat-pink': 'sparkle',
+            'frog': 'glow',
+            'angel-pink': 'sparkle',
+            'fox': 'flame',
+            'angel-blue': 'sparkle',
+            'witch': 'bloodmoon',
+            'cat-dark': 'sparkle',
+            'royal': 'flare',
+            'unicorn': 'sparkle',
+            'bunny-dj': 'sparkle',
+            'ribbon-crown': 'sparkle',
+            'rainbow-cloud': 'rainbow',
+            'witch-potion': 'ghost',
+            'fox-tail': 'flame',
+            'butterfly': 'sparkle',
+            'flower': 'sparkle',
+            'demon-horns': 'angry',
+            'moon': 'bloodmoon',
+            'bat': 'bloodmoon',
+            'kitty-neon': 'glow',
+            'devil': 'angry',
+            'dog': 'glow',
+            'bunny-carrot': 'sweat',
+            'unicorn-neon': 'glow',
+            'panda': 'sweat',
+            'dragon': 'flame',
+            'frog-blue': 'sweat',
+            'deer-king': 'glow',
+            'kitty-pink': 'shine',
+            'devil-red': 'angry',
+            'bat-red': 'ghost',
+            'deer-red': 'shine',
+            'dragon-dark': 'flame',
+            'unicorn-pink': 'shine',
+            'animals': 'sparkle',
+        };
+        function khFrameFxFor(frame) { return KH_FRAME_FX[frame] || ''; }
+        var KH_SCENES = ['nebula','ember','snow','ocean','neon','bloodmoon','swirl','surge','ki','cyber','hare','souls','combat','sushi','shuriken','relic','fighter','d20','cycles','darkmoon'];
+        var KH_STYLE_BORDERS = ['ember', 'rock', 'fall', 'surge', 'rainy', 'garden', 'cat', 'frog', 'witch', 'royal', 'fox', 'unicorn', 'butterfly', 'moon', 'dragon', 'flower', 'volt-blue', 'volt-green', 'volt-gold', 'animals'];
+        var KH_BORDER_FX = { ember: 'fire', rock: 'glow', fall: 'fire', surge: 'frost', rainy: 'frost', garden: 'bloom', cat: 'gold', frog: 'bloom', witch: 'magic', royal: 'magic', fox: 'fire', unicorn: 'magic', butterfly: 'bloom', moon: 'magic', dragon: 'fire', flower: 'bloom', 'volt-blue': 'volt', 'volt-green': 'volt', 'volt-gold': 'volt', animals: 'gold' };
+        function khBorderFxApply(card, border) { try { if (!card || typeof card.querySelector !== 'function') return; var th = KH_BORDER_FX[border]; var fx = card.querySelector('.kh-border-fx'); if (!th) { if (fx) fx.style.display = 'none'; return; } if (!fx) { fx = document.createElement('div'); fx.className = 'kh-border-fx'; card.appendChild(fx); } fx.className = 'kh-border-fx kh-border-fx-' + th; fx.style.display = 'block'; } catch (err) {} }
+        var KH_BG_FX = { nebula: ['✨','⭐','🌟','rise'], ember: ['🔥','rise'], snow: ['❄️','☃️','fall'], ocean: ['🫧','🐠','float'], neon: ['✨','💜','float'], bloodmoon: ['🦇','float'], swirl: ['🌀','spin'], surge: ['⚡','rise'], ki: ['🟢','💚','rise'], cyber: ['💜','🔷','float'], hare: ['🐰','peek'], souls: ['👻','🖐️','rise'], combat: ['⚔️','💥','spin'], sushi: ['🍣','🍙','🍥','fall'], shuriken: ['✴️','spin'], relic: ['💎','pulse'], fighter: ['👊','💥','pulse'], d20: ['🎲','spin'], cycles: ['🏍️','race'], darkmoon: ['🦇','float'] };
+        var KH_BG_PARTICLES = { nebula: ['star','#c4b5fd',70], ember: ['rise','#fb923c',60], snow: ['fall','#ffffff',90], ocean: ['bubble','#7dd3fc',40], neon: ['star','#f0abfc',60], bloodmoon: ['rise','#f87171',50], swirl: ['star','#67e8f9',70], surge: ['spark','#facc15',70], ki: ['spark','#4ade80',70], cyber: ['spark','#c084fc',60], hare: ['rise','#ef4444',45], souls: ['rise','#5eead4',55], combat: ['spark','#f472b6',60], sushi: ['fall','#fda4af',40], shuriken: ['spark','#fde047',55], relic: ['spark','#f9a8d4',60], fighter: ['rise','#fbbf24',55], d20: ['spark','#fde68a',60], cycles: ['streak','#ef4444',26], darkmoon: ['star','#e2e8f0',60] };
+        var KH_BG_SCENE_HERO = { nebula: 'orb', ember: 'flame', snow: 'snowman', ocean: 'wave', neon: 'orb', bloodmoon: 'moonred', swirl: 'spiral', surge: 'flame', ki: 'flame', cyber: 'orb', hare: 'rabbit', souls: 'ghost', combat: 'burst', sushi: 'sushi', shuriken: 'shuriken', relic: 'crystal', fighter: 'burst', d20: 'd20', cycles: 'cycle', darkmoon: 'moongrey' };
+        function khGlow(ctx, x, y, r, color, a) { var g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, color); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill(); ctx.globalAlpha = 1; }
+        function khBird(ctx, x, y, s, flap) { ctx.beginPath(); ctx.moveTo(x - s, y + Math.sin(flap) * s * 0.35); ctx.quadraticCurveTo(x - s * 0.4, y - s * 0.55, x, y); ctx.quadraticCurveTo(x + s * 0.4, y - s * 0.55, x + s, y + Math.sin(flap) * s * 0.35); ctx.lineWidth = s * 0.24; ctx.stroke(); }
+        function khDrawHero(ctx, W, H, hero, color, t) {
+            var cx = W / 2, cy = H * 0.46, i;
+            ctx.save();
+            if (hero === 'moonred' || hero === 'moongrey') {
+                var red = hero === 'moonred';
+                var mx = W * 0.62, my = H * 0.42, mr = Math.min(W, H) * 0.30;
+                khGlow(ctx, mx, my, mr * 2.1, red ? 'rgba(239,68,68,0.55)' : 'rgba(148,163,184,0.5)', 1);
+                var g = ctx.createRadialGradient(mx - mr * 0.35, my - mr * 0.35, mr * 0.1, mx, my, mr);
+                if (red) { g.addColorStop(0, '#fca5a5'); g.addColorStop(0.45, '#ef4444'); g.addColorStop(1, '#7f1d1d'); }
+                else { g.addColorStop(0, '#f1f5f9'); g.addColorStop(0.45, '#94a3b8'); g.addColorStop(1, '#334155'); }
+                ctx.fillStyle = g; ctx.beginPath(); ctx.arc(mx, my, mr, 0, 6.283); ctx.fill();
+                ctx.fillStyle = red ? 'rgba(127,29,29,0.5)' : 'rgba(51,65,85,0.45)';
+                var craters = [[-0.3,-0.2,0.16],[0.25,0.1,0.22],[-0.05,0.38,0.13],[0.42,-0.32,0.11],[-0.48,0.28,0.1]];
+                for (i = 0; i < craters.length; i++) { ctx.beginPath(); ctx.arc(mx + craters[i][0] * mr, my + craters[i][1] * mr, craters[i][2] * mr, 0, 6.283); ctx.fill(); }
+                ctx.strokeStyle = 'rgba(5,5,10,0.92)'; ctx.lineCap = 'round';
+                for (var b = 0; b < 5; b++) {
+                    var bx = ((t * 26 + b * 97) % (W + 120)) - 60;
+                    var by = H * (0.2 + b * 0.09) + Math.sin(t * 2 + b * 1.7) * 7;
+                    khBird(ctx, bx, by, 11 + (b % 3) * 3, t * 9 + b * 2.1);
+                }
+                ctx.fillStyle = 'rgba(10,10,18,0.55)';
+                for (var cl = 0; cl < 3; cl++) {
+                    var clx = ((t * 14 + cl * 173) % (W + 220)) - 110;
+                    var cly = my + (cl - 1) * mr * 0.55;
+                    ctx.beginPath();
+                    ctx.ellipse(clx, cly, mr * 0.85, mr * 0.2, 0, 0, 6.283);
+                    ctx.ellipse(clx + mr * 0.4, cly - mr * 0.12, mr * 0.55, mr * 0.17, 0, 0, 6.283);
+                    ctx.fill();
+                }
+            } else if (hero === 'rabbit') {
+                var lunge = 0.72 + 0.55 * Math.pow(0.5 + 0.5 * Math.sin(t * 1.5 - 1.2), 2);
+                var s = Math.min(W, H) * 0.34 * lunge;
+                var shake = lunge > 1.15 ? Math.sin(t * 40) * 2.2 : 0;
+                khGlow(ctx, cx, cy, s * 1.9, 'rgba(239,68,68,0.4)', 1);
+                ctx.fillStyle = '#07070d';
+                for (var e = -1; e <= 1; e += 2) {
+                    ctx.save(); ctx.translate(cx + e * s * 0.34 + shake, cy - s * 0.72); ctx.rotate(e * 0.22);
+                    ctx.beginPath(); ctx.ellipse(0, 0, s * 0.17, s * 0.62, 0, 0, 6.283); ctx.fill();
+                    ctx.fillStyle = 'rgba(239,68,68,0.35)';
+                    ctx.beginPath(); ctx.ellipse(0, s * 0.08, s * 0.07, s * 0.42, 0, 0, 6.283); ctx.fill();
+                    ctx.fillStyle = '#07070d'; ctx.restore();
+                }
+                ctx.beginPath(); ctx.ellipse(cx + shake, cy, s * 0.62, s * 0.72, 0, 0, 6.283); ctx.fill();
+                ctx.beginPath(); ctx.ellipse(cx + shake, cy + s * 0.42, s * 0.34, s * 0.26, 0, 0, 6.283); ctx.fill();
+                for (var e2 = -1; e2 <= 1; e2 += 2) {
+                    khGlow(ctx, cx + e2 * s * 0.26 + shake, cy - s * 0.08, s * 0.22, 'rgba(255,45,45,0.95)', 1);
+                    ctx.fillStyle = '#ff2d2d';
+                    ctx.beginPath(); ctx.arc(cx + e2 * s * 0.26 + shake, cy - s * 0.08, s * 0.055, 0, 6.283); ctx.fill();
+                }
+                ctx.fillStyle = 'rgba(241,245,249,0.92)';
+                ctx.fillRect(cx - s * 0.07 + shake, cy + s * 0.58, s * 0.06, s * 0.16);
+                ctx.fillRect(cx + s * 0.01 + shake, cy + s * 0.58, s * 0.06, s * 0.16);
+                if (lunge > 1.12) {
+                    var ringT = Math.min(1, (lunge - 1.12) / 0.15);
+                    ctx.strokeStyle = 'rgba(239,68,68,' + (0.75 * (1 - ringT)) + ')';
+                    ctx.lineWidth = 4;
+                    ctx.beginPath(); ctx.arc(cx, cy, s * (0.8 + ringT * 1.5), 0, 6.283); ctx.stroke();
+                    khGlow(ctx, cx, cy, s * 2.3, 'rgba(239,68,68,0.35)', ringT);
+                }
+            } else if (hero === 'ghost') {
+                for (var gi = 0; gi < 3; gi++) {
+                    var gt = (t * 0.14 + gi * 0.34) % 1;
+                    var gx = W * (0.28 + gi * 0.22) + Math.sin(t * 1.6 + gi * 2.2) * 12;
+                    var gy = H * (0.95 - gt * 0.85);
+                    var gs = Math.min(W, H) * (0.16 + gi * 0.03);
+                    var ga = Math.sin(gt * Math.PI) * 0.92;
+                    khGlow(ctx, gx, gy, gs * 1.7, 'rgba(94,234,212,0.4)', ga);
+                    ctx.globalAlpha = ga;
+                    ctx.fillStyle = 'rgba(204,251,241,0.95)';
+                    ctx.beginPath();
+                    ctx.moveTo(gx, gy - gs);
+                    ctx.bezierCurveTo(gx + gs * 0.85, gy - gs * 0.9, gx + gs * 0.8, gy + gs * 0.3, gx + gs * 0.72, gy + gs);
+                    for (var wv = 0; wv < 4; wv++) {
+                        var wx = gx + gs * 0.72 - (wv + 0.5) * gs * 0.36;
+                        ctx.quadraticCurveTo(wx, gy + gs * (wv % 2 ? 0.78 : 1.12), wx - gs * 0.18, gy + gs);
+                    }
+                    ctx.bezierCurveTo(gx - gs * 0.8, gy + gs * 0.3, gx - gs * 0.85, gy - gs * 0.9, gx, gy - gs);
+                    ctx.fill();
+                    ctx.fillStyle = '#04241d';
+                    ctx.beginPath(); ctx.ellipse(gx - gs * 0.28, gy - gs * 0.28, gs * 0.11, gs * 0.17, 0, 0, 6.283); ctx.fill();
+                    ctx.beginPath(); ctx.ellipse(gx + gs * 0.28, gy - gs * 0.28, gs * 0.11, gs * 0.17, 0, 0, 6.283); ctx.fill();
+                    ctx.beginPath(); ctx.ellipse(gx, gy + gs * 0.18, gs * 0.14, gs * 0.2, 0, 0, 6.283); ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+            } else if (hero === 'cycle') {
+                var ct = (t * 0.16) % 1;
+                var bx2 = -W * 0.35 + ct * W * 1.7;
+                var by2 = H * 0.62;
+                var bs = Math.min(W, H) * 0.30;
+                var tg = ctx.createLinearGradient(bx2 - bs * 2.4, by2, bx2, by2);
+                tg.addColorStop(0, 'rgba(239,68,68,0)'); tg.addColorStop(1, 'rgba(239,68,68,0.85)');
+                ctx.strokeStyle = tg; ctx.lineWidth = 5; ctx.lineCap = 'round';
+                ctx.beginPath(); ctx.moveTo(bx2 - bs * 2.4, by2 + bs * 0.28); ctx.lineTo(bx2 - bs * 0.55, by2 + bs * 0.28); ctx.stroke();
+                ctx.strokeStyle = 'rgba(254,202,202,0.5)'; ctx.lineWidth = 2;
+                for (var sl = 0; sl < 6; sl++) {
+                    var slx = W + 80 - ((t * 420 + sl * 131) % (W + 160));
+                    var sly = H * (0.18 + sl * 0.13);
+                    ctx.beginPath(); ctx.moveTo(slx, sly); ctx.lineTo(slx + 46, sly); ctx.stroke();
+                }
+                ctx.shadowColor = '#ef4444'; ctx.shadowBlur = 8;
+                ctx.strokeStyle = '#fecaca'; ctx.lineWidth = 4;
+                ctx.beginPath(); ctx.arc(bx2 - bs * 0.55, by2 + bs * 0.28, bs * 0.30, 0, 6.283); ctx.stroke();
+                ctx.beginPath(); ctx.arc(bx2 + bs * 0.62, by2 + bs * 0.28, bs * 0.30, 0, 6.283); ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(bx2 - bs * 0.55, by2 + bs * 0.28);
+                ctx.quadraticCurveTo(bx2 - bs * 0.1, by2 - bs * 0.42, bx2 + bs * 0.38, by2 - bs * 0.30);
+                ctx.quadraticCurveTo(bx2 + bs * 0.62, by2 - bs * 0.05, bx2 + bs * 0.62, by2 + bs * 0.28);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(bx2 - bs * 0.28, by2 - bs * 0.18);
+                ctx.quadraticCurveTo(bx2 + bs * 0.05, by2 - bs * 0.62, bx2 + bs * 0.34, by2 - bs * 0.34);
+                ctx.stroke();
+                ctx.beginPath(); ctx.arc(bx2 + bs * 0.40, by2 - bs * 0.42, bs * 0.13, 0, 6.283); ctx.stroke();
+                ctx.shadowBlur = 0;
+            } else if (hero === 'spiral') {
+                var sr = Math.min(W, H) * 0.42;
+                khGlow(ctx, cx, cy, sr * 1.5, 'rgba(124,58,237,0.5)', 1);
+                var cols = ['#67e8f9', '#a855f7', '#ec4899'];
+                ctx.lineCap = 'round';
+                for (var arm = 0; arm < 3; arm++) {
+                    ctx.strokeStyle = cols[arm]; ctx.lineWidth = 5; ctx.shadowColor = cols[arm]; ctx.shadowBlur = 8;
+                    ctx.beginPath();
+                    for (var a = 0; a <= 60; a++) {
+                        var th = a / 60 * Math.PI * 3.4 + t * 1.6 + arm * 2.094;
+                        var rr = a / 60 * sr;
+                        var px = cx + Math.cos(th) * rr, py = cy + Math.sin(th) * rr * 0.92;
+                        if (a === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                    }
+                    ctx.stroke();
+                }
+                ctx.shadowBlur = 0;
+                for (var sd = 0; sd < 12; sd++) {
+                    var sdt = (t * 0.25 + sd / 12) % 1;
+                    var sda = sdt * Math.PI * 3.4 + t * 1.6 + (sd % 3) * 2.094;
+                    var sdr = (1 - sdt) * sr;
+                    khGlow(ctx, cx + Math.cos(sda) * sdr, cy + Math.sin(sda) * sdr * 0.92, 9, cols[sd % 3], 0.8);
+                }
+                khGlow(ctx, cx, cy, sr * 0.4, 'rgba(103,232,249,0.9)', 1);
+            } else if (hero === 'd20') {
+                var ds = Math.min(W, H) * 0.30 * (1 + 0.08 * Math.sin(t * 2.4));
+                khGlow(ctx, cx, cy, ds * 1.9, 'rgba(245,197,24,0.45)', 1);
+                ctx.save(); ctx.translate(cx, cy); ctx.rotate(Math.sin(t * 0.9) * 0.35);
+                var dg = ctx.createLinearGradient(-ds, -ds, ds, ds);
+                dg.addColorStop(0, '#c084fc'); dg.addColorStop(0.55, '#7c3aed'); dg.addColorStop(1, '#4c1d95');
+                ctx.fillStyle = dg; ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 3;
+                ctx.beginPath();
+                for (var di = 0; di < 6; di++) { var da = di / 6 * 6.283 - Math.PI / 2; var dx = Math.cos(da) * ds, dy = Math.sin(da) * ds; if (di === 0) ctx.moveTo(dx, dy); else ctx.lineTo(dx, dy); }
+                ctx.closePath(); ctx.fill(); ctx.stroke();
+                ctx.strokeStyle = 'rgba(253,230,138,0.75)'; ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(0, -ds * 0.55); ctx.lineTo(ds * 0.5, ds * 0.32); ctx.lineTo(-ds * 0.5, ds * 0.32); ctx.closePath(); ctx.stroke();
+                ctx.fillStyle = '#fef3c7'; ctx.font = '900 ' + Math.round(ds * 0.62) + 'px Arial'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+                ctx.fillText('20', 0, ds * 0.06);
+                ctx.restore();
+            } else if (hero === 'shuriken') {
+                var st2 = (t * 0.22) % 1;
+                var sx = -W * 0.2 + st2 * W * 1.4;
+                var sy = H * 0.4 - Math.sin(st2 * Math.PI) * H * 0.08;
+                var ss = Math.min(W, H) * 0.20;
+                khGlow(ctx, sx, sy, ss * 1.8, 'rgba(253,224,71,0.5)', 1);
+                ctx.save(); ctx.translate(sx, sy); ctx.rotate(t * 14);
+                var sg = ctx.createLinearGradient(-ss, -ss, ss, ss);
+                sg.addColorStop(0, '#fef9c3'); sg.addColorStop(0.5, '#facc15'); sg.addColorStop(1, '#a16207');
+                ctx.fillStyle = sg;
+                ctx.beginPath();
+                for (var si = 0; si < 8; si++) { var sa = si / 8 * 6.283; var srr = si % 2 === 0 ? ss : ss * 0.34; var spx = Math.cos(sa) * srr, spy = Math.sin(sa) * srr; if (si === 0) ctx.moveTo(spx, spy); else ctx.lineTo(spx, spy); }
+                ctx.closePath(); ctx.fill();
+                ctx.fillStyle = '#713f12'; ctx.beginPath(); ctx.arc(0, 0, ss * 0.16, 0, 6.283); ctx.fill();
+                ctx.restore();
+            } else if (hero === 'crystal') {
+                var cs = Math.min(W, H) * 0.26 * (1 + 0.1 * Math.sin(t * 2.6));
+                khGlow(ctx, cx, cy, cs * 2.1, 'rgba(236,72,153,0.5)', 1);
+                ctx.save(); ctx.translate(cx, cy + Math.sin(t * 1.8) * 8);
+                var cg = ctx.createLinearGradient(0, -cs, 0, cs * 1.3);
+                cg.addColorStop(0, '#fbcfe8'); cg.addColorStop(0.45, '#ec4899'); cg.addColorStop(1, '#831843');
+                ctx.fillStyle = cg; ctx.strokeStyle = 'rgba(251,207,232,0.9)'; ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(0, -cs); ctx.lineTo(cs * 0.62, -cs * 0.25); ctx.lineTo(cs * 0.4, cs * 0.75); ctx.lineTo(0, cs * 1.25); ctx.lineTo(-cs * 0.4, cs * 0.75); ctx.lineTo(-cs * 0.62, -cs * 0.25);
+                ctx.closePath(); ctx.fill(); ctx.stroke();
+                ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+                ctx.beginPath(); ctx.moveTo(0, -cs); ctx.lineTo(0, cs * 1.25); ctx.moveTo(-cs * 0.62, -cs * 0.25); ctx.lineTo(cs * 0.62, -cs * 0.25); ctx.stroke();
+                ctx.restore();
+            } else if (hero === 'sushi') {
+                for (var ui = 0; ui < 3; ui++) {
+                    var ux = W * (0.3 + ui * 0.2);
+                    var uy = cy - Math.abs(Math.sin(t * 2.6 + ui * 1.1)) * H * 0.14 + ui * 6;
+                    var us = Math.min(W, H) * 0.15;
+                    ctx.save(); ctx.translate(ux, uy); ctx.rotate(Math.sin(t * 2.6 + ui * 1.1) * 0.18);
+                    if (ui === 1) {
+                        ctx.fillStyle = '#14532d'; ctx.beginPath(); ctx.arc(0, 0, us, 0, 6.283); ctx.fill();
+                        ctx.fillStyle = '#f8fafc'; ctx.beginPath(); ctx.arc(0, 0, us * 0.78, 0, 6.283); ctx.fill();
+                        ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.arc(0, 0, us * 0.4, 0, 6.283); ctx.fill();
+                        ctx.fillStyle = '#4ade80'; ctx.beginPath(); ctx.arc(us * 0.3, -us * 0.25, us * 0.16, 0, 6.283); ctx.fill();
+                    } else {
+                        ctx.fillStyle = '#f8fafc';
+                        ctx.beginPath(); ctx.ellipse(0, us * 0.25, us * 1.05, us * 0.62, 0, 0, 6.283); ctx.fill();
+                        ctx.fillStyle = ui === 0 ? '#fb923c' : '#f472b6';
+                        ctx.beginPath(); ctx.ellipse(0, -us * 0.18, us * 1.12, us * 0.55, 0, 0, 6.283); ctx.fill();
+                        ctx.strokeStyle = 'rgba(255,255,255,0.8)'; ctx.lineWidth = 3;
+                        for (var ln = -1; ln <= 1; ln++) { ctx.beginPath(); ctx.moveTo(ln * us * 0.45 - us * 0.2, -us * 0.55); ctx.lineTo(ln * us * 0.45 + us * 0.15, us * 0.15); ctx.stroke(); }
+                    }
+                    ctx.restore();
+                }
+            } else if (hero === 'flame') {
+                khGlow(ctx, cx, cy + H * 0.12, Math.min(W, H) * 0.5, color, 0.35);
+                for (var fi = 0; fi < 7; fi++) {
+                    var fx2 = cx + (fi - 3) * W * 0.085;
+                    var fh = H * (0.34 + 0.16 * Math.sin(t * 6 + fi * 1.9)) * (1 - Math.abs(fi - 3) * 0.13);
+                    var fw = W * 0.055;
+                    var fg = ctx.createLinearGradient(0, H * 0.92, 0, H * 0.92 - fh);
+                    fg.addColorStop(0, color); fg.addColorStop(1, 'rgba(255,255,255,0)');
+                    ctx.fillStyle = fg; ctx.globalAlpha = 0.75;
+                    ctx.beginPath();
+                    ctx.moveTo(fx2 - fw, H * 0.92);
+                    ctx.bezierCurveTo(fx2 - fw, H * 0.92 - fh * 0.5, fx2 - fw * 0.3, H * 0.92 - fh * 0.75, fx2 + Math.sin(t * 7 + fi * 2.4) * fw * 0.7, H * 0.92 - fh);
+                    ctx.bezierCurveTo(fx2 + fw * 0.3, H * 0.92 - fh * 0.75, fx2 + fw, H * 0.92 - fh * 0.5, fx2 + fw, H * 0.92);
+                    ctx.closePath(); ctx.fill();
+                }
+                ctx.globalAlpha = 1;
+            } else if (hero === 'snowman') {
+                var ny = cy - Math.abs(Math.sin(t * 2.2)) * 14;
+                var ns = Math.min(W, H) * 0.17;
+                khGlow(ctx, cx, ny, ns * 2.6, 'rgba(186,230,253,0.45)', 1);
+                ctx.fillStyle = '#f8fafc';
+                ctx.beginPath(); ctx.arc(cx, ny + ns * 1.15, ns * 1.05, 0, 6.283); ctx.fill();
+                ctx.beginPath(); ctx.arc(cx, ny + ns * 0.1, ns * 0.78, 0, 6.283); ctx.fill();
+                ctx.beginPath(); ctx.arc(cx, ny - ns * 0.78, ns * 0.56, 0, 6.283); ctx.fill();
+                ctx.fillStyle = '#0f172a';
+                ctx.beginPath(); ctx.arc(cx - ns * 0.18, ny - ns * 0.88, ns * 0.06, 0, 6.283); ctx.fill();
+                ctx.beginPath(); ctx.arc(cx + ns * 0.18, ny - ns * 0.88, ns * 0.06, 0, 6.283); ctx.fill();
+                ctx.fillStyle = '#f97316';
+                ctx.beginPath(); ctx.moveTo(cx, ny - ns * 0.76); ctx.lineTo(cx + ns * 0.55, ny - ns * 0.66); ctx.lineTo(cx, ny - ns * 0.58); ctx.closePath(); ctx.fill();
+                ctx.strokeStyle = '#dc2626'; ctx.lineWidth = ns * 0.22; ctx.lineCap = 'round';
+                ctx.beginPath(); ctx.moveTo(cx - ns * 0.5, ny - ns * 0.32); ctx.lineTo(cx + ns * 0.5, ny - ns * 0.32); ctx.stroke();
+            } else if (hero === 'burst') {
+                var bs2 = Math.min(W, H) * 0.34 * (1 + 0.16 * Math.sin(t * 5));
+                khGlow(ctx, cx, cy, bs2 * 1.9, color, 0.5);
+                ctx.save(); ctx.translate(cx, cy); ctx.rotate(t * 0.7);
+                var bg2 = ctx.createRadialGradient(0, 0, 0, 0, 0, bs2);
+                bg2.addColorStop(0, '#ffffff'); bg2.addColorStop(0.4, color); bg2.addColorStop(1, 'rgba(0,0,0,0)');
+                ctx.fillStyle = bg2;
+                ctx.beginPath();
+                for (var bi = 0; bi < 24; bi++) { var ba = bi / 24 * 6.283; var br = bi % 2 === 0 ? bs2 : bs2 * 0.42; var bpx = Math.cos(ba) * br, bpy = Math.sin(ba) * br; if (bi === 0) ctx.moveTo(bpx, bpy); else ctx.lineTo(bpx, bpy); }
+                ctx.closePath(); ctx.fill();
+                ctx.restore();
+            } else if (hero === 'wave') {
+                for (var wi = 0; wi < 3; wi++) {
+                    ctx.strokeStyle = wi === 0 ? 'rgba(125,211,252,0.95)' : wi === 1 ? 'rgba(56,189,248,0.7)' : 'rgba(2,132,199,0.55)';
+                    ctx.lineWidth = 7 - wi * 2; ctx.lineCap = 'round';
+                    ctx.beginPath();
+                    for (var wx2 = 0; wx2 <= W; wx2 += 8) {
+                        var wy = H * (0.52 + wi * 0.1) + Math.sin(wx2 / W * 6.283 * 1.6 + t * 3 + wi * 1.3) * H * 0.045;
+                        if (wx2 === 0) ctx.moveTo(wx2, wy); else ctx.lineTo(wx2, wy);
+                    }
+                    ctx.stroke();
+                }
+            } else if (hero === 'orb') {
+                var os = Math.min(W, H) * 0.24 * (1 + 0.09 * Math.sin(t * 2.8));
+                khGlow(ctx, cx, cy, os * 2.4, color, 0.55);
+                var og = ctx.createRadialGradient(cx - os * 0.35, cy - os * 0.35, os * 0.1, cx, cy, os);
+                og.addColorStop(0, '#ffffff'); og.addColorStop(0.35, color); og.addColorStop(1, 'rgba(0,0,0,0.25)');
+                ctx.fillStyle = og; ctx.beginPath(); ctx.arc(cx, cy, os, 0, 6.283); ctx.fill();
+                ctx.strokeStyle = color; ctx.lineWidth = 4; ctx.shadowColor = color; ctx.shadowBlur = 8;
+                ctx.save(); ctx.translate(cx, cy); ctx.rotate(-0.32 + Math.sin(t * 1.4) * 0.08);
+                ctx.beginPath(); ctx.ellipse(0, 0, os * 1.65, os * 0.42, 0, 0, 6.283); ctx.stroke();
+                ctx.restore(); ctx.shadowBlur = 0;
+            }
+            ctx.restore();
+        }
+        function khBgCanvas(card, bg) { try {
+            if (!card || typeof card.querySelector !== 'function') return;
+            var cv = card.querySelector('.kh-bg-canvas');
+            var cfg = KH_BG_PARTICLES[bg];
+            var reduced = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!cfg || reduced) { if (cv) { if (cv._khRaf) cancelAnimationFrame(cv._khRaf); cv._khRaf = 0; cv.style.display = 'none'; } return; }
+            if (!cv) { cv = document.createElement('canvas'); cv.className = 'kh-bg-canvas'; card.appendChild(cv); }
+            if (cv._khRaf) cancelAnimationFrame(cv._khRaf);
+            cv.style.display = 'block';
+            var W = card.clientWidth || 320, H = card.clientHeight || 420;
+            cv.width = W; cv.height = H;
+            var ctx = cv.getContext('2d');
+            if (!ctx) return;
+            var type = cfg[0], color = cfg[1], count = Math.round(cfg[2] * (W < 420 ? 0.55 : 1));
+            var ps = [];
+            function spawn(anywhere) {
+                var p = { x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.4, tw: Math.random() * 6.28, sp: 0.4 + Math.random() * 1.1 };
+                if (type === 'rise' || type === 'bubble') { p.y = anywhere ? Math.random() * H : H + 6; p.vy = -(0.5 + Math.random() * 1.4); p.vx = (Math.random() - 0.5) * 0.5; }
+                else if (type === 'fall') { p.y = anywhere ? Math.random() * H : -6; p.vy = 0.5 + Math.random() * 1.3; p.vx = (Math.random() - 0.5) * 0.6; }
+                else if (type === 'spark') { p.y = anywhere ? Math.random() * H : H + 6; p.vy = -(2.2 + Math.random() * 3.2); p.vx = (Math.random() - 0.5) * 0.8; p.r = 1 + Math.random() * 1.6; }
+                else if (type === 'streak') { p.x = anywhere ? Math.random() * W : -40; p.y = Math.random() * H; p.vx = 3.5 + Math.random() * 5; p.vy = 0; p.r = 1 + Math.random() * 1.4; }
+                else { p.vx = (Math.random() - 0.5) * 0.15; p.vy = (Math.random() - 0.5) * 0.15; }
+                return p;
+            }
+            for (var i = 0; i < count; i++) ps.push(spawn(true));
+            var frame = 0;
+            function tick() {
+                if ((typeof document !== 'undefined' && document.hidden) || (card.getClientRects && card.getClientRects().length === 0)) { cv._khRaf = requestAnimationFrame(tick); return; }
+                frame++;
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.fillStyle = 'rgba(0,0,0,0.16)';
+                ctx.fillRect(0, 0, W, H);
+                ctx.globalCompositeOperation = 'lighter';
+                ctx.fillStyle = color;
+                for (var j = 0; j < ps.length; j++) {
+                    var p = ps[j];
+                    p.tw += 0.06;
+                    p.x += p.vx + Math.sin(p.tw) * (type === 'bubble' ? 0.7 : type === 'fall' ? 0.45 : 0.22);
+                    p.y += p.vy;
+                    if (p.y < -10 || p.y > H + 10 || p.x > W + 50 || p.x < -60) { ps[j] = spawn(false); continue; }
+                    var a = type === 'star' ? 0.35 + 0.65 * Math.abs(Math.sin(p.tw)) : 0.55 + 0.45 * Math.sin(p.tw * 2);
+                    ctx.globalAlpha = Math.max(0.08, Math.min(1, a));
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, 6.283);
+                    ctx.fill();
+                    if (type === 'spark' || type === 'streak') {
+                        ctx.globalAlpha *= 0.5;
+                        ctx.beginPath();
+                        ctx.arc(p.x - p.vx * 3, p.y - p.vy * 3, p.r * 0.7, 0, 6.283);
+                        ctx.fill();
+                    }
+                }
+                ctx.globalAlpha = 1;
+                ctx.globalCompositeOperation = 'source-over';
+                var heroType = KH_BG_SCENE_HERO[bg];
+                if (heroType) khDrawHero(ctx, W, H, heroType, color, frame / 60);
+                cv._khRaf = requestAnimationFrame(tick);
+            }
+            tick();
+        } catch (err) {} }
+        function khBgFxApply(card, bg) { try { if (!card || typeof card.querySelector !== 'function') return; var cfg = KH_BG_FX[bg]; var fx = card.querySelector('.kh-bg-fx'); if (!cfg) { if (fx) fx.style.display = 'none'; return; } if (!fx) { fx = document.createElement('div'); fx.className = 'kh-bg-fx'; card.appendChild(fx); } fx.innerHTML = ''; fx.style.display = 'block'; var anim = cfg[cfg.length - 1]; var chars = cfg.slice(0, cfg.length - 1); var n = anim === 'peek' ? 3 : anim === 'pulse' ? 5 : anim === 'race' ? 4 : 9; if (card.clientWidth && card.clientWidth < 420) n = Math.max(3, Math.round(n * 0.6)); for (var i = 0; i < n; i++) { var sp = document.createElement('span'); sp.textContent = chars[i % chars.length]; var dur = anim === 'race' ? 3.2 + (i % 3) * 0.7 : anim === 'peek' ? 5.5 + i * 1.3 : anim === 'spin' ? 5 + (i % 4) : 6.5 + (i % 5) * 1.1; sp.style.animation = 'khChar' + anim.charAt(0).toUpperCase() + anim.slice(1) + ' ' + dur + 's linear infinite'; sp.style.animationDelay = '-' + ((i * 1.37) % dur) + 's'; sp.style.fontSize = (anim === 'peek' ? 56 : 30 + (i % 4) * 6) + 'px'; if (anim === 'race') { sp.style.top = (8 + i * 22) + '%'; } else if (anim === 'float' || anim === 'pulse') { sp.style.left = (4 + (i * 23) % 86) + '%'; sp.style.top = (6 + (i * 31) % 78) + '%'; } else { sp.style.left = (3 + (i * 37) % 88) + '%'; } fx.appendChild(sp); } } catch (err) {} }
+        var KH_STYLE_FONTS = ['classic', 'bubbly', 'cartoon', 'condensed', 'handwritten', 'medieval', 'metal', 'pixel', 'retro', 'script', 'spooky', 'terminal'];
+        var KH_STYLE_FX = ['solid', 'gradient', 'neon', 'toon', 'pop', 'gummy', 'prism'];
+        
         async function khLoadCardStyle(uid, header, avatar) {
             if (!header) return;
             header.dataset.khUid = uid || '';
+            var sceneLayer = header.querySelector('.kh-card-scene');
+            if (!sceneLayer) { sceneLayer = document.createElement('div'); sceneLayer.className = 'kh-card-scene'; header.insertBefore(sceneLayer, header.firstChild); }
+            var bannerLayer = header.querySelector('.kh-card-banner');
+            if (!bannerLayer) { bannerLayer = document.createElement('div'); bannerLayer.className = 'kh-card-banner'; header.insertBefore(bannerLayer, sceneLayer.nextSibling); }
+            sceneLayer.className = 'kh-card-scene';
+            sceneLayer.style.background = '';
+            bannerLayer.style.backgroundImage = '';
+            bannerLayer.style.opacity = '';
             header.style.backgroundImage = '';
             header.classList.remove('has-banner');
-            if (avatar) ['gold', 'neon', 'rainbow', 'fire', 'ice'].forEach(function (f) { avatar.classList.remove('kh-frame-' + f); });
+            KH_STYLE_BORDERS.forEach(function (x) { header.classList.remove('kh-border-' + x); });
+            khBorderFxApply(header, '');
+            khBgFxApply(header, '');
+            khBgCanvas(header, '');
+            if (avatar) KH_FRAME_KEYS.forEach(function (f) { avatar.classList.remove('kh-frame-' + f); });
+            if (avatar) khFrameFxApply(avatar, '');
+            var nameEl0 = header.querySelector('.profile-name');
+            if (nameEl0) {
+                KH_STYLE_FONTS.forEach(function (x) { nameEl0.classList.remove('kh-font-' + x); });
+                KH_STYLE_FX.forEach(function (x) { nameEl0.classList.remove('kh-fx-' + x); });
+                nameEl0.style.removeProperty('--khNameColor');
+            }
             if (!uid || typeof db === 'undefined' || !db) return;
             try {
                 var res = await Promise.all([
                     db.ref('users/' + uid + '/bannerUrl').once('value'),
-                    db.ref('users/' + uid + '/frame').once('value')
+                    db.ref('users/' + uid + '/frame').once('value'),
+                    db.ref('users/' + uid + '/verified').once('value'),
+                    db.ref('users/' + uid + '/profileStyle').once('value')
                 ]);
-                if (header.dataset.khUid !== uid) return; 
+                if (header.dataset.khUid !== uid) return;
                 var banner = khSafeUrl(res[0].val());
                 if (banner) {
-                    header.style.backgroundImage = 'url("' + banner + '")';
+                    bannerLayer.style.backgroundImage = 'url("' + banner + '")';
                     header.classList.add('has-banner');
                 }
-                var frame = String(res[1].val() || '');
-                if (avatar && ['gold', 'neon', 'rainbow', 'fire', 'ice'].indexOf(frame) !== -1) {
-                    avatar.classList.add('kh-frame-' + frame);
+                var s = res[3].val() || {};
+                var bg = s.bg || 'none';
+                if (KH_SCENES.indexOf(bg) >= 0) {
+                    sceneLayer.classList.add('kh-bg-scene-' + bg);
+                } else if (bg !== 'none') {
+                    sceneLayer.style.background = bg === 'solid' ? (s.bg1 || '') : (bg === 'gradient' ? 'linear-gradient(135deg,' + (s.bg1 || '#1a1a2e') + ',' + (s.bg2 || '#f5c518') + ',' + (s.bg1 || '#1a1a2e') + ')' : bg === 'rainbow' ? 'linear-gradient(90deg,#ef4444,#f59e0b,#22c55e,#3b82f6,#a855f7,#ef4444)' : bg === 'aurora' ? 'linear-gradient(120deg,' + (s.bg1 || '#1a1a2e') + ',' + (s.bg2 || '#f5c518') + ',#7c3aed,' + (s.bg1 || '#1a1a2e') + ')' : bg === 'glow' ? 'radial-gradient(circle at 50% 0%,' + (s.bg2 || '#f5c518') + ',' + (s.bg1 || '#1a1a2e') + ' 75%)' : bg === 'dots' ? 'radial-gradient(circle at 12px 12px,' + (s.bg2 || '#f5c518') + ' 0,' + (s.bg2 || '#f5c518') + ' 1.5px,transparent 1.5px,transparent 24px), ' + (s.bg1 || '#1a1a2e') : bg === 'stripes' ? 'repeating-linear-gradient(45deg,' + (s.bg2 || '#f5c518') + ' 0,' + (s.bg2 || '#f5c518') + ' 3px,transparent 3px,transparent 18px), ' + (s.bg1 || '#1a1a2e') : bg === 'grid' ? 'repeating-linear-gradient(0deg,' + (s.bg2 || '#f5c518') + ' 0,' + (s.bg2 || '#f5c518') + ' 1px,transparent 1px,transparent 28px), repeating-linear-gradient(90deg,' + (s.bg2 || '#f5c518') + ' 0,' + (s.bg2 || '#f5c518') + ' 1px,transparent 1px,transparent 28px), ' + (s.bg1 || '#1a1a2e') : bg === 'stars' ? 'radial-gradient(circle at 8px 8px,' + (s.bg2 || '#f5c518') + ' 0,' + (s.bg2 || '#f5c518') + ' 1px,transparent 1px,transparent 20px), radial-gradient(circle at 16px 20px,' + (s.bg2 || '#f5c518') + ' 0,' + (s.bg2 || '#f5c518') + ' 1.5px,transparent 1.5px,transparent 32px), ' + (s.bg1 || '#1a1a2e') : bg === 'bubbles' ? 'radial-gradient(circle at 20px 20px,' + (s.bg2 || '#f5c518') + ' 0,' + (s.bg2 || '#f5c518') + ' 6px,transparent 6px,transparent 40px), ' + (s.bg1 || '#1a1a2e') : bg === 'ripples' ? 'repeating-radial-gradient(circle at 50% 0,' + (s.bg2 || '#f5c518') + ' 0,' + (s.bg2 || '#f5c518') + ' 1px,transparent 1px,transparent 22px), ' + (s.bg1 || '#1a1a2e') : '');
+                    sceneLayer.classList.toggle('kh-bg-anim', bg === 'gradient' || bg === 'rainbow' || bg === 'aurora');
+                    sceneLayer.classList.toggle('kh-bg-pat', ['stripes', 'grid', 'stars', 'bubbles', 'ripples'].indexOf(bg) >= 0);
                 }
-            } catch (e) {   }
+                if (banner && bg !== 'none') bannerLayer.style.opacity = '.45';
+                if (s.border) header.classList.add('kh-border-' + s.border);
+                khBorderFxApply(header, s.border);
+                khBgFxApply(header, bg);
+                khBgCanvas(header, bg);
+                var frame = String(res[1].val() || '');
+                if (avatar && KH_FRAME_KEYS.indexOf(frame) !== -1) {
+                    avatar.classList.add('kh-frame-' + frame);
+                    var fim = avatar.querySelector('.kh-frame-img');
+                    if (KH_FRAME_IMGS[frame]) {
+                        if (!fim) { fim = document.createElement('img'); fim.className = 'kh-frame-img'; fim.alt = ''; avatar.appendChild(fim); }
+                        fim.src = KH_FRAME_IMGS[frame].src;
+                        fim.style.display = 'block';
+                        fim.style.width = Math.min(100 / KH_FRAME_IMGS[frame].hole * 1.06, 140) + '%';
+                        fim.style.height = Math.min(100 / KH_FRAME_IMGS[frame].hole * 1.06, 140) + '%';
+                        avatar.classList.add('kh-frame-img-on');
+                    } else {
+                        if (fim) fim.style.display = 'none';
+                        avatar.classList.remove('kh-frame-img-on');
+                    }
+                }
+                if (avatar) khFrameFxApply(avatar, khFrameFxFor(frame));
+                khFrameOrbApply(avatar, frame);
+                khVerifiedCache[uid] = !!(res[2] && res[2].val() === true);
+                var tickNameEl = header.querySelector('.profile-name');
+                if (tickNameEl) {
+                    KH_STYLE_FONTS.forEach(function (x) { tickNameEl.classList.remove('kh-font-' + x); });
+                    KH_STYLE_FX.forEach(function (x) { tickNameEl.classList.remove('kh-fx-' + x); });
+                    if (s.font) tickNameEl.classList.add('kh-font-' + s.font);
+                    tickNameEl.classList.add('kh-fx-' + (s.fx || 'solid'));
+                    tickNameEl.style.setProperty('--khNameColor', s.color || '#ffffff');
+                    var oldTick = tickNameEl.querySelector('.kh-tick');
+                    if (oldTick) oldTick.remove();
+                    if (khIsVerified(uid)) tickNameEl.insertAdjacentHTML('beforeend', KH_TICK);
+                }
+            } catch (e) {}
         }
         
         function viewUserProfile(name, uid, photo) {
@@ -3348,7 +4366,7 @@
                         <div class="comment-content">
                             <div class="comment-author-row">
                                 <span class="comment-author" data-action="view-user" data-uid="${khEsc(c.uid)}" data-name="${khEsc(c.author)}" data-photo="${khEsc(avatarUrl)}">
-                                    ${khEsc(c.author || 'Anonymous')}
+                                    ${khEsc(c.author || 'Anonymous')}${khIsVerified(c.uid) ? KH_TICK : ''}
                                     ${isOwner ? `<span class="author-badge you">You</span>` : ''}
                                     <i class="fas fa-chevron-right" style="font-size:0.4rem;opacity:0.3;margin-left:2px;"></i>
                                 </span>
@@ -3614,7 +4632,9 @@
             
             if (noticeBar) noticeBar.style.display = 'flex';
             if (infoEl) {
-                if (khmerSubtitleData.method === 'upload') {
+                if (khmerSubtitleData.method === 'wyzie') {
+                    infoEl.textContent = 'Wyzie: ' + (khmerSubtitleData.display || khmerSubtitleData.language || 'subtitle') + (khmerSubtitleData.fileName ? ' — ' + khmerSubtitleData.fileName : '');
+                } else if (khmerSubtitleData.method === 'upload') {
                     infoEl.textContent = `Uploaded file: ${khmerSubtitleData.fileName || 'khmer.vtt'}`;
                 } else {
                     infoEl.textContent = `External URL: ${truncateUrl(khmerSubtitleData.url, 60)}`;
@@ -3625,6 +4645,7 @@
                 enableBtn.innerHTML = '<i class="fas fa-toggle-off"></i> Enable';
                 enableBtn.disabled = false;
             }
+            khAutoEnableSubtitles();
         }
         
         
@@ -3641,11 +4662,6 @@
             const videoEl = document.getElementById('videoElement') || document.getElementById('hlsVideo');
             const enableBtn = document.getElementById('khmerEnableBtn');
             
-            if (!videoEl) {
-                showToast('⚠️ Subtitle track requires a native HTML5 video element (not iframe)');
-                return;
-            }
-            
             if (!khmerSubtitleData) {
                 showToast('⚠️ No Khmer subtitle available for this video');
                 return;
@@ -3655,32 +4671,683 @@
                 
                 disableKhmerSubtitles(videoEl);
                 khmerSubtitlesEnabled = false;
+                khmerSubUserDisabled = true;
                 if (enableBtn) {
                     enableBtn.classList.remove('active');
                     enableBtn.innerHTML = '<i class="fas fa-toggle-off"></i> Enable';
                 }
                 showToast('🇰🇭 Khmer subtitles disabled');
-            } else {
+            } else if (videoEl) {
                 
                 enableKhmerSubtitles(videoEl);
                 khmerSubtitlesEnabled = true;
+                khmerSubUserDisabled = false;
                 if (enableBtn) {
                     enableBtn.classList.add('active');
                     enableBtn.innerHTML = '<i class="fas fa-toggle-on"></i> Disable';
                 }
                 showToast('🇰🇭 Khmer subtitles enabled');
+            } else {
+                
+                khEnableSubtitlesIframe().then(function (ok) {
+                    if (!ok) { showToast('⚠️ Could not load the subtitle for this player'); return; }
+                    khmerSubtitlesEnabled = true;
+                    khmerSubUserDisabled = false;
+                    if (enableBtn) {
+                        enableBtn.classList.add('active');
+                        enableBtn.innerHTML = '<i class="fas fa-toggle-on"></i> Disable';
+                    }
+                    var infoEl = document.getElementById('khmerSubtitleInfo');
+                    if (infoEl) infoEl.textContent = '🇰🇭 Khmer subtitles ON — tap Disable to hide';
+                    showToast('🇰🇭 Khmer subtitles enabled');
+                });
             }
         }
         
         
 
+        function khPlayerFrame() {
+            try { return document.querySelector('#videoWrapper iframe'); } catch (e) { return null; }
+        }
+        function khPlayerIsEmbed() {
+            var f = khPlayerFrame();
+            if (!f) return false;
+            var s = f.getAttribute('src') || '';
+            return s.indexOf('embedmaster') !== -1;
+        }
+        function khPlayerCmd(cmd, val) {
+            var f = khPlayerFrame();
+            if (!f || !f.contentWindow) return false;
+            var s = f.getAttribute('src') || '';
+            if (s.indexOf('embedmaster') === -1) return false;
+            try { f.contentWindow.postMessage({ source: 'embedmaster_player_command', command: cmd, value: val }, '*'); return true; } catch (e) { return false; }
+        }
+        function khPlayerTimeVal(info) {
+            if (typeof info === 'number' && isFinite(info)) return info;
+            if (typeof info === 'string') { var v = parseFloat(info); return isFinite(v) ? v : -1; }
+            if (info && typeof info === 'object') {
+                var keys = ['time', 'currentTime', 'seconds', 'position', 'current'];
+                for (var i = 0; i < keys.length; i++) { var v2 = parseFloat(info[keys[i]]); if (isFinite(v2)) return v2; }
+            }
+            return -1;
+        }
+        function khPlayerMsg(e) {
+            var d = e && e.data;
+            if (!d || d.source !== 'embedmaster_player') return;
+            var ev = d.event;
+            if (ev === 'time' || ev === 'seek' || ev === 'userseek') {
+                var t = khPlayerTimeVal(d.info);
+                if (t >= 0) { khPlayerTime = t; khPlayerLive = true; khPlayerLastTime = Date.now(); if (!khSubVideoEl) khSubStartAt = Date.now() - t * 1000; if (khSubAutoPaused) khSubFrozenT = t + khSubOffset; if (khSubOverlayActive) khSubTick(); if (ev !== 'time') khOptPanelRefresh(); if (t > 0.5) khClickShieldArm(); }
+                return;
+            }
+            if (ev === 'pause' || ev === 'buffering' || ev === 'end' || ev === 'finish' || ev === 'stop') {
+                if (ev !== 'buffering') khPlayerPlaying = false;
+                if (khSubOverlayActive && !khSubPaused && !khSubAutoPaused) { khSubFrozenT = khSubNow(); khSubAutoPaused = true; }
+            } else if (ev === 'play' || ev === 'buffered') {
+                khPlayerPlaying = true;
+                khClickShieldArm();
+                if (khSubAutoPaused) { khSubAutoPaused = false; if (!khSubVideoEl && khSubStartAt) khSubStartAt = Date.now() - (khSubFrozenT - khSubOffset) * 1000; }
+            }
+            if (khSubOverlayActive) khSubTick();
+            khOptPanelRefresh();
+        }
+        function khOptPanelRefresh() {
+            var pnl = null;
+            try { pnl = document.getElementById('khOptionsPanel'); } catch (e) {}
+            if (pnl && pnl.style.display !== 'none') khOptRefreshSync();
+        }
+        function khClickShieldArm() {
+            var sh = null;
+            try { sh = document.getElementById('khClickShield'); } catch (e) {}
+            if (!sh) return;
+            if (khClickShieldManualOff) return;
+            if (khClickShieldArmed) return;
+            khClickShieldArmed = true;
+            sh.style.pointerEvents = 'auto';
+            sh.style.cursor = 'pointer';
+            sh.style.bottom = '0px';
+            var tg = null;
+            try { tg = document.getElementById('khShieldToggle'); } catch (e) {}
+            if (tg) tg.textContent = '🛡 ON';
+            showToast(khClickShieldEmbed ? '🛡 Shield on — tap the video to pause, no popups' : '🛡 Shield on — tap 🛡 OFF to use the player buttons');
+        }
+        function khClickShieldDisarm() {
+            var sh = null;
+            try { sh = document.getElementById('khClickShield'); } catch (e) {}
+            khClickShieldArmed = false;
+            khClickShieldManualOff = true;
+            if (sh) { sh.style.pointerEvents = 'none'; sh.style.bottom = '48px'; }
+            var tg = null;
+            try { tg = document.getElementById('khShieldToggle'); } catch (e) {}
+            if (tg) tg.textContent = '🛡 OFF';
+        }
+        function khClickShieldAdd(wrapper, isEmbed) {
+            if (!wrapper) return;
+            khClickShieldRemove();
+            khPlayerPlaying = false;
+            khClickShieldArmed = false;
+            khClickShieldManualOff = false;
+            khClickShieldEmbed = !!isEmbed;
+            khClickShieldHintShown = false;
+            khClickShieldArmId++;
+            khClickShieldLock = 0;
+            var sh = document.createElement('div');
+            sh.id = 'khClickShield';
+            sh.style.cssText = 'position:absolute;top:0;left:0;right:0;bottom:48px;z-index:5;background:transparent;cursor:pointer;pointer-events:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;';
+            sh.addEventListener('click', function() {
+                if (!khClickShieldArmed) return;
+                if (!khClickShieldEmbed) { if (!khClickShieldHintShown) { khClickShieldHintShown = true; showToast('🛡 Shield is on — tap 🛡 OFF to use the player buttons'); } return; }
+                var now = Date.now();
+                if (now < khClickShieldLock) return;
+                khClickShieldLock = now + 400;
+                if (khPlayerPlaying) { khPlayerPlaying = false; khPlayerCmd('pause'); } else { khPlayerPlaying = true; khPlayerCmd('play'); }
+            });
+            wrapper.appendChild(sh);
+            var tg = document.createElement('button');
+            tg.id = 'khShieldToggle';
+            tg.type = 'button';
+            tg.textContent = '🛡 OFF';
+            tg.style.cssText = 'position:absolute;top:8px;right:8px;z-index:6;background:rgba(0,0,0,.65);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;';
+            tg.addEventListener('click', function(e) {
+                if (e && e.stopPropagation) e.stopPropagation();
+                if (khClickShieldArmed) { khClickShieldDisarm(); showToast('🛡 Shield OFF — it stays off until you tap it again. Your taps go straight to the player now, so popups can open.'); } else { khClickShieldManualOff = false; khClickShieldArm(); }
+            });
+            wrapper.appendChild(tg);
+            if (document.fullscreenElement || document.webkitFullscreenElement) tg.style.display = 'none';
+            if (!khClickShieldEmbed) { var myId = khClickShieldArmId; setTimeout(function() { if (myId === khClickShieldArmId) khClickShieldArm(); }, 4000); }
+        }
+        function khClickShieldRemove() {
+            var old = null;
+            try { old = document.getElementById('khClickShield'); } catch (e) {}
+            if (old && old.parentNode) old.parentNode.removeChild(old);
+            var tg = null;
+            try { tg = document.getElementById('khShieldToggle'); } catch (e) {}
+            if (tg && tg.parentNode) tg.parentNode.removeChild(tg);
+            khClickShieldArmed = false;
+            khClickShieldManualOff = false;
+            khClickShieldEmbed = false;
+        }
+        window.addEventListener('message', khPlayerMsg);
+        function khPlayerPollTime() {
+            if (!khSubOverlayActive || khSubVideoEl || !khPlayerIsEmbed()) return;
+            khPlayerPoll++;
+            if (khPlayerPoll % 5 !== 0) return;
+            khPlayerCmd('time');
+        }
+        function khPlayerSeekOnly(sec) {
+            if (khSubVideoEl) { try { khSubVideoEl.currentTime = sec; } catch (e) {} return true; }
+            if (khPlayerCmd('seek', sec)) { if (khPlayerLive) { khPlayerTime = sec; khPlayerLastTime = Date.now(); } return true; }
+            return false;
+        }
+        function khMovieNow() {
+            if (khSubVideoEl) return khSubVideoEl.currentTime || 0;
+            if (khPlayerLive) return khPlayerTime;
+            if (khSubPaused || khSubAutoPaused) return Math.max(0, khSubFrozenT - khSubOffset);
+            if (khSubStartAt) return (Date.now() - khSubStartAt) / 1000;
+            return 0;
+        }
+        function khSubNow() {
+            if (khSubPaused || khSubAutoPaused) return khSubFrozenT;
+            if (khSubVideoEl) return (khSubVideoEl.currentTime || 0) + khSubOffset;
+            if (khPlayerLive) return khPlayerTime + khSubOffset;
+            if (khSubStartAt) return ((Date.now() - khSubStartAt) / 1000) + khSubOffset;
+            return khSubOffset;
+        }
+        function khStartSubOverlay(vttContent, videoEl) {
+            khSubCues = khParseVtt(vttContent);
+            if (!khSubCues.length) return false;
+            khSubOverlayActive = true;
+            khSubPaused = false; khSubAutoPaused = false;
+            var pb0 = document.getElementById('khSubPauseBtn'); if (pb0) pb0.innerHTML = '⏸ Pause';
+            khApplySubPrefs();
+            khSubVideoEl = videoEl || null;
+            khSubIframeMode = !videoEl;
+            khSubStartAt = videoEl ? 0 : Date.now();
+            khSubCurrent = -1;
+            if (videoEl) videoEl.addEventListener('timeupdate', khSubTick);
+            if (khSubTimer) clearInterval(khSubTimer);
+            khSubTimer = setInterval(khSubTick, 100);
+            if (videoEl) {
+                for (const t of videoEl.textTracks) {
+                    if (t.label && t.label.includes('Khmer')) t.mode = 'hidden';
+                }
+            }
+            khSubTick();
+            return true;
+        }
+        async function khEnableSubtitlesIframe() {
+            if (!khmerSubtitleData) return false;
+            var vttContent = khmerSubtitleData.content || null;
+            if (!vttContent && khmerSubtitleData.url) {
+                try {
+                    var res = await fetch(khmerSubtitleData.url, { mode: 'cors' });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    vttContent = await res.text();
+                } catch (e) { vttContent = null; }
+            }
+            if (!vttContent) return false;
+            if (!vttContent.trim().startsWith('WEBVTT')) vttContent = 'WEBVTT\n\n' + vttContent;
+            return khStartSubOverlay(vttContent, null);
+        }
+        function khSubNudge(sec) {
+            if (!khSubOverlayActive) { showToast('⚠️ Turn subtitles on first'); return; }
+            if (khSubPaused) khSubFrozenT += sec;
+            else khSubOffset += sec;
+            khSubCurrent = -1;
+            khSubTick();
+            showToast('⏱ Subtitles ' + (sec > 0 ? '+' : '') + sec + 's');
+        }
+        function khFmtTime(sec) {
+            sec = Math.max(0, Math.floor(sec));
+            var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+            return h ? h + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0') : m + ':' + String(s).padStart(2, '0');
+        }
+        function khSyncParse(str) {
+            var parts = (str || '').trim().split(':');
+            function num(x) { var v = parseInt(x, 10); return isNaN(v) ? -1 : v; }
+            if (parts.length === 2) { var a = num(parts[0]), b = num(parts[1]); if (a >= 0 && b >= 0 && b < 60) return a * 60 + b; }
+            else if (parts.length === 3) { var h = num(parts[0]), m2 = num(parts[1]), s2 = num(parts[2]); if (h >= 0 && m2 >= 0 && m2 < 60 && s2 >= 0 && s2 < 60) return h * 3600 + m2 * 60 + s2; }
+            else if (parts.length === 1) { var only = num(parts[0]); if (only >= 0) return only; }
+            return -1;
+        }
+        function khSyncCueAt(sec) {
+            for (var i = 0; i < khSubCues.length; i++) {
+                if (sec >= khSubCues[i].start && sec <= khSubCues[i].end) return khSubCues[i].text;
+            }
+            return '';
+        }
+        function khSubJumpTo(sec) {
+            khSubPaused = false; khSubAutoPaused = false;
+            var btn = document.getElementById('khSubPauseBtn');
+            if (btn) btn.innerHTML = '⏸ Pause';
+            khSubOffset = 0;
+            var moved = khPlayerSeekOnly(sec);
+            khSubStartAt = Date.now() - sec * 1000;
+            khSubHiddenAt = 0;
+            khSubCurrent = -1;
+            khSubTick();
+            return moved;
+        }
+        function khToggleSubPause() {
+            if (!khSubOverlayActive) { showToast('⚠️ Turn subtitles on first'); return; }
+            if (khSubAutoPaused) { showToast('⏸ Video is paused — subtitles follow the video'); return; }
+            var btn = document.getElementById('khSubPauseBtn');
+            if (!khSubPaused) {
+                khSubFrozenT = khSubNow();
+                khSubPaused = true;
+                if (btn) btn.innerHTML = '▶ Resume';
+                showToast('⏸ Subtitles paused');
+            } else {
+                khSubPaused = false;
+                if (!khSubVideoEl && khSubStartAt) khSubStartAt = Date.now() - (khSubFrozenT - khSubOffset) * 1000;
+                khSubCurrent = -1;
+                khSubTick();
+                if (btn) btn.innerHTML = '⏸ Pause';
+                showToast('▶ Subtitles resumed');
+            }
+        }
+        function khApplySubPrefs() {
+            try {
+                var m = localStorage.getItem('khSubMode');
+                if (m === 'normal' || m === 'scroll') khSubMode = m;
+                var btn = document.getElementById('khSubModeBtn');
+                if (btn) btn.innerHTML = khSubMode === 'scroll' ? '🔄 Scroll' : '📄 Normal';
+                var box = document.getElementById('khSubScroll');
+                if (box) box.classList.toggle('normal', khSubMode === 'normal');
+            } catch (e) {}
+            khOptApply();
+        }
+        function khOptGet() {
+            var g = { size: 24, pos: 0, color: '#ffffff', font: 'default', weight: '700', bg: 55, outline: 'on', auto: 'on' };
+            try {
+                var s = parseInt(localStorage.getItem('khSubSizePx'), 10); if (s) g.size = Math.max(12, Math.min(36, s));
+                var p = parseInt(localStorage.getItem('khSubPos'), 10); if (!isNaN(p)) g.pos = Math.max(0, Math.min(100, p));
+                var c = localStorage.getItem('khSubColor'); if (c) g.color = c;
+                var f = localStorage.getItem('khSubFont'); if (f) g.font = f;
+                var w = localStorage.getItem('khSubWeight'); if (w) g.weight = w;
+                var b = parseInt(localStorage.getItem('khSubBgOp'), 10);
+                if (!isNaN(b)) g.bg = Math.max(0, Math.min(100, b));
+                else if (localStorage.getItem('khSubBg') === 'off') g.bg = 0;
+                var o = localStorage.getItem('khSubOutline'); if (o === 'off' || o === 'on') g.outline = o;
+                var a = localStorage.getItem('khSubAuto'); if (a === 'off' || a === 'on') g.auto = a;
+            } catch (e) {}
+            return g;
+        }
+        function khOptApply() {
+            var g = khOptGet();
+            var box = document.getElementById('khSubScroll');
+            if (box) {
+                box.style.setProperty('--khSubSize', g.size + 'px');
+                box.style.setProperty('--khSubBottom', (7 + g.pos * 0.33).toFixed(1) + '%');
+                box.style.setProperty('--khSubBgOp', (g.bg / 100).toFixed(2));
+                box.style.setProperty('--khSubColor', g.color);
+                box.style.setProperty('--khSubWeight', g.weight);
+                box.style.setProperty('--khSubFont', g.font === 'default' ? 'inherit' : g.font);
+                box.classList.toggle('no-bg', g.bg === 0);
+                box.classList.toggle('no-outline', g.outline === 'off');
+            }
+            khOptRefreshPanel(g);
+        }
+        function khOptSel(groupId, attr, val) {
+            var grp = document.getElementById(groupId);
+            if (!grp) return;
+            var btns = grp.querySelectorAll('button');
+            for (var i = 0; i < btns.length; i++) btns[i].classList.toggle('sel', btns[i].getAttribute(attr) === val);
+        }
+        function khOptRefreshPanel(g) {
+            g = g || khOptGet();
+            var setVal = function (id, v) { var el = document.getElementById(id); if (el) el.textContent = v; };
+            var setRange = function (id, v) { var el = document.getElementById(id); if (el) el.value = v; };
+            khOptRefreshSync();
+            setVal('khOptSizeVal', Math.round(g.size / 24 * 100) + '%');
+            setRange('khOptSizeRange', Math.round(g.size / 24 * 100));
+            setVal('khOptPosVal', g.pos + '%');
+            setRange('khOptPosRange', g.pos);
+            setVal('khOptBgVal', g.bg + '%');
+            setRange('khOptBgRange', g.bg);
+            var cols = document.querySelectorAll('#khOptionsPanel .kh-opt-color[data-c]');
+            for (var i = 0; i < cols.length; i++) cols[i].classList.toggle('sel', cols[i].getAttribute('data-c').toLowerCase() === g.color.toLowerCase());
+            khOptSel('khOptFonts', 'data-f', g.font);
+            khOptSel('khOptWeights', 'data-w', g.weight);
+            khOptSel('khOptOutline', 'data-o', g.outline);
+            khOptSel('khOptAuto', 'data-a', g.auto);
+            var prev = document.getElementById('khOptPreview');
+            if (prev) {
+                prev.style.fontSize = g.size + 'px';
+                prev.style.color = g.color;
+                prev.style.fontFamily = g.font === 'default' ? 'inherit' : g.font;
+                prev.style.fontWeight = g.weight;
+                prev.style.background = g.bg === 0 ? 'transparent' : 'rgba(0,0,0,' + (g.bg / 100).toFixed(2) + ')';
+                prev.style.textShadow = g.outline === 'off' ? 'none' : '0 2px 10px rgba(0,0,0,.95), 0 0 26px rgba(255,215,0,.35)';
+            }
+        }
+        var khOptSyncTimer = null;
+        function khOptionsOpen() {
+            if (!khmerSubtitleData) { showToast('⚠️ No Khmer subtitle available for this video'); return; }
+            var panel = document.getElementById('khOptionsPanel');
+            khOptApply();
+            if (panel) panel.style.display = 'flex';
+            if (!khSubOverlayActive && !khmerSubUserDisabled) {
+                var vEl = document.getElementById('videoElement') || document.getElementById('hlsVideo');
+                if (vEl) { enableKhmerSubtitles(vEl); khMarkSubOn(); }
+                else { khEnableSubtitlesIframe().then(function (ok) { if (ok) khMarkSubOn(); khOptRefreshSync(); }); }
+            }
+            khOptRefreshSync();
+            khPlayerCmd('time');
+            if (khOptSyncTimer) clearInterval(khOptSyncTimer);
+            khOptSyncTimer = setInterval(khOptRefreshSync, 250);
+        }
+        function khOptionsClose() {
+            var panel = document.getElementById('khOptionsPanel');
+            if (panel) panel.style.display = 'none';
+            if (khOptSyncTimer) { clearInterval(khOptSyncTimer); khOptSyncTimer = null; }
+        }
+        function khOptSync(d) {
+            khSubNudge(d);
+            khOptRefreshPanel();
+        }
+        var khOptHoldTimer = null, khOptHoldDelay = null;
+        function khOptHoldStart(d) {
+            khOptSync(d);
+            khOptHoldDelay = setTimeout(function () {
+                khOptHoldTimer = setInterval(function () { khOptSync(d); }, 70);
+            }, 400);
+        }
+        function khOptHoldStop() {
+            if (khOptHoldDelay) { clearTimeout(khOptHoldDelay); khOptHoldDelay = null; }
+            if (khOptHoldTimer) { clearInterval(khOptHoldTimer); khOptHoldTimer = null; }
+        }
+        function khOptSyncSlider(v) {
+            var d = parseFloat(v);
+            if (isNaN(d)) return;
+            d = Math.max(-10, Math.min(10, d));
+            if (khSubPaused || khSubAutoPaused) khSubFrozenT = Math.max(0, khSubFrozenT + (d - khSubOffset));
+            khSubOffset = d;
+            khSubCurrent = -1;
+            khSubTick();
+            khOptRefreshSync();
+        }
+        function khOptRefreshSync() {
+            var off = (khSubOffset >= 0 ? '+' : '') + khSubOffset.toFixed(2) + 's';
+            var v = document.getElementById('khOptSyncVal'); if (v) v.textContent = off;
+            var m = document.getElementById('khOptSyncMid'); if (m) m.textContent = off;
+            var r = document.getElementById('khOptSyncRange');
+            if (r) r.value = Math.max(-10, Math.min(10, khSubOffset));
+            var live = document.getElementById('khOptSyncLive');
+            if (live) {
+                var line = (khSubCurrent >= 0 && khSubCues[khSubCurrent]) ? khSubCues[khSubCurrent].text : '—';
+                live.textContent = '🎬 ' + khFmtTime(khMovieNow()) + ' • 💬 ' + khFmtTime(khSubNow()) + ' — ' + line;
+            }
+            var srcEl = document.getElementById('khOptSyncSrc');
+            if (srcEl) {
+                if (khSubVideoEl) { srcEl.textContent = '● Following the movie'; srcEl.className = 'kh-sync-src live'; }
+                else if (khPlayerLive) { srcEl.textContent = '● Following the movie'; srcEl.className = 'kh-sync-src live'; }
+                else if (khSubIframeMode) { srcEl.textContent = '○ Manual clock — player not reporting time yet'; srcEl.className = 'kh-sync-src'; }
+                else { srcEl.textContent = ''; srcEl.className = 'kh-sync-src'; }
+            }
+            khOptSyncLines();
+        }
+        function khOptSyncReset() {
+            if (khSubPaused || khSubAutoPaused) khSubFrozenT = 0;
+            else khSubOffset = 0;
+            khSubCurrent = -1;
+            khSubTick();
+            khOptRefreshPanel();
+            showToast('⏱ Sync reset to 0.00s');
+        }
+        var khOptSyncLinesIdx = -2;
+        function khOptCueIndex(t) {
+            var idx = -1;
+            for (var i = 0; i < khSubCues.length; i++) {
+                if (t >= khSubCues[i].start && t < khSubCues[i].end) return i;
+                if (khSubCues[i].start <= t) idx = i; else break;
+            }
+            return idx;
+        }
+        function khOptSyncLines() {
+            var box = document.getElementById('khOptSyncLines');
+            if (!box) return;
+            var cur = khOptCueIndex(khSubNow());
+            if (cur === khOptSyncLinesIdx && box.childNodes.length) return;
+            khOptSyncLinesIdx = cur;
+            if (!khSubCues.length) { box.innerHTML = '<div class="kh-sync-live">No subtitle lines loaded yet</div>'; return; }
+            var from = Math.max(0, cur - 2), to = Math.min(khSubCues.length - 1, cur + 2);
+            if (cur < 0) { from = 0; to = Math.min(khSubCues.length - 1, 4); }
+            var esc = function (t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+            var html = '';
+            for (var i = from; i <= to; i++) {
+                html += '<button class="kh-sync-line' + (i === cur ? ' cur' : '') + '" onclick="khOptSyncLine(' + khSubCues[i].start + ')"><b>' + khFmtTime(khSubCues[i].start) + '</b> — ' + esc(khSubCues[i].text) + '</button>';
+            }
+            box.innerHTML = html;
+        }
+        function khOptSyncLine(sec) {
+            var moved = false;
+            if (khSubPaused || khSubAutoPaused) { khSubFrozenT = sec; khSubCurrent = -1; khSubTick(); moved = khPlayerSeekOnly(sec); }
+            else moved = khSubJumpTo(sec);
+            khOptSyncLinesIdx = -2;
+            khOptRefreshSync();
+            khOptSyncLines();
+            showToast(moved ? '⏱ Movie + subtitles jumped to ' + khFmtTime(sec) : '⏱ Subtitles synced to ' + khFmtTime(sec));
+        }
+        function khOptJumpPreview() {
+            var input = document.getElementById('khOptJumpInput');
+            var prev = document.getElementById('khOptJumpPreview');
+            if (!prev) return;
+            var sec = input ? khSyncParse(input.value) : -1;
+            if (sec < 0) { prev.textContent = khSubCues.length ? 'Type the video time to preview the line' : 'No subtitle lines loaded yet'; return; }
+            var line = khSyncCueAt(sec);
+            prev.textContent = line || '(no line at ' + khFmtTime(sec) + ' — quiet moment)';
+        }
+        function khOptJumpApply() {
+            var input = document.getElementById('khOptJumpInput');
+            var sec = input ? khSyncParse(input.value) : -1;
+            if (sec < 0) { showToast('⚠️ Type the time like 2:26'); return; }
+            function jump() { var moved = khSubJumpTo(sec); showToast(moved ? '⏱ Movie + subtitles jumped to ' + khFmtTime(sec) : '⏱ Subtitles synced to ' + khFmtTime(sec)); }
+            khOptionsClose();
+            if (khSubOverlayActive) { jump(); return; }
+            khEnableSubtitlesIframe().then(function (started) {
+                if (!started) { showToast('⚠️ Could not load the subtitle for this player'); return; }
+                khMarkSubOn();
+                jump();
+            });
+        }
+        function khOptJumpChip(sec) {
+            var input = document.getElementById('khOptJumpInput');
+            if (input) input.value = khFmtTime(sec);
+            function jump() { var moved = khSubJumpTo(sec); showToast(moved ? '⏱ Movie + subtitles jumped to ' + khFmtTime(sec) : '⏱ Subtitles synced to ' + khFmtTime(sec)); }
+            khOptionsClose();
+            if (khSubOverlayActive) { jump(); return; }
+            khEnableSubtitlesIframe().then(function (started) {
+                if (!started) { showToast('⚠️ Could not load the subtitle for this player'); return; }
+                khMarkSubOn();
+                jump();
+            });
+        }
+        function khOptSize(pct) {
+            var px = Math.round(24 * pct / 100);
+            var box = document.getElementById('khSubScroll');
+            if (box) box.style.setProperty('--khSubSize', px + 'px');
+            var v = document.getElementById('khOptSizeVal'); if (v) v.textContent = pct + '%';
+            var prev = document.getElementById('khOptPreview'); if (prev) prev.style.fontSize = px + 'px';
+        }
+        function khOptSizeSave(pct) {
+            try { localStorage.setItem('khSubSizePx', String(Math.round(24 * pct / 100))); } catch (e) {}
+        }
+        function khOptPos(pct) {
+            var box = document.getElementById('khSubScroll');
+            if (box) box.style.setProperty('--khSubBottom', (7 + pct * 0.33).toFixed(1) + '%');
+            var v = document.getElementById('khOptPosVal'); if (v) v.textContent = pct + '%';
+        }
+        function khOptPosSave(pct) {
+            try { localStorage.setItem('khSubPos', String(pct)); } catch (e) {}
+        }
+        function khOptColor(c) {
+            try { localStorage.setItem('khSubColor', c); } catch (e) {}
+            khOptApply();
+        }
+        function khOptFont(f) {
+            try { localStorage.setItem('khSubFont', f); } catch (e) {}
+            khOptApply();
+        }
+        function khOptWeight(w) {
+            try { localStorage.setItem('khSubWeight', w); } catch (e) {}
+            khOptApply();
+        }
+        function khOptBg(pct) {
+            var box = document.getElementById('khSubScroll');
+            if (box) {
+                box.style.setProperty('--khSubBgOp', (pct / 100).toFixed(2));
+                box.classList.toggle('no-bg', pct <= 0);
+            }
+            var v = document.getElementById('khOptBgVal'); if (v) v.textContent = pct + '%';
+            var prev = document.getElementById('khOptPreview');
+            if (prev) prev.style.background = pct <= 0 ? 'transparent' : 'rgba(0,0,0,' + (pct / 100).toFixed(2) + ')';
+        }
+        function khOptBgSave(pct) {
+            try { localStorage.setItem('khSubBgOp', String(pct)); } catch (e) {}
+        }
+        function khOptOutline(v) {
+            try { localStorage.setItem('khSubOutline', v); } catch (e) {}
+            khOptApply();
+        }
+        function khOptAuto(v) {
+            try { localStorage.setItem('khSubAuto', v); } catch (e) {}
+            khOptApply();
+            showToast(v === 'on' ? '🇰🇭 Subtitles will auto-start on every movie' : '🇰🇭 Subtitles will not auto-start — tap Enable when you want them');
+        }
+        function khOptionsReset() {
+            try {
+                ['khSubSizePx', 'khSubPos', 'khSubColor', 'khSubFont', 'khSubWeight', 'khSubBgOp', 'khSubBg', 'khSubOutline', 'khSubAuto', 'khSubMode'].forEach(function (k) { localStorage.removeItem(k); });
+            } catch (e) {}
+            khSubMode = 'scroll';
+            khSubOffset = 0;
+            khSubCurrent = -1;
+            khOptApply();
+            var btn = document.getElementById('khSubModeBtn');
+            if (btn) btn.innerHTML = '🔄 Scroll';
+            var box = document.getElementById('khSubScroll');
+            if (box) box.classList.toggle('normal', false);
+            khSubTick();
+            showToast('🔄 Subtitle options reset to default');
+        }
+        function khMarkSubOn() {
+            khmerSubtitlesEnabled = true;
+            var btn = document.getElementById('khmerEnableBtn');
+            if (btn) {
+                btn.classList.add('active');
+                btn.innerHTML = '<i class="fas fa-toggle-on"></i> Disable';
+            }
+            var infoEl = document.getElementById('khmerSubtitleInfo');
+            if (infoEl) infoEl.textContent = '🇰🇭 Khmer subtitles ON — tap Disable to hide';
+        }
+        async function khAutoEnableSubtitles() {
+            try { if (localStorage.getItem('khSubAuto') === 'off') return; } catch (e) {}
+            if (!khmerSubtitleData || khmerSubtitlesEnabled || khmerSubUserDisabled) return;
+            var videoEl = document.getElementById('videoElement') || document.getElementById('hlsVideo');
+            if (videoEl) {
+                enableKhmerSubtitles(videoEl);
+                khMarkSubOn();
+            } else {
+                var ok = await khEnableSubtitlesIframe();
+                if (ok) khMarkSubOn();
+            }
+        }
+
+        function khParseVtt(text) {
+            var cues = [];
+            if (!text) return cues;
+            var lines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
+            function toSec(t) {
+                t = (t || '').trim().replace(',', '.');
+                var p = t.split(':');
+                var s = 0;
+                if (p.length === 3) s = (+p[0]) * 3600 + (+p[1]) * 60 + parseFloat(p[2]);
+                else if (p.length === 2) s = (+p[0]) * 60 + parseFloat(p[1]);
+                else s = parseFloat(p[0]);
+                return isNaN(s) ? 0 : s;
+            }
+            var i = 0;
+            while (i < lines.length) {
+                var line = lines[i].trim();
+                if (!line || line === 'WEBVTT' || line.indexOf('NOTE') === 0 || line.indexOf('STYLE') === 0) { i++; continue; }
+                if (line.indexOf('-->') !== -1) {
+                    var parts = line.split('-->');
+                    var start = toSec(parts[0]);
+                    var end = toSec(parts[1].trim().split(/\s+/)[0]);
+                    var txt = [];
+                    i++;
+                    while (i < lines.length && lines[i].trim() !== '') { txt.push(lines[i].trim()); i++; }
+                    var clean = txt.join(' ').replace(/<[^>]+>/g, '').replace(/\{[^}]*\}/g, '').trim();
+                    if (clean) cues.push({ start: start, end: end, text: clean });
+                } else { i++; }
+            }
+            return cues;
+        }
+        function khSubTick() {
+            if (!khSubOverlayActive) return;
+            if (khPlayerLive && !khSubVideoEl && Date.now() - khPlayerLastTime > 3000) khPlayerLive = false;
+            khPlayerPollTime();
+            var t = khSubNow();
+            var idx = -1;
+            for (var i = 0; i < khSubCues.length; i++) {
+                if (t >= khSubCues[i].start && t <= khSubCues[i].end) { idx = i; break; }
+            }
+            if (idx === khSubCurrent) return;
+            khSubCurrent = idx;
+            var box = document.getElementById('khSubScroll');
+            var inner = document.getElementById('khSubScrollText');
+            if (!box || !inner) return;
+            if (idx === -1) { box.style.display = 'none'; inner.textContent = ''; return; }
+            var cue = khSubCues[idx];
+            inner.textContent = cue.text;
+            box.style.display = 'block';
+            if (khSubMode === 'scroll') {
+                var dur = Math.max(4, Math.min(24, Math.max(cue.end - cue.start, cue.text.length / 14)));
+                inner.style.animation = 'none';
+                void inner.offsetWidth;
+                inner.style.animation = 'khSubScroll ' + dur + 's linear infinite';
+            } else {
+                inner.style.animation = 'none';
+                void inner.offsetWidth;
+                inner.style.animation = 'khSubFade .45s ease';
+            }
+        }
+        function khStopSubOverlay() {
+            khSubOverlayActive = false;
+            khSubCues = [];
+            khSubCurrent = -1;
+            khSubStartAt = 0; khSubIframeMode = false; khSubOffset = 0; khSubPaused = false; khSubAutoPaused = false; khSubFrozenT = 0; khPlayerTime = 0; khPlayerLive = false; khPlayerPoll = 0; khPlayerLastTime = 0;
+            if (khSubTimer) { clearInterval(khSubTimer); khSubTimer = null; }
+            if (khSubVideoEl) {
+                try { khSubVideoEl.removeEventListener('timeupdate', khSubTick); } catch (e) {}
+                khSubVideoEl = null;
+            }
+            var box = document.getElementById('khSubScroll');
+            if (box) box.style.display = 'none';
+        }
+        document.addEventListener('visibilitychange', function () {
+            if (!khSubOverlayActive || !khSubIframeMode || khSubPaused || khSubAutoPaused) return;
+            if (document.hidden) { khSubHiddenAt = Date.now(); }
+            else if (khSubHiddenAt) { khSubStartAt += (Date.now() - khSubHiddenAt); khSubHiddenAt = 0; }
+        });
+        function khToggleSubMode() {
+            khSubMode = khSubMode === 'scroll' ? 'normal' : 'scroll';
+            try { localStorage.setItem('khSubMode', khSubMode); } catch (e) {}
+            var btn = document.getElementById('khSubModeBtn');
+            var box = document.getElementById('khSubScroll');
+            if (btn) btn.innerHTML = khSubMode === 'scroll' ? '🔄 Scroll' : '📄 Normal';
+            if (box) box.classList.toggle('normal', khSubMode === 'normal');
+            khSubCurrent = -1;
+            khSubTick();
+        }
         async function enableKhmerSubtitles(videoEl) {
+            khStopSubOverlay();
             
             removeKhmerTrack(videoEl);
             
             let vttContent = null;
             
-            if (khmerSubtitleData.method === 'upload' && khmerSubtitleData.content) {
+            if (khmerSubtitleData.content) {
                 
                 vttContent = khmerSubtitleData.content;
             } else if (khmerSubtitleData.url) {
@@ -3742,7 +5409,7 @@
             track.addEventListener('load', () => {
                 for (const t of videoEl.textTracks) {
                     if (t.label && t.label.includes('Khmer')) {
-                        t.mode = 'showing';
+                        if (!khSubOverlayActive) t.mode = 'showing';
                     }
                 }
             });
@@ -3751,15 +5418,18 @@
             setTimeout(() => {
                 for (const t of videoEl.textTracks) {
                     if (t.label && t.label.includes('Khmer')) {
-                        t.mode = 'showing';
+                        if (!khSubOverlayActive) t.mode = 'showing';
                     }
                 }
             }, 300);
+
+            if (vttContent) khStartSubOverlay(vttContent, videoEl);
         }
         
         
 
         function disableKhmerSubtitles(videoEl) {
+            khStopSubOverlay();
             if (!videoEl) return;
             for (const t of videoEl.textTracks) {
                 if (t.label && t.label.includes('Khmer')) {
@@ -3823,7 +5493,7 @@
                     })
                     .catch(err => {
                         
-                        window.open(khmerSubtitleData.url, '_blank');
+                        var dlA = document.createElement('a'); dlA.href = khmerSubtitleData.url; dlA.target = '_blank'; dlA.rel = 'noopener'; document.body.appendChild(dlA); dlA.click(); document.body.removeChild(dlA);
                         showToast('⚠️ Opening subtitle URL directly');
                     });
             } else {
@@ -3936,6 +5606,7 @@
             
             
             khmerSubtitlesEnabled = false;
+            khStopSubOverlay();
             const enableBtn = document.getElementById('khmerEnableBtn');
             if (enableBtn) {
                 enableBtn.classList.remove('active');
@@ -3965,13 +5636,15 @@
                     if (idMatch) cleanUrl = 'https://vidfast.vc/movie/' + idMatch[1];
                 }
                 if (videoUrl.includes('khflix.top')) {
-                    wrapper.innerHTML = `<iframe src="${cleanUrl}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy" style="width:100%;height:100%;position:absolute;top:0;left:0;border:none;background:#000;" frameborder="0" webkitallowfullscreen mozallowfullscreen sandbox="allow-same-origin allow-scripts allow-popups allow-forms"></iframe>`;
+                    wrapper.innerHTML = `<iframe src="${cleanUrl}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy" style="width:100%;height:100%;position:absolute;top:0;left:0;border:none;background:#000;" frameborder="0" webkitallowfullscreen mozallowfullscreen></iframe>`;
                     startProgressSimulation();
+                    khClickShieldAdd(wrapper, false);
                     showToast('🎬 Loading from KhFlix...');
                     return;
                 }
                 wrapper.innerHTML = `<iframe src="${cleanUrl}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy" style="width:100%;height:100%;position:absolute;top:0;left:0;border:none;background:#000;" frameborder="0" webkitallowfullscreen mozallowfullscreen></iframe>`;
                 startProgressSimulation();
+                khClickShieldAdd(wrapper, false);
                 showToast('🎬 Loading from VidFast...');
                 return;
             }
@@ -4007,11 +5680,13 @@
                         markAsWatched();
                     });
                 }
+                khAutoEnableSubtitles();
                 return;
             }
 
             if (shouldUseIframe(videoUrl)) {
                 wrapper.innerHTML = `<iframe src="${embedUrl}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen loading="lazy" style="width:100%;height:100%;position:absolute;top:0;left:0;border:none;background:#000;" frameborder="0" webkitallowfullscreen mozallowfullscreen></iframe>`;
+                khClickShieldAdd(wrapper, embedUrl.indexOf('embedmaster') !== -1);
                 startProgressSimulation();
                 return;
             }
@@ -4067,6 +5742,7 @@
                 showToast('🎬 Playback completed!');
                 markAsWatched();
             });
+            khAutoEnableSubtitles();
         }
 
         function tryHlsJs(url, wrapper) {
@@ -4124,6 +5800,7 @@
                 showToast('🎬 Playback completed!');
                 markAsWatched();
             });
+            khAutoEnableSubtitles();
         }
 
         function setPlayerProgress(pct) {
@@ -4175,6 +5852,12 @@
             const btn = document.getElementById('fullscreenBtn');
             if (isFullscreen) btn.innerHTML = '<i class="fas fa-compress"></i> Exit';
             else btn.innerHTML = '<i class="fas fa-expand"></i> Fullscreen';
+            var fe = document.fullscreenElement || document.webkitFullscreenElement;
+            if (fe && fe.tagName === 'IFRAME' && !khClickShieldWarnedFs) { khClickShieldWarnedFs = true; showToast('⚠️ Player fullscreen has no shield — exit and use the Fullscreen button under the video'); }
+            if (!fe) khClickShieldWarnedFs = false;
+            var tg2 = null;
+            try { tg2 = document.getElementById('khShieldToggle'); } catch (e) {}
+            if (tg2) tg2.style.display = fe ? 'none' : '';
         }
 
         function switchServer() {
@@ -4411,10 +6094,13 @@
                     const infoEl = document.getElementById('khmerSubtitleInfo');
                     if (noticeBar) noticeBar.style.display = 'flex';
                     if (infoEl) {
-                        infoEl.textContent = ep.khmerSubtitle.method === 'upload'
+                        infoEl.textContent = ep.khmerSubtitle.method === 'wyzie'
+                            ? 'Wyzie: ' + (ep.khmerSubtitle.display || ep.khmerSubtitle.language || 'subtitle')
+                            : ep.khmerSubtitle.method === 'upload'
                             ? `Uploaded file: ${ep.khmerSubtitle.fileName || 'khmer.vtt'}`
                             : `External URL: ${truncateUrl(ep.khmerSubtitle.url, 60)}`;
                     }
+                    khAutoEnableSubtitles();
                 }
             } else {
                 showToast('⚠️ No video available for this episode on Server ' + currentServer);
@@ -4962,14 +6648,12 @@
     startObserver();
 
      
-    const SANDBOX_ATTRS = 'allow-scripts allow-same-origin allow-presentation allow-forms allow-popups-to-escape-sandbox';
 
     function sandboxIframe(iframe) {
         if (!iframe || iframe.__shielded) return;
         iframe.__shielded = true;
-        iframe.setAttribute('sandbox', SANDBOX_ATTRS);
         var khSrc = (iframe.getAttribute('src') || '');
-                if (khSrc.includes('youtube.com') || khSrc.includes('youtube-nocookie.com')) { iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin'); iframe.removeAttribute('sandbox'); return; } 
+                if (khSrc.includes('youtube.com') || khSrc.includes('youtube-nocookie.com')) { iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin'); return; } 
                 iframe.setAttribute('referrerpolicy', 'no-referrer');
     }
 
@@ -5130,11 +6814,9 @@
                 
                 
                 if (tag === 'IFRAME') {
-                    node.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-presentation');
                     var khNSrc = (node.getAttribute('src') || '');
                     if (!(khNSrc.includes('youtube.com') || khNSrc.includes('youtube-nocookie.com'))) node.setAttribute('referrerpolicy', 'no-referrer'); 
                     if (khNSrc.includes('youtube.com') || khNSrc.includes('youtube-nocookie.com')) node.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-                    node.removeAttribute('allow-popups');
                     return false;
                 }
 
@@ -5306,38 +6988,492 @@ document.addEventListener('keydown', function (e) {
 
 <script>
 (function () {
+  var OWNER = 'L32uIptAmFMPqqp5fDt68YLldDX2';
+  var DEF = { enabled: true, pages: ['home', 'movies', 'tv', 'watch'], b728key: 'd9d6d6e120ce56f6140914f36d13008f', b728src: 'https://bancadeltempoidea.org/22/d9d6d6e120ce56f6140914f36d13008f', b320key: '', b320src: '', popSrc: '' };
+  function pageKey() {
+    var p = location.pathname.toLowerCase();
+    if (p.indexOf('watch') >= 0) return 'watch';
+    if (p.indexOf('movie') >= 0) return 'movies';
+    if (p.indexOf('tvshow') >= 0) return 'tv';
+    if (p.indexOf('profile') >= 0) return 'profile';
+    return 'home';
+  }
+  function pick(cfg) {
+    var w = window.innerWidth || 0;
+    if (w >= 760 && cfg.b728key && cfg.b728src) return { key: cfg.b728key, src: cfg.b728src, w: 728, h: 90 };
+    if (cfg.b320key && cfg.b320src) return { key: cfg.b320key, src: cfg.b320src, w: 320, h: 50 };
+    return null;
+  }
+  function place(d) {
+    var c = document.getElementById('commentsSection');
+    if (c && c.parentNode) { c.parentNode.insertBefore(d, c); return; }
+    var f = document.querySelector('footer.footer') || document.querySelector('footer');
+    if (f && f.parentNode) { f.parentNode.insertBefore(d, f); return; }
+    document.body.appendChild(d);
+  }
+  function run(cfg) {
+    if (!cfg || cfg.enabled === false) return;
+    var pages = cfg.pages;
+    if (pages && !Array.isArray(pages)) pages = Object.keys(pages).map(function (k) { return pages[k]; });
+    if (!pages || !pages.length) pages = DEF.pages;
+    if (pages.indexOf(pageKey()) < 0) return;
+    var u = pick(cfg);
+    if (u && /^https:\/\//.test(u.src)) {
+      var d = document.createElement('div');
+      d.id = 'khAdSlot';
+      d.style.cssText = 'margin:18px auto;text-align:center;max-width:100%;overflow:hidden;clear:both';
+      var lab = document.createElement('div');
+      lab.textContent = 'Advertisement';
+      lab.style.cssText = 'font-size:10px;letter-spacing:1px;text-transform:uppercase;opacity:.45;margin-bottom:4px';
+      d.appendChild(lab);
+      place(d);
+      window.atOptions = { key: u.key, format: 'iframe', height: u.h, width: u.w, params: {} };
+      var s = document.createElement('script');
+      s.setAttribute('data-cfasync', 'false');
+      s.src = u.src;
+      d.appendChild(s);
+    }
+    if (cfg.popSrc && /^https:\/\//.test(cfg.popSrc)) {
+      var p = document.createElement('script');
+      p.setAttribute('data-cfasync', 'false');
+      p.src = cfg.popSrc;
+      document.body.appendChild(p);
+    }
+  }
+  function start() {
+    var done = false;
+    function go(cfg) {
+      if (done) return;
+      done = true;
+      var proceeded = false;
+      function proceed(skip) { if (proceeded) return; proceeded = true; if (!skip) run(cfg); }
+      try {
+        if (window.firebase && firebase.auth) {
+          var unsub = firebase.auth().onAuthStateChanged(function (user) { if (unsub) unsub(); proceed(!!(user && user.uid === OWNER)); });
+          setTimeout(function () { proceed(false); }, 1500);
+        } else proceed(false);
+      } catch (e) { proceed(false); }
+    }
+    var tries = 0;
+    (function wait() {
+      try {
+        if (window.firebase && firebase.database) {
+          firebase.database().ref('settings/ads').once('value').then(function (snap) {
+            var v = snap.val();
+            go(v ? Object.assign({}, DEF, v) : DEF);
+          }).catch(function () { go(DEF); });
+          return;
+        }
+      } catch (e) {}
+      if (++tries > 40) { go(DEF); return; }
+      setTimeout(wait, 250);
+    })();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
+
+<script>
+(function () {
   var GRADIENTS = { hot: 'linear-gradient(90deg,#dc2626,#f97316)', info: 'linear-gradient(90deg,#2563eb,#0891b2)', good: 'linear-gradient(90deg,#059669,#16a34a)', warn: 'linear-gradient(90deg,#d97706,#f59e0b)' };
-  var tries = 0;
+  var TICK = '<svg class="kh-tick" viewBox="0 0 24 24" width="1em" height="1em" style="vertical-align:-0.12em;margin-left:4px" role="img" aria-label="Verified"><title>Verified</title><path fill="#1d9bf0" d="M22.25 12c0-1.43-.88-2.67-2.19-3.34.46-1.39.2-2.9-.81-3.91s-2.52-1.27-3.91-.81c-.66-1.31-1.91-2.19-3.34-2.19s-2.67.88-3.33 2.19c-1.4-.46-2.91-.2-3.92.81s-1.26 2.52-.8 3.91C2.63 9.33 1.75 10.57 1.75 12s.88 2.67 2.19 3.34c-.46 1.39-.2 2.9.8 3.91s2.52 1.27 3.91.81c.67 1.31 1.91 2.19 3.34 2.19s2.68-.88 3.34-2.19c1.39.46 2.9.2 3.91-.81s1.27-2.52.81-3.91c1.31-.67 2.19-1.91 2.19-3.34zm-11.71 4.2L6.8 12.46l1.41-1.42 2.26 2.26 4.8-5.23 1.47 1.36-6.2 6.77z"/></svg>';
+  var data = null, authUser = undefined, tries = 0, rotateTimer = null, expireTimer = null, countTimer = null, msgIdx = 0;
+  function injectStyle() {
+    if (document.getElementById('khAnnStyle')) return;
+    var st = document.createElement('style');
+    st.id = 'khAnnStyle';
+    st.textContent = '.kh-ann-bar{position:relative;z-index:99990;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 44px 10px 16px;color:#fff;font-family:Inter,system-ui,sans-serif;font-size:.85rem;font-weight:700;text-align:center;overflow:hidden;flex-wrap:wrap}'
+      + '.kh-ann-text{transition:opacity .3s}'
+      + '.kh-ann-go{font-size:1.15rem;opacity:.9;line-height:1}'
+      + '.kh-ann-x{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.18);border:none;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:.7rem;line-height:1;z-index:2}'
+      + '.kh-ann-flow{animation:khAnnFlow 5s ease infinite}'
+      + '@keyframes khAnnFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}'
+      + '.kh-ann-glow{animation:khAnnGlow 1.8s ease-in-out infinite}'
+      + '@keyframes khAnnGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.4)}}'
+      + '.kh-ann-spark{position:absolute;bottom:-8px;pointer-events:none;animation:khAnnSpark 3s linear infinite;opacity:0;z-index:1}'
+      + '@keyframes khAnnSpark{0%{transform:translateY(0) rotate(0deg);opacity:0}15%{opacity:1}100%{transform:translateY(-56px) rotate(160deg);opacity:0}}'
+      + '.kh-ann-marquee{display:inline-block;white-space:nowrap;animation:khAnnScroll 14s linear infinite}'
+      + '@keyframes khAnnScroll{0%{transform:translateX(55vw)}100%{transform:translateX(-55vw)}}'
+      + '.kh-ann-pop{position:fixed;inset:0;z-index:99995;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;padding:20px}'
+      + '.kh-ann-card{position:relative;max-width:420px;width:100%;border-radius:20px;padding:34px 26px 26px;color:#fff;text-align:center;font-family:Inter,system-ui,sans-serif;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.55);animation:khAnnPopIn .35s cubic-bezier(.34,1.56,.64,1)}'
+      + '@keyframes khAnnPopIn{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}'
+      + '.kh-ann-pop-icon{font-size:2.6rem;margin-bottom:8px}'
+      + '.kh-ann-pop-text{font-size:1.15rem;font-weight:800;line-height:1.45;transition:opacity .3s}'
+      + '.kh-ann-pop-row{display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap}'
+      + '.kh-ann-pop-btn{background:rgba(255,255,255,.92);color:#111;border:none;padding:11px 26px;border-radius:999px;font-weight:800;font-size:.9rem;cursor:pointer;font-family:inherit}'
+      + '.kh-ann-pop-ok{background:rgba(0,0,0,.35);color:#fff}'
+      + '.kh-ann-count{font-variant-numeric:tabular-nums;background:rgba(0,0,0,.3);padding:2px 10px;border-radius:999px;font-size:.92em;white-space:nowrap}'
+      + '.kh-ann-mini{background:rgba(255,255,255,.2);border:none;color:#fff;padding:4px 12px;border-radius:999px;font-weight:800;font-size:.8rem;cursor:pointer;font-family:inherit;z-index:2}'
+      + '.kh-ann-mini:hover{background:rgba(255,255,255,.35)}'
+      + '.kh-ann-confetti{position:fixed;top:-14px;z-index:99996;pointer-events:none;animation:khAnnFall linear forwards}'
+      + '@keyframes khAnnFall{to{transform:translate(var(--drift),105vh) rotate(720deg);opacity:.9}}'
+      + '.kh-ann-reply-input{width:100%;box-sizing:border-box;border:none;border-radius:12px;padding:12px 14px;font-size:.95rem;font-family:inherit;outline:none;margin-top:14px;color:#111}'
+      + '@media (prefers-reduced-motion: reduce){.kh-ann-flow,.kh-ann-glow,.kh-ann-marquee,.kh-ann-spark,.kh-ann-card,.kh-ann-confetti{animation:none!important}}';
+    document.head.appendChild(st);
+  }
+  function pageKey() {
+    var p = location.pathname.toLowerCase();
+    if (p.indexOf('watch') >= 0) return 'watch';
+    if (p.indexOf('movie') >= 0) return 'movies';
+    if (p.indexOf('tvshow') >= 0) return 'tv';
+    if (p.indexOf('profile') >= 0) return 'profile';
+    return 'home';
+  }
+  function isKm() {
+    try { return (navigator.language || '').toLowerCase().indexOf('km') === 0 || (document.documentElement.lang || '').toLowerCase().indexOf('km') === 0; } catch (e) { return false; }
+  }
+  function msgs(a) {
+    var m = (a.messages && a.messages.length ? a.messages : [a.text]).filter(function (x) { return x && String(x).trim(); });
+    if (!m.length) m = [a.text || ''];
+    if (isKm() && a.textKm) m = [a.textKm].concat(m.slice(1));
+    return m;
+  }
+  function bgFor(a) {
+    if (a.image && /^(https?:\/\/|data:image\/)/i.test(a.image)) return 'linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)), url("' + a.image + '") center/cover';
+    if (a.style === 'custom' && a.color) return 'linear-gradient(90deg,' + a.color + ',' + a.color + ')';
+    return GRADIENTS[a.style] || GRADIENTS.hot;
+  }
+  function safeLink(u) {
+    u = String(u || '').trim();
+    return /^(https?:\/\/|\/|[a-z0-9_-]+\.html)/i.test(u) ? u : '';
+  }
+  function bump(node, a) {
+    try {
+      firebase.database().ref('settings/' + node).transaction(function (cur) {
+        if (!cur || cur.for !== a.updatedAt) return { for: a.updatedAt, count: 1 };
+        return { for: cur.for, count: (cur.count || 0) + 1 };
+      });
+    } catch (e) {}
+  }
+  function openLink(a, link) {
+    bump('announcementClicks', a);
+    if (/^https?:\/\//i.test(link) && link.indexOf(location.origin) !== 0) window.open(link, '_blank', 'noopener');
+    else location.href = link;
+  }
+  function countView(a) {
+    try {
+      var key = 'khAnnSeen_' + (a.updatedAt || '');
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+      bump('announcementViews', a);
+    } catch (e) {}
+  }
+  function ding() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      var ctx = new AC();
+      if (ctx.state === 'suspended') ctx.resume();
+      [880, 1320].forEach(function (freq, i) {
+        var o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.14);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.14 + 0.35);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(ctx.currentTime + i * 0.14);
+        o.stop(ctx.currentTime + i * 0.14 + 0.4);
+      });
+    } catch (e) {}
+  }
+  function confetti(a) {
+    try {
+      var key = 'khAnnConfetti_' + (a.updatedAt || '');
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, '1');
+    } catch (e) {}
+    var colors = ['#f43f5e', '#f59e0b', '#10b981', '#3b82f6', '#a855f7', '#facc15'];
+    for (var i = 0; i < 70; i++) {
+      var p = document.createElement('div');
+      p.className = 'kh-ann-confetti';
+      var size = 6 + Math.random() * 7;
+      p.style.left = (Math.random() * 100) + 'vw';
+      p.style.width = size + 'px';
+      p.style.height = (size * 0.55) + 'px';
+      p.style.background = colors[i % colors.length];
+      p.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+      p.style.setProperty('--drift', ((Math.random() - 0.5) * 220) + 'px');
+      p.style.animationDuration = (2.2 + Math.random() * 1.8) + 's';
+      p.style.animationDelay = (Math.random() * 0.5) + 's';
+      document.body.appendChild(p);
+      (function (el) { setTimeout(function () { el.remove(); }, 4600); })(p);
+    }
+  }
+  function fillSpan(span, a, text) {
+    span.textContent = '📣 ' + (a.author ? a.author + ' ' : '');
+    if (a.author && a.authorVerified) { var tk = document.createElement('span'); tk.innerHTML = TICK; span.appendChild(tk); }
+    span.appendChild(document.createTextNode((a.author ? ': ' : '') + text));
+  }
+  function cleanup() {
+    var old = document.getElementById('khAnnBar'); if (old) old.remove();
+    var pop = document.getElementById('khAnnPop'); if (pop) pop.remove();
+    if (rotateTimer) { clearInterval(rotateTimer); rotateTimer = null; }
+    if (countTimer) { clearInterval(countTimer); countTimer = null; }
+    if (expireTimer) { clearTimeout(expireTimer); expireTimer = null; }
+  }
+  function dismiss(a) {
+    try { sessionStorage.setItem('khAnnDismissed', String(a.updatedAt || '')); } catch (e) {}
+    cleanup();
+  }
+  function sparkles(parent) {
+    for (var i = 0; i < 14; i++) {
+      var s = document.createElement('span');
+      s.className = 'kh-ann-spark';
+      s.textContent = '✨';
+      s.style.left = (i * 7.3 % 96) + '%';
+      s.style.animationDelay = '-' + (i * 0.43 % 3) + 's';
+      s.style.fontSize = (10 + i % 3 * 5) + 'px';
+      parent.appendChild(s);
+    }
+  }
+  function fmtCount(ms) {
+    if (ms <= 0) return '🎉 Now!';
+    var s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    return '⏳ ' + (d ? d + 'd ' : '') + pad(h) + ':' + pad(m) + ':' + pad(sec);
+  }
+  function addCountdown(parent, a) {
+    if (!a.countdownTo) return;
+    var el = document.createElement('span');
+    el.className = 'kh-ann-count';
+    el.id = 'khAnnCount';
+    el.textContent = fmtCount(a.countdownTo - Date.now());
+    parent.appendChild(el);
+    countTimer = setInterval(function () {
+      var c = document.getElementById('khAnnCount');
+      if (!c) return;
+      c.textContent = fmtCount(a.countdownTo - Date.now());
+      if (a.countdownTo - Date.now() <= 0) { clearInterval(countTimer); countTimer = null; }
+    }, 1000);
+  }
+  function addPoll(parent, a) {
+    if (!a.poll) return;
+    var wrap = document.createElement('span');
+    wrap.style.cssText = 'display:inline-flex;gap:6px;align-items:center;z-index:2;position:relative';
+    var voted = false;
+    try { voted = !!sessionStorage.getItem('khAnnVoted_' + (a.updatedAt || '')); } catch (e) {}
+    function showResult() {
+      try {
+        firebase.database().ref('settings/announcementPoll').once('value').then(function (snap) {
+          var v = snap.val() || {};
+          var up = v.for === a.updatedAt ? (v.up || 0) : 0;
+          var down = v.for === a.updatedAt ? (v.down || 0) : 0;
+          var total = up + down;
+          wrap.textContent = total ? '👍 ' + Math.round(up / total * 100) + '% · 👎 ' + Math.round(down / total * 100) + '% (' + total + ')' : '👍 0 · 👎 0';
+        });
+      } catch (e) {}
+    }
+    if (voted) { showResult(); parent.appendChild(wrap); return; }
+    ['up', 'down'].forEach(function (dir) {
+      var b = document.createElement('button');
+      b.className = 'kh-ann-mini';
+      b.textContent = dir === 'up' ? '👍' : '👎';
+      b.onclick = function (ev) {
+        ev.stopPropagation();
+        try { sessionStorage.setItem('khAnnVoted_' + (a.updatedAt || ''), dir); } catch (e) {}
+        try {
+          firebase.database().ref('settings/announcementPoll').transaction(function (cur) {
+            if (!cur || cur.for !== a.updatedAt) { var fresh = { for: a.updatedAt, up: 0, down: 0 }; fresh[dir] = 1; return fresh; }
+            var next = { for: cur.for, up: cur.up || 0, down: cur.down || 0 };
+            next[dir]++;
+            return next;
+          }).then(showResult);
+        } catch (e) { showResult(); }
+      };
+      wrap.appendChild(b);
+    });
+    parent.appendChild(wrap);
+  }
+  function addReply(parent, a) {
+    if (!a.reply) return;
+    var b = document.createElement('button');
+    b.className = 'kh-ann-mini';
+    b.textContent = '💬 Reply';
+    b.onclick = function (ev) {
+      ev.stopPropagation();
+      if (document.getElementById('khAnnReplyPop')) return;
+      var overlay = document.createElement('div');
+      overlay.id = 'khAnnReplyPop';
+      overlay.className = 'kh-ann-pop';
+      overlay.style.zIndex = '99997';
+      var card = document.createElement('div');
+      card.className = 'kh-ann-card';
+      card.style.background = bgFor(a);
+      var title = document.createElement('div');
+      title.className = 'kh-ann-pop-text';
+      title.textContent = '💬 Reply to ' + (a.author || 'Admin');
+      card.appendChild(title);
+      var input = document.createElement('input');
+      input.className = 'kh-ann-reply-input';
+      input.maxLength = 200;
+      input.placeholder = 'Type your message…';
+      card.appendChild(input);
+      var row = document.createElement('div');
+      row.className = 'kh-ann-pop-row';
+      var send = document.createElement('button');
+      send.className = 'kh-ann-pop-btn';
+      send.textContent = 'Send';
+      send.onclick = function () {
+        var text = (input.value || '').trim();
+        if (!text) { input.focus(); return; }
+        send.disabled = true;
+        send.textContent = 'Sending…';
+        try {
+          firebase.database().ref('announcementReplies').push({ text: text, at: Date.now(), page: pageKey(), uid: authUser ? authUser.uid : '' }).then(function () {
+            title.textContent = '✅ Sent! Thank you';
+            input.remove(); row.remove();
+            setTimeout(function () { overlay.remove(); }, 1400);
+          }).catch(function () {
+            send.disabled = false;
+            send.textContent = 'Try again';
+          });
+        } catch (e) { send.disabled = false; send.textContent = 'Try again'; }
+      };
+      var cancel = document.createElement('button');
+      cancel.className = 'kh-ann-pop-btn kh-ann-pop-ok';
+      cancel.textContent = 'Cancel';
+      cancel.onclick = function () { overlay.remove(); };
+      row.appendChild(send);
+      row.appendChild(cancel);
+      card.appendChild(row);
+      overlay.appendChild(card);
+      document.body.appendChild(overlay);
+      setTimeout(function () { input.focus(); }, 60);
+    };
+    parent.appendChild(b);
+  }
+  function renderBar(a, list, link) {
+    var bar = document.createElement('div');
+    bar.id = 'khAnnBar';
+    bar.className = 'kh-ann-bar' + (a.anim && a.anim !== 'none' ? ' kh-ann-' + a.anim : '');
+    bar.style.background = bgFor(a);
+    if (a.anim === 'flow') bar.style.backgroundSize = '220% 220%';
+    var span = document.createElement('span');
+    span.id = 'khAnnText';
+    span.className = 'kh-ann-text' + (a.anim === 'scroll' ? ' kh-ann-marquee' : '');
+    fillSpan(span, a, list[0]);
+    bar.appendChild(span);
+    addCountdown(bar, a);
+    addPoll(bar, a);
+    addReply(bar, a);
+    if (a.anim === 'sparkle') sparkles(bar);
+    if (link) {
+      bar.style.cursor = 'pointer';
+      bar.title = 'Open';
+      bar.onclick = function () { openLink(a, link); };
+      var go = document.createElement('span');
+      go.className = 'kh-ann-go';
+      go.textContent = '›';
+      bar.appendChild(go);
+    }
+    if (!a.pinned) {
+      var x = document.createElement('button');
+      x.textContent = '✕';
+      x.setAttribute('aria-label', 'Dismiss');
+      x.className = 'kh-ann-x';
+      x.onclick = function (ev) { ev.stopPropagation(); dismiss(a); };
+      bar.appendChild(x);
+    }
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+  function renderPopup(a, list, link) {
+    var overlay = document.createElement('div');
+    overlay.id = 'khAnnPop';
+    overlay.className = 'kh-ann-pop';
+    var card = document.createElement('div');
+    card.className = 'kh-ann-card' + (a.anim && a.anim !== 'none' ? ' kh-ann-' + a.anim : '');
+    card.style.background = bgFor(a);
+    if (a.anim === 'flow') card.style.backgroundSize = '220% 220%';
+    var icon = document.createElement('div');
+    icon.className = 'kh-ann-pop-icon';
+    icon.textContent = '📣';
+    card.appendChild(icon);
+    var span = document.createElement('div');
+    span.id = 'khAnnText';
+    span.className = 'kh-ann-pop-text';
+    fillSpan(span, a, list[0]);
+    card.appendChild(span);
+    var countRow = document.createElement('div');
+    countRow.style.marginTop = '12px';
+    addCountdown(countRow, a);
+    if (countRow.children.length) card.appendChild(countRow);
+    var extra = document.createElement('div');
+    extra.style.cssText = 'display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap';
+    addPoll(extra, a);
+    addReply(extra, a);
+    if (extra.children.length) card.appendChild(extra);
+    if (a.anim === 'sparkle') sparkles(card);
+    var row = document.createElement('div');
+    row.className = 'kh-ann-pop-row';
+    if (link) {
+      var open = document.createElement('button');
+      open.className = 'kh-ann-pop-btn';
+      open.textContent = 'Open ›';
+      open.onclick = function () { openLink(a, link); };
+      row.appendChild(open);
+    }
+    var ok = document.createElement('button');
+    ok.className = 'kh-ann-pop-btn kh-ann-pop-ok';
+    ok.textContent = 'OK';
+    ok.onclick = function () { if (a.pinned) cleanup(); else dismiss(a); };
+    row.appendChild(ok);
+    card.appendChild(row);
+    overlay.appendChild(card);
+    document.body.appendChild(overlay);
+  }
+  function render() {
+    cleanup();
+    var a = data;
+    if (!a || !a.active || a.paused || !msgs(a)[0]) return;
+    if (a.pages && a.pages !== 'all' && a.pages !== pageKey()) return;
+    if (a.startAt && Date.now() < a.startAt) {
+      expireTimer = setTimeout(render, Math.min(a.startAt - Date.now(), 2147483647));
+      return;
+    }
+    if (a.expiresAt && Date.now() > a.expiresAt) return;
+    if (a.audience && a.audience !== 'all') {
+      if (authUser === undefined) return;
+      if (a.audience === 'members' && !authUser) return;
+      if (a.audience === 'guests' && authUser) return;
+    }
+    if (!a.pinned) {
+      try { if (sessionStorage.getItem('khAnnDismissed') === String(a.updatedAt || '')) return; } catch (e) {}
+    }
+    injectStyle();
+    var list = msgs(a);
+    msgIdx = 0;
+    var link = safeLink(a.link);
+    if (a.mode === 'popup') renderPopup(a, list, link);
+    else renderBar(a, list, link);
+    countView(a);
+    if (a.confetti) confetti(a);
+    if (a.sound) ding();
+    if (a.expiresAt && a.expiresAt > Date.now()) {
+      expireTimer = setTimeout(render, Math.min(a.expiresAt - Date.now(), 2147483647));
+    }
+    if (list.length > 1) {
+      rotateTimer = setInterval(function () {
+        msgIdx = (msgIdx + 1) % list.length;
+        var el = document.getElementById('khAnnText');
+        if (!el) return;
+        el.style.opacity = '0';
+        setTimeout(function () { fillSpan(el, a, list[msgIdx]); el.style.opacity = '1'; }, 300);
+      }, 4000);
+    }
+  }
   function attach() {
     if (typeof firebase === 'undefined' || !firebase.apps || !firebase.apps.length) {
       if (++tries < 20) setTimeout(attach, 700);
       return;
     }
     try {
-      firebase.database().ref('settings/announcement').on('value', function (snap) {
-        var a = snap.val();
-        var old = document.getElementById('khAnnBar');
-        if (old) old.remove();
-        if (!a || !a.active || !a.text) return;
-        try { if (sessionStorage.getItem('khAnnDismissed') === String(a.updatedAt || '')) return; } catch (e) {}
-        var bar = document.createElement('div');
-        bar.id = 'khAnnBar';
-        bar.style.cssText = 'position:relative;z-index:99990;display:flex;align-items:center;justify-content:center;gap:10px;padding:10px 44px 10px 16px;color:#fff;font-family:Inter,system-ui,sans-serif;font-size:.85rem;font-weight:700;text-align:center;background:' + (GRADIENTS[a.style] || GRADIENTS.hot);
-        var span = document.createElement('span');
-        span.textContent = '📣 ' + a.text;
-        bar.appendChild(span);
-        var x = document.createElement('button');
-        x.textContent = '✕';
-        x.setAttribute('aria-label', 'Dismiss');
-        x.style.cssText = 'position:absolute;right:10px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.18);border:none;color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:.7rem;line-height:1';
-        x.onclick = function () { try { sessionStorage.setItem('khAnnDismissed', String(a.updatedAt || '')); } catch (e) {} bar.remove(); };
-        bar.appendChild(x);
-        document.body.insertBefore(bar, document.body.firstChild);
-      });
-    } catch (e) {   }
+      firebase.database().ref('settings/announcement').on('value', function (snap) { data = snap.val(); render(); });
+      if (firebase.auth) firebase.auth().onAuthStateChanged(function (u) { authUser = u; render(); });
+      else authUser = null;
+    } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', attach); else attach();
-})();
+})();;;
 </script>
 
 
@@ -5590,7 +7726,11 @@ document.addEventListener('keydown', function (e) {
       } catch (e) {}
       document.getElementById('khRepModal').style.display = 'none';
       toast('✅ Report sent — thank you! The admin will fix it.');
-    } catch (e) { toast('❌ Could not send: ' + e.message); }
+    } catch (e) {
+      var msg = String((e && e.message) || e || '');
+      if (msg.indexOf('PERMISSION_DENIED') !== -1) toast('❌ Could not send — database rules are outdated. Admin: publish firebase-rules.json (Firebase Console → Realtime Database → Rules).');
+      else toast('❌ Could not send: ' + msg);
+    }
     btn.disabled = false; btn.textContent = 'Send report';
   }
 })();
