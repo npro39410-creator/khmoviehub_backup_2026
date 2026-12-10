@@ -1,0 +1,624 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "admins": {
+      ".read": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))",
+      "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || (auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))))",
+        ".write": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com'))",
+        ".validate": "newData.hasChildren(['role','active'])",
+        "role": {
+          ".validate": "newData.isString() && (newData.val() == 'owner' || newData.val() == 'admin' || newData.val() == 'editor' || newData.val() == 'viewer')"
+        },
+        "active": {
+          ".validate": "newData.isBoolean()"
+        },
+        "$other": {
+          ".validate": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com'))"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().length <= 254"
+        },
+        "name": {
+          ".validate": "newData.isString() && newData.val().length <= 80"
+        },
+        "uid": {
+          ".validate": "newData.isString() && newData.val().length <= 128"
+        },
+        "addedAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "updatedBy": {
+          ".validate": "newData.isString() && newData.val().length <= 128"
+        }
+      }
+    },
+    "users": {
+      ".read": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))",
+      ".indexOn": [
+        "email",
+        "username"
+      ],
+      "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || ((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))))",
+        ".write": "(auth != null && auth.uid == $uid && root.child('users').child(auth.uid).child('banned').val() != true) || (auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))",
+        "banned": {
+          ".validate": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (data.exists() && newData.val() == data.val()) || (!data.exists() && (newData.val() == false))"
+        },
+        "isBanned": {
+          ".validate": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (data.exists() && newData.val() == data.val()) || (!data.exists() && (newData.val() == false))"
+        },
+        "banReason": {
+          ".validate": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (data.exists() && newData.val() == data.val()) || (!data.exists() && (newData.val() == null || newData.val() == ''))"
+        },
+        "bannedReason": {
+          ".validate": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (data.exists() && newData.val() == data.val()) || (!data.exists() && (newData.val() == null || newData.val() == ''))"
+        },
+        "bannedAt": {
+          ".validate": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (data.exists() && newData.val() == data.val()) || (!data.exists() && (newData.val() == null))"
+        },
+        "bannedBy": {
+          ".validate": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (data.exists() && newData.val() == data.val()) || (!data.exists() && (newData.val() == null || newData.val() == ''))"
+        },
+        "role": {
+          ".validate": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (data.exists() && newData.val() == data.val()) || (!data.exists() && (newData.val() == 'user'))"
+        },
+        "isAdmin": {
+          ".validate": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (data.exists() && newData.val() == data.val()) || (!data.exists() && (newData.val() == false))"
+        },
+        "accountStatus": {
+          ".validate": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (data.exists() && newData.val() == data.val()) || (!data.exists() && (newData.val() == 'active'))"
+        },
+        "status": {
+          ".validate": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (data.exists() && newData.val() == data.val()) || (!data.exists() && (newData.val() == 'active'))"
+        },
+        "badges": {
+          ".validate": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (data.exists() && newData.val() == data.val()) || (!data.exists() && newData.hasChild('0') && newData.child('0').val() == 'verified' && !newData.hasChild('1'))",
+          ".read": true
+        },
+        "email": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isString() && newData.val().length <= 254 && (newData.val() == '' || newData.val() == auth.token.email))"
+        },
+        "name": {
+          ".read": true,
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isString() && newData.val().length <= 80)"
+        },
+        "displayName": {
+          ".read": true,
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isString() && newData.val().length <= 80)"
+        },
+        "bio": {
+          ".read": true,
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isString() && newData.val().length <= 500)"
+        },
+        "watchHistory": {
+          "$entry": {
+            ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || newData.hasChild('id')",
+            "title": {
+              ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isString() && newData.val().length <= 300)"
+            },
+            "poster": {
+              ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isString() && newData.val().length <= 4096)"
+            },
+            "type": {
+              ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isString() && newData.val().length <= 20)"
+            },
+            "watchedAt": {
+              ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isNumber() && newData.val() >= 0 && newData.val() <= now + 86400000)"
+            },
+            "$other": {
+              ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))"
+            },
+            "id": {
+              ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isString() || newData.isNumber())"
+            },
+            "rating": {
+              ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isString() || newData.isNumber())"
+            },
+            "year": {
+              ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isString() || newData.isNumber())"
+            }
+          }
+        },
+        "$other": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))"
+        },
+        "photoURL": {
+          ".read": true,
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isString() && newData.val().length <= 4096 && newData.val().matches('^(https?://.*|data:image/.*|)$'))"
+        },
+        "bannerUrl": {
+          ".read": true,
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isString() && newData.val().length <= 4096 && newData.val().matches('^(https?://.*|data:image/.*|)$'))"
+        },
+        "frame": {
+          ".read": true,
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isString() && newData.val().length <= 40 && newData.val().matches('^[a-z0-9-]*$'))"
+        },
+        "profileStyle": {
+          ".read": true,
+          "border": {
+            ".validate": "newData.isString() && newData.val().length <= 30"
+          },
+          "font": {
+            ".validate": "newData.isString() && newData.val().length <= 30"
+          },
+          "fx": {
+            ".validate": "newData.isString() && newData.val().length <= 30"
+          },
+          "bg": {
+            ".validate": "newData.isString() && newData.val().length <= 30"
+          },
+          "color": {
+            ".validate": "newData.isString() && newData.val().matches('^#[0-9a-fA-F]{3,8}$')"
+          },
+          "bg1": {
+            ".validate": "newData.isString() && newData.val().matches('^#[0-9a-fA-F]{3,8}$')"
+          },
+          "bg2": {
+            ".validate": "newData.isString() && newData.val().matches('^#[0-9a-fA-F]{3,8}$')"
+          },
+          "$other": {
+            ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))"
+          }
+        },
+        "verified": {
+          ".read": true,
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (data.exists() && newData.val() == data.val()) || (!data.exists() && (newData.val() == false))"
+        },
+        "vip": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (data.exists() && newData.val() == data.val()) || (!data.exists() && (newData.val() == false))"
+        },
+        "premium": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (data.exists() && newData.val() == data.val()) || (!data.exists() && (newData.val() == false))"
+        },
+        "isPremium": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (data.exists() && newData.val() == data.val()) || (!data.exists() && (newData.val() == false))"
+        },
+        "isVerified": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (data.exists() && newData.val() == data.val()) || (!data.exists() && (newData.val() == false))"
+        },
+        "blueTick": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (data.exists() && newData.val() == data.val()) || (!data.exists() && (newData.val() == false))"
+        },
+        "tick": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (data.exists() && newData.val() == data.val()) || (!data.exists() && (newData.val() == false))"
+        },
+        "points": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (data.exists() && newData.val() == data.val()) || (!data.exists() && (newData.isNumber() && newData.val() == 0))"
+        },
+        "coins": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (data.exists() && newData.val() == data.val()) || (!data.exists() && (newData.isNumber() && newData.val() == 0))"
+        },
+        "level": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (data.exists() && newData.val() == data.val()) || (!data.exists() && (newData.isNumber() && newData.val() == 0))"
+        },
+        "xp": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (data.exists() && newData.val() == data.val()) || (!data.exists() && (newData.isNumber() && newData.val() == 0))"
+        },
+        "plan": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (data.exists() && newData.val() == data.val()) || (!data.exists() && (newData.val() == 'free'))"
+        },
+        "subscription": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (data.exists() && newData.val() == data.val()) || (!data.exists() && (newData.val() == 'free'))"
+        },
+        "username": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isString() && newData.val().length <= 40)"
+        },
+        "uid": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || newData.val() == $uid"
+        },
+        "createdAt": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || ((data.exists() && newData.val() == data.val()) || (!data.exists() && newData.isNumber() && newData.val() >= 0 && newData.val() <= now + 86400000))"
+        },
+        "updatedAt": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isNumber() && newData.val() >= 0 && newData.val() <= now + 86400000)"
+        },
+        "lastLogin": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isNumber() && newData.val() >= 0 && newData.val() <= now + 86400000)"
+        },
+        "theme": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isString() && newData.val().length <= 30)"
+        },
+        "language": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isString() && newData.val().length <= 30)"
+        }
+      },
+      ".write": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))"
+    },
+    "bannedUsers": {
+      ".read": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))",
+      "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || (auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))))",
+        ".write": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))"
+      }
+    },
+    "movies": {
+      ".read": true,
+      ".write": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin' || root.child('admins').child(auth.uid).child('role').val() == 'editor')))",
+      ".indexOn": [
+        "type",
+        "isPublic"
+      ]
+    },
+    "categories": {
+      ".read": true,
+      ".write": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin' || root.child('admins').child(auth.uid).child('role').val() == 'editor')))"
+    },
+    "trailers": {
+      ".read": true,
+      ".write": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin' || root.child('admins').child(auth.uid).child('role').val() == 'editor')))"
+    },
+    "subtitles": {
+      ".read": true,
+      ".write": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin' || root.child('admins').child(auth.uid).child('role').val() == 'editor')))"
+    },
+    "settings": {
+      ".read": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))",
+      ".write": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))",
+      "security": {
+        ".read": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com'))",
+        ".write": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com'))"
+      },
+      "announcementViews": {
+        ".write": "(!data.exists() && newData.child('count').isNumber() && newData.child('count').val() >= 0 && newData.child('count').val() <= 1) || (data.exists() && newData.child('for').val() != data.child('for').val() && newData.child('count').val() >= 0 && newData.child('count').val() <= 1) || (data.exists() && newData.child('for').val() == data.child('for').val() && newData.child('count').val() == data.child('count').val() + 1)",
+        ".validate": "newData.hasChildren(['for','count'])",
+        "for": {
+          ".validate": "newData.isNumber()"
+        },
+        "count": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "$other": {
+          ".validate": false
+        },
+        ".read": true
+      },
+      "announcementClicks": {
+        ".write": "(!data.exists() && newData.child('count').isNumber() && newData.child('count').val() >= 0 && newData.child('count').val() <= 1) || (data.exists() && newData.child('for').val() != data.child('for').val() && newData.child('count').val() >= 0 && newData.child('count').val() <= 1) || (data.exists() && newData.child('for').val() == data.child('for').val() && newData.child('count').val() == data.child('count').val() + 1)",
+        ".validate": "newData.hasChildren(['for','count'])",
+        "for": {
+          ".validate": "newData.isNumber()"
+        },
+        "count": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "$other": {
+          ".validate": false
+        },
+        ".read": true
+      },
+      "announcementPoll": {
+        ".write": "(!data.exists() && newData.child('up').val() + newData.child('down').val() <= 1) || (data.exists() && newData.child('for').val() != data.child('for').val() && newData.child('up').val() + newData.child('down').val() <= 1) || (data.exists() && newData.child('for').val() == data.child('for').val() && newData.child('up').val() + newData.child('down').val() == data.child('up').val() + data.child('down').val() + 1 && newData.child('up').val() >= data.child('up').val() && newData.child('down').val() >= data.child('down').val())",
+        ".validate": "newData.hasChildren(['for','up','down'])",
+        "for": {
+          ".validate": "newData.isNumber()"
+        },
+        "up": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "down": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "$other": {
+          ".validate": false
+        },
+        ".read": true
+      },
+      "ads": {
+        ".read": true
+      },
+      "announcement": {
+        ".read": true
+      },
+      "featured": {
+        ".read": true
+      },
+      "heroSlides": {
+        ".read": true
+      },
+      "maintenance": {
+        ".read": true
+      },
+      "site": {
+        ".read": true
+      },
+      "theme": {
+        ".read": true
+      },
+      "accent": {
+        ".read": true
+      },
+      "language": {
+        ".read": true
+      },
+      "autoBadges": {
+        ".read": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))"
+      },
+      "announcementHistory": {
+        ".read": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))"
+      }
+    },
+    "comments": {
+      ".read": true,
+      "$movieId": {
+        "$commentId": {
+          ".write": "auth != null && root.child('users').child(auth.uid).child('banned').val() != true && ((data.exists() && data.child('uid').val() == auth.uid && (!newData.exists() || newData.child('uid').val() == auth.uid)) || (!data.exists() && newData.exists() && newData.child('uid').val() == auth.uid) || (auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))))",
+          ".validate": "!newData.exists() || (newData.hasChild('uid') && newData.hasChild('text'))",
+          "text": {
+            ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isString() && newData.val().length > 0 && newData.val().length <= 1000)"
+          },
+          "author": {
+            ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isString() && newData.val().length <= 80)"
+          },
+          "time": {
+            ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isString() && newData.val().length <= 40)"
+          },
+          "timestamp": {
+            ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isNumber() && newData.val() >= 0 && newData.val() <= now + 86400000)"
+          },
+          "uid": {
+            ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || newData.val() == auth.uid"
+          },
+          "email": {
+            ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isString() && newData.val().length <= 254 && newData.val() == auth.token.email)"
+          },
+          "photoURL": {
+            ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isString() && newData.val().length <= 4096 && newData.val().matches('^(https?://.*|data:image/.*|)$'))"
+          },
+          "parentId": {
+            ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (newData.isString() && newData.val().length <= 128)"
+          },
+          "edited": {
+            ".validate": "newData.isBoolean()"
+          },
+          "editedAt": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= now + 86400000"
+          },
+          "$other": {
+            ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))"
+          }
+        }
+      }
+    },
+    "watchlist": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid == $uid || (auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))))",
+        ".write": "auth != null && root.child('users').child(auth.uid).child('banned').val() != true && (auth.uid == $uid || (auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))))",
+        "$entry": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || newData.isString() || newData.isNumber() || newData.hasChild('id')"
+        }
+      },
+      ".read": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))",
+      ".write": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))"
+    },
+    "adminAudit": {
+      ".read": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))",
+      "$entry": {
+        ".write": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || (auth != null && (auth != null && root.child('admins').child(auth.uid).child('active').val() == true) && !data.exists() && newData.child('actorUid').val() == auth.uid)",
+        "action": {
+          ".validate": "newData.isString() && newData.val().length <= 80"
+        },
+        "details": {
+          ".validate": "newData.isString() && newData.val().length <= 500"
+        },
+        "by": {
+          ".validate": "newData.isString() && newData.val().length <= 254"
+        },
+        "actorEmail": {
+          ".validate": "newData.isString() && newData.val().length <= 254"
+        },
+        "actorUid": {
+          ".validate": "newData.isString() && newData.val().length <= 128"
+        },
+        "targetUid": {
+          ".validate": "newData.isString() && newData.val().length <= 128"
+        },
+        "at": {
+          ".validate": "newData.isNumber()"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))"
+        }
+      }
+    },
+    "adminNotifications": {
+      ".read": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))",
+      ".write": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))",
+      "$nid": {
+        ".write": "auth != null && !data.exists() && newData.hasChildren(['type','ts']) && newData.child('read').val() == false",
+        "type": {
+          ".validate": "newData.isString() && newData.val().length <= 30"
+        },
+        "text": {
+          ".validate": "newData.isString() && newData.val().length <= 500"
+        },
+        "page": {
+          ".validate": "newData.isString() && newData.val().length <= 30"
+        },
+        "ts": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= now + 86400000"
+        },
+        "read": {
+          ".validate": "newData.isBoolean()"
+        },
+        "uid": {
+          ".validate": "newData.isString() && newData.val().length <= 128 && auth != null && newData.val() == auth.uid"
+        },
+        "movieId": {
+          ".validate": "newData.isString() || newData.isNumber()"
+        },
+        "$other": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))"
+        }
+      }
+    },
+    "audit_log": {
+      ".read": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com'))",
+      ".write": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))"
+    },
+    "rate_limits": {
+      ".read": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com'))",
+      ".write": "auth != null && auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2'"
+    },
+    "video_tokens": {
+      "$tokenId": {
+        ".read": "auth != null && data.child('uid').val() == auth.uid && data.child('expiresAt').val() > now",
+        ".write": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com'))"
+      }
+    },
+    "badgeCatalog": {
+      ".read": true,
+      ".write": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))",
+      "$bid": {
+        "id": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "label": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "icon": {
+          ".validate": "newData.isString() && newData.val().length <= 40 && newData.val().matches('^[a-z0-9 -]*$')"
+        },
+        "color": {
+          ".validate": "newData.isString() && newData.val().length <= 60"
+        },
+        "class": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))"
+        }
+      }
+    },
+    "stats": {
+      ".read": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))",
+      "daily": {
+        "$date": {
+          ".write": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))",
+          "visits": {
+            ".write": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || ((!data.exists() && newData.val() == 1) || (data.exists() && newData.isNumber() && newData.val() == data.val() + 1))",
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000000"
+          },
+          "$page": {
+            ".write": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin'))) || ((!data.exists() && newData.val() == 1) || (data.exists() && newData.isNumber() && newData.val() == data.val() + 1))",
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000000"
+          }
+        }
+      },
+      "online": {
+        "$sid": {
+          ".write": true,
+          ".validate": "!newData.exists() || newData.hasChildren(['page','ts'])",
+          "page": {
+            ".validate": "newData.isString() && newData.val().length <= 20"
+          },
+          "ts": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= now + 86400000"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "requests": {
+      ".read": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))",
+      ".write": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))",
+      "$rid": {
+        ".write": "auth != null && !data.exists() && newData.hasChildren(['title','ts']) && newData.child('status').val() == 'pending'",
+        "title": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "status": {
+          ".validate": "newData.isString() && newData.val().length <= 30"
+        },
+        "author": {
+          ".validate": "newData.isString() && newData.val().length <= 80"
+        },
+        "note": {
+          ".validate": "newData.isString() && newData.val().length <= 500"
+        },
+        "ts": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= now + 86400000"
+        },
+        "uid": {
+          ".validate": "newData.isString() && newData.val().length <= 128 && auth != null && newData.val() == auth.uid"
+        },
+        "year": {
+          ".validate": "newData.isString() || newData.isNumber()"
+        },
+        "$other": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))"
+        }
+      }
+    },
+    "reports": {
+      ".read": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))",
+      ".write": "(auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com') || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))",
+      "$rid": {
+        ".write": "auth != null && !data.exists() && newData.hasChildren(['movieTitle','reason','ts']) && newData.child('status').val() == 'open'",
+        "movieTitle": {
+          ".validate": "newData.isString() && newData.val().length <= 300"
+        },
+        "reason": {
+          ".validate": "newData.isString() && newData.val().length <= 100"
+        },
+        "note": {
+          ".validate": "newData.isString() && newData.val().length <= 300"
+        },
+        "author": {
+          ".validate": "newData.isString() && newData.val().length <= 80"
+        },
+        "status": {
+          ".validate": "newData.isString() && newData.val().length <= 30"
+        },
+        "ts": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= now + 86400000"
+        },
+        "uid": {
+          ".validate": "newData.isString() && newData.val().length <= 128 && auth != null && newData.val() == auth.uid"
+        },
+        "movieId": {
+          ".validate": "newData.isString() || newData.isNumber()"
+        },
+        "$other": {
+          ".validate": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))"
+        }
+      }
+    },
+    "announcementReplies": {
+      ".read": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))",
+      ".write": "((auth != null && (auth.uid == 'L32uIptAmFMPqqp5fDt68YLldDX2' || auth.token.email == 'admin000@gmail.com')) || (auth != null && root.child('admins').child(auth.uid).child('active').val() == true && (root.child('admins').child(auth.uid).child('role').val() == 'owner' || root.child('admins').child(auth.uid).child('role').val() == 'admin')))",
+      "$rid": {
+        ".write": "!data.exists() && newData.hasChildren(['text','at','page','uid'])",
+        ".validate": "newData.hasChildren(['text','at','page','uid'])",
+        "text": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 200"
+        },
+        "at": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= now + 86400000"
+        },
+        "page": {
+          ".validate": "newData.isString() && newData.val().length <= 20"
+        },
+        "uid": {
+          ".validate": "newData.isString() && newData.val().length <= 128 && (newData.val() == '' || (auth != null && newData.val() == auth.uid))"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
